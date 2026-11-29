@@ -14,6 +14,37 @@
   max-width: calc((100svh - 2 * var(--space-24)) * 16 / 9);
 }
 
+@media (min-width: 901px) {
+  .journal-post.project-post .journal-post__body {
+    --project-text-start: 25%;
+  }
+
+  .journal-post.project-post .journal-post__body > :has(> :is(.journal-post__p, .journal-post__lead, .journal-post__h3, .journal-post__quote, .journal-post__list, .journal-post__hr, .code-block)) {
+    margin-left: var(--project-text-start);
+  }
+
+  .journal-post.project-post .journal-post__body > :has(> .journal-post__h2) {
+    clear: both;
+    margin-top: var(--gap-part);
+  }
+
+  .journal-post.project-post .journal-post__body > * > .journal-post__h2 {
+    float: left;
+    width: calc(var(--project-text-start) - var(--space-12));
+    margin-block: 0;
+  }
+
+  .journal-post.project-post .journal-post__body > :has(> :is(.post-figure, .carousel, .gallery, .featured, .post-stack)) {
+    clear: both;
+  }
+
+  .journal-post.project-post .journal-post__body > :has(+ * > :is(.post-figure, .carousel, .gallery, .featured, .post-stack)) > .journal-post__h2 {
+    float: none;
+    width: auto;
+    margin-bottom: var(--gap-group);
+  }
+}
+
 @media (max-width: 768px) {
   .journal-post.project-post {
     --gallery-radius: 0px;
