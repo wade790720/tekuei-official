@@ -5,6 +5,7 @@ import { Button } from './Button.tsx'
 import { RichText } from './RichText.tsx'
 import { SiteFooter } from './SiteFooter.tsx'
 import { TagList } from './Tag.tsx'
+import { Catalogue } from './work/Catalogue.tsx'
 import { ProjectHero } from './work/ProjectHero.tsx'
 import { useAdmin } from '../context/admin.ts'
 import { useWork } from '../context/work.ts'
@@ -62,7 +63,8 @@ export default function ProjectPage({ work }: { work: WorkData }) {
       d.content = { ...d.content, [lang]: { ...d.content?.[lang], [slug]: { doc: next } } }
     })
   const upload = async (file: File) => (await uploadSiteImage(file, admin.getToken())).url
-  const saved = <RichText doc={withProjectVideo(doc, slug, lang)} />
+  const body = withProjectVideo(doc, slug, lang)
+  const saved = projectType(item) === 'exhibition' ? <Catalogue doc={body} /> : <RichText doc={body} />
   const cover = projectCover(item)
   const link = safeHref(item.link)
   const description = docText(doc).slice(0, 120) || item.client
