@@ -1,3 +1,4 @@
+import { BackToTop } from './BackToTop.tsx'
 import { lazy, Suspense } from 'react'
 import type { MouseEvent, ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
@@ -116,10 +117,15 @@ export default function JournalPostPage({ journal: reader, english }: { journal:
               <span />
             )}
           </nav>
-          <BackLink className="journal-post__back journal-post__back--end">
-            <span className="journal-post__back-line" aria-hidden />
-            {t.back}
-          </BackLink>
+          <div className="journal-post__end">
+            <BackLink className="journal-post__back">
+              <span className="journal-post__back-line" aria-hidden />
+              {t.back}
+            </BackLink>
+            <BackToTop className="journal-post__back">
+              <span aria-hidden>↑</span>
+            </BackToTop>
+          </div>
         </footer>
       </article>
       </main>

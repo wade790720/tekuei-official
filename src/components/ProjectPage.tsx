@@ -21,6 +21,7 @@ import '../styles/journal.css'
 import '../styles/project.css'
 import { DefaultHead } from './DefaultHead.tsx'
 import { PageHead } from './PageHead.tsx'
+import { BackToTop } from './BackToTop.tsx'
 import { creativeWorkLd, firstImage, imageUrl, pageUrl } from '../lib/seo.ts'
 
 const Editor = lazy(() => import('./Editor.tsx').then((m) => ({ default: m.Editor })))
@@ -141,10 +142,15 @@ export default function ProjectPage({ work }: { work: WorkData }) {
           </div>
 
           <footer className="journal-post__footer">
-            <Link to={localePath('/projects')} className="journal-post__back journal-post__back--end">
-              <span className="journal-post__back-line" aria-hidden />
-              {t.back}
-            </Link>
+            <div className="journal-post__end">
+              <Link to={localePath('/projects')} className="journal-post__back">
+                <span className="journal-post__back-line" aria-hidden />
+                {t.back}
+              </Link>
+              <BackToTop className="journal-post__back">
+                <span aria-hidden>↑</span>
+              </BackToTop>
+            </div>
           </footer>
         </article>
       </main>

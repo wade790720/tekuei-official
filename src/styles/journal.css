@@ -770,10 +770,22 @@
   color: var(--j-text-dim);
 }
 
-.journal-post__footer .journal-post__back--end {
+.journal-post__end {
   display: flex;
-  width: fit-content;
-  margin: var(--space-12) auto 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--space-12);
+  margin-top: var(--space-12);
+}
+
+.journal-post__end .journal-post__back {
+  margin-bottom: calc(var(--space-3) * -1);
+}
+
+button.journal-post__back {
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 

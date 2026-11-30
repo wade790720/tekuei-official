@@ -656,6 +656,31 @@ export const GROUPS: ComponentGroup[] = [
       },
 
       {
+        id: 'back-to-top',
+        name: 'BackToTop',
+        file: 'src/components/BackToTop.tsx',
+        summary: '捲回頁面最上面，焦點移到頁面的 h1',
+        hero: {
+          demo: 'back-to-top',
+          code: `<BackToTop className="journal-post__back">
+  <span aria-hidden>↑</span>
+</BackToTop>`,
+        },
+        api: [
+          {
+            description: 'button 元素，文字是「回到頂部」（英文版 Back to top），寫在 NAV_LABELS',
+            props: [
+              ['className', 'string', '—', '外觀交給呼叫的一方，文章頁尾用 journal-post__back，和「返回」連結同一個樣式'],
+              ['children', 'node', '—', '放在文字前面，例如箭頭'],
+            ],
+          },
+        ],
+        examples: [],
+        keyboard: [['Space / Enter', '捲回最上面']],
+        notes: ['平滑捲動；減少動態效果開啟時直接跳到最上面。', '捲完把焦點放在 main 裡的 h1，和換頁時一樣，鍵盤使用者從頁首接著讀。', 'Journal 文章、專案內頁、案例頁的文末都放在「返回」連結旁邊。'],
+      },
+
+      {
         id: 'breadcrumbs',
         name: 'Breadcrumbs',
         file: 'src/components/Breadcrumbs.tsx',

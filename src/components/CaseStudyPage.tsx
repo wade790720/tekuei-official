@@ -1,3 +1,4 @@
+import { BackToTop } from './BackToTop.tsx'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
 import { PROJECT_PAGE_LABELS, projectFacts, projectNumber, projectTitle } from '../data/work.ts'
@@ -68,10 +69,15 @@ export default function CaseStudyPage({ work, assets }: { work: WorkData; assets
             <RichText doc={doc} />
           </div>
           <footer className="journal-post__footer">
-            <Link to={localePath('/projects')} className="journal-post__back journal-post__back--end">
-              <span className="journal-post__back-line" aria-hidden />
-              {t.back}
-            </Link>
+            <div className="journal-post__end">
+              <Link to={localePath('/projects')} className="journal-post__back">
+                <span className="journal-post__back-line" aria-hidden />
+                {t.back}
+              </Link>
+              <BackToTop className="journal-post__back">
+                <span aria-hidden>↑</span>
+              </BackToTop>
+            </div>
           </footer>
         </article>
       </main>

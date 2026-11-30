@@ -19,6 +19,7 @@ import { OtpInput } from '../OtpInput.tsx'
 import { Tag, TagList } from '../Tag.tsx'
 import { ScrollShadow } from '../ScrollShadow.tsx'
 import { Breadcrumbs, BreadcrumbsItem } from '../Breadcrumbs.tsx'
+import { BackToTop } from '../BackToTop.tsx'
 import { Accordion, AccordionItem } from '../Accordion.tsx'
 import { Skeleton } from '../Skeleton.tsx'
 import { Marquee } from '../Marquee.tsx'
@@ -420,6 +421,11 @@ const DEMOS: Record<string, ComponentType> = {
   tag: () => <TagList tags={['AI', 'MARKETING', 'ENGINEERING']} />,
   'tag-outline': () => <TagList tags={['WEB DESIGN', 'EXHIBITION']} variant="outline" />,
   'tag-filter': () => <TagFilterDemo />,
+  'back-to-top': () => (
+    <BackToTop className="journal-post__back">
+      <span aria-hidden>↑</span>
+    </BackToTop>
+  ),
   breadcrumbs: () => (
     <Breadcrumbs label="導覽路徑">
       <BreadcrumbsItem href="/">首頁</BreadcrumbsItem>

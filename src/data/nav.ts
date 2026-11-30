@@ -4,12 +4,14 @@ export const NAV_LABELS = {
     close: '關閉選單',
     dialog: '網站導覽',
     lang: 'EN，切換為英文',
+    top: '回到頂部',
   },
   en: {
     open: 'Open menu',
     close: 'Close menu',
     dialog: 'Site navigation',
     lang: 'TW, switch to Chinese',
+    top: 'Back to top',
   },
 }
 
