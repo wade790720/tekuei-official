@@ -14,11 +14,17 @@ export function useCmsEditing<C>(cms: CmsSection<C>) {
   const deferredDraft = useDeferredValue(cms.draft)
   const dirty = useMemo(() => Boolean(deferredDraft) && JSON.stringify(deferredDraft) !== saved, [deferredDraft, saved])
 
-  const { isEditing, loading, startEditing } = cms
-  const { editing, getToken } = admin
+  const { isEditing, loading, denied, startEditing, cancelEditing } = cms
+  const { editing, getToken, logout, openGate } = admin
   useEffect(() => {
-    if (editing && !isEditing && !loading) void startEditing(getToken())
-  }, [editing, getToken, isEditing, loading, startEditing])
+    if (editing && !isEditing && !loading && !denied) void startEditing(getToken())
+  }, [editing, getToken, isEditing, loading, denied, startEditing])
+  useEffect(() => {
+    if (!denied) return
+    cancelEditing()
+    logout()
+    openGate()
+  }, [denied, cancelEditing, logout, openGate])
 
   const save = async () => {
     if (!isDirty(cms.draft) || cms.saving) return

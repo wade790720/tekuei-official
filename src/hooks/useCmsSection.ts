@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRevalidator } from 'react-router'
 import { siteDefaults } from '../data/siteDefaults.ts'
-import { fetchSiteData, saveSitePatch, SiteDataError } from '../lib/adminApi.ts'
+import { fetchSiteData, saveSitePatch, SiteDataDenied, SiteDataError } from '../lib/adminApi.ts'
 import { CMS_LABELS } from '../data/admin.ts'
 import { forgetLangSwitch } from '../lib/langSwitch.ts'
 import type { Dispatch, SetStateAction } from 'react'
@@ -16,6 +16,8 @@ export interface CmsSection<C> {
   draft: C | null
   /** Edit mode is reading the section from /api/data. */
   loading: boolean
+  /** /api/data refused the token, so there is no draft; the caller asks for the code again. */
+  denied: boolean
   saving: boolean
   error: string
   setError: Dispatch<SetStateAction<string>>
@@ -42,6 +44,7 @@ export function useCmsSection<K extends SectionKey>(
   const [content, setContent] = useState<C>(() => cloneContent(getDefault()))
   const [draft, setDraft] = useState<C | null>(null)
   const [loading, setLoading] = useState(false)
+  const [denied, setDenied] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [loadFailed, setLoadFailed] = useState('')
@@ -65,6 +68,12 @@ export function useCmsSection<K extends SectionKey>(
       next = sectionContent(remote?.data ?? siteDefaults)
       version = remote?.etag ?? null
     } catch (err) {
+      if (err instanceof SiteDataDenied) {
+        if (mine !== run.current) return
+        setDenied(true)
+        setLoading(false)
+        return
+      }
       next = sectionContent(siteDefaults)
       failed = err instanceof SiteDataError ? err.message : CMS_LABELS.loadFailed
     }
@@ -82,6 +91,7 @@ export function useCmsSection<K extends SectionKey>(
   const cancelEditing = useCallback(() => {
     run.current++
     setLoading(false)
+    setDenied(false)
     setDraft(null)
   }, [])
 
@@ -135,6 +145,7 @@ export function useCmsSection<K extends SectionKey>(
     savedContent: content,
     draft,
     loading,
+    denied,
     saving,
     error,
     setError,

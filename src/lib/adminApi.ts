@@ -47,6 +47,8 @@ export async function loginAdmin(password: string): Promise<{ token: string }> {
 
 /** Edit mode could not read data.json; the message says why, for the panel. */
 export class SiteDataError extends Error {}
+/** The stored token no longer works (expired, or ADMIN_SECRET changed). */
+export class SiteDataDenied extends SiteDataError {}
 
 export type SiteDataResponse = ParsedSiteData & { etag: string | null }
 let siteDataRequest: Promise<SiteDataResponse | null> | null = null
@@ -66,7 +68,7 @@ async function requestSiteData(token: string | null): Promise<SiteDataResponse |
   const res = await adminFetch('/api/data', { headers: { Accept: 'application/json', ...authHeader(token) } })
   if (res.status === 404) return null
   if (res.status === 429) throw new SiteDataError(CMS_LABELS.loadLocked)
-  if (res.status === 401) throw new SiteDataError(CMS_LABELS.loadDenied)
+  if (res.status === 401) throw new SiteDataDenied()
   if (!res.ok) throw new SiteDataError(CMS_LABELS.loadFailed)
   return { ...parseSiteData(await res.json()), etag: res.headers.get('ETag') }
 }
