@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { useAdmin } from '../../context/admin.ts'
 import { useJournal } from '../../context/journal.ts'
 import { useLang } from '../../i18n'
-import { listSiteImages, uploadSiteImage } from '../../lib/adminApi.ts'
+import { listSiteImages, uploadSiteFile } from '../../lib/adminApi.ts'
 import { getDoc } from '../../lib/richText.ts'
 import { RichText } from '../RichText.tsx'
 import type { Doc } from '../../lib/siteData.ts'
@@ -30,7 +30,7 @@ export function JournalPostBody({ slug, children }: JournalPostBodyProps) {
     cms.updateDraft((d) => {
       d.content[lang][slug] = { doc }
     })
-  const upload = async (file: File) => (await uploadSiteImage(file, admin.getToken())).url
+  const upload = async (file: File) => (await uploadSiteFile(file, admin.getToken())).url
   const images = () => listSiteImages(admin.getToken())
 
   return (

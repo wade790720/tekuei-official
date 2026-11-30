@@ -12,7 +12,7 @@ import { LABS } from '../../labs/index.ts'
 import { CMS_LABELS as T } from '../../data/admin.ts'
 import { useCmsEditing } from '../../hooks/useCmsEditing.ts'
 import { useLang, useLocalePath } from '../../i18n'
-import { uploadSiteImage } from '../../lib/adminApi.ts'
+import { uploadSiteFile } from '../../lib/adminApi.ts'
 import { emptyDoc, getDoc } from '../../lib/richText.ts'
 import type { Doc, ProjectType, WorkData, WorkItem } from '../../lib/siteData.ts'
 
@@ -173,7 +173,7 @@ export function ProjectEditPanel({ id, coded = false }: ProjectEditPanelProps) {
     setUploading(true)
     setUploadError('')
     try {
-      const { url } = await uploadSiteImage(file, admin.getToken())
+      const { url } = await uploadSiteFile(file, admin.getToken())
       set((x) => {
         x.thumbImage = { url }
       })

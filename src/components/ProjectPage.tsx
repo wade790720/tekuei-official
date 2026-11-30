@@ -9,12 +9,12 @@ import { Catalogue } from './work/Catalogue.tsx'
 import { ProjectHero } from './work/ProjectHero.tsx'
 import { useAdmin } from '../context/admin.ts'
 import { useWork } from '../context/work.ts'
-import { projectCover, withProjectVideo } from '../data/workMedia.ts'
+import { projectCover } from '../data/workMedia.ts'
 import { adjacentProjects, PROJECT_PAGE_LABELS, PROJECT_SECTIONS, projectBody, projectFacts, projectNumber, projectTitle, projectType } from '../data/work.ts'
 import { projectInEnglish, projectPageHref } from '../lib/projectHref.ts'
 import { useWorkContent } from '../hooks/useWorkContent.ts'
 import { useLang, useLocalePath } from '../i18n'
-import { listSiteImages, uploadSiteImage } from '../lib/adminApi.ts'
+import { listSiteImages, uploadSiteFile } from '../lib/adminApi.ts'
 import { docText, getDoc, safeHref } from '../lib/richText.ts'
 import type { Doc, WorkData, WorkItem } from '../lib/siteData.ts'
 import '../styles/journal.css'
@@ -64,10 +64,9 @@ export default function ProjectPage({ work, pages }: { work: WorkData; pages: st
     cms.updateDraft((d) => {
       d.content = { ...d.content, [lang]: { ...d.content?.[lang], [slug]: { doc: next } } }
     })
-  const upload = async (file: File) => (await uploadSiteImage(file, admin.getToken())).url
+  const upload = async (file: File) => (await uploadSiteFile(file, admin.getToken())).url
   const images = () => listSiteImages(admin.getToken())
-  const body = withProjectVideo(doc, slug, lang)
-  const saved = projectType(item) === 'exhibition' ? <Catalogue doc={body} /> : <RichText doc={body} />
+  const saved = projectType(item) === 'exhibition' ? <Catalogue doc={doc} /> : <RichText doc={doc} />
   const cover = projectCover(item)
   const adjacent = adjacentProjects(content.items, slug, pages)
   const near = (x: WorkItem | null) => x && { href: localePath(projectPageHref(x)), title: projectTitle(x), image: projectCover(x), kicker: `${t.num} ${projectNumber(content.items, x.id)}`, meta: x.client }

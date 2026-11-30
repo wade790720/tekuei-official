@@ -17,7 +17,8 @@
   gap: var(--space-4);
 }
 
-.gallery__grid li:nth-child(5n + 1) {
+.gallery__grid li:nth-child(5n + 1),
+.gallery__grid li:nth-child(5n + 2):last-child {
   grid-column: 1 / -1;
 }
 

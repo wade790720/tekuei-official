@@ -7,7 +7,7 @@ import { SiteFooter } from './SiteFooter.tsx'
 import { useAdmin } from '../context/admin.ts'
 import { useAbout } from '../context/about.ts'
 import { ABOUT_CLIENTS, ABOUT_META, aboutInEnglish } from '../data/about.ts'
-import { listSiteImages, uploadSiteImage } from '../lib/adminApi.ts'
+import { listSiteImages, uploadSiteFile } from '../lib/adminApi.ts'
 import { docText, getDoc } from '../lib/richText.ts'
 import { mountGrainHaze } from '../lib/grainHaze.ts'
 import { useLang } from '../i18n'
@@ -60,7 +60,7 @@ export default function AboutPage({ about }: { about: AboutPageData }) {
     cms.updateDraft((d) => {
       d[lang] = { doc: next }
     })
-  const upload = async (file: File) => (await uploadSiteImage(file, admin.getToken())).url
+  const upload = async (file: File) => (await uploadSiteFile(file, admin.getToken())).url
   const images = () => listSiteImages(admin.getToken())
   const saved = <RichText doc={doc} />
 

@@ -46,7 +46,7 @@ node scripts/checkPages.ts <網址>  # 每一頁的狀態碼、head、草稿
 | `src/assets/` | 圖片，依頁面分資料夾 |
 | `src/labs/` | Labs。`index.ts` 是清單，每個 lab 一個資料夾，元件、樣式、效果、素材都放在一起（依類型分資料夾的例外） |
 | `src/root.tsx`、`src/routes.ts`、`src/routes/` | 全站外殼，路由表，每一頁的 route module（loader、狀態碼）。只在伺服器執行的檔案叫 `*.server.ts` |
-| `workers/`、`functions/api/` | Worker 入口和 API：`/api/data`（讀寫都要密碼）、`/api/upload`、`/api/images`、`/api/file/*`、`/api/translate`、`/api/admin/verify` |
+| `workers/`、`functions/api/` | Worker 入口和 API：`/api/data`（讀寫都要密碼）、`/api/upload`（圖片和 mp4）、`/api/images`、`/api/file/*`、`/api/translate`、`/api/admin/verify` |
 | `src/components/PageHead.tsx`、`src/lib/seo.ts` | SEO：每一頁的 head 和 JSON-LD。`src/routes/sitemap.ts`、`llms.ts` 產生 sitemap 和 llms.txt |
 
 ## 寫程式的規則
