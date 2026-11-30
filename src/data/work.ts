@@ -49,8 +49,8 @@ const BUNDLED_EN: Record<string, Partial<WorkItem>> = {
 export const localizeWork = (work: WorkData, lang: Lang): WorkData => localizeIn(work, lang, BUNDLED_EN)
 
 export const PROJECT_PAGE_LABELS = {
-  zh: { home: '首頁', crumbs: '導覽路徑', back: '返回 Projects', notFound: '找不到這個專案', visit: '造訪網站', num: 'Project', type: 'Type', client: 'Client', scope: 'Scope', link: 'Link', noPage: '這個專案沒有內頁，卡片直接連到外部連結。在右邊的面板可以建立內頁。', untranslated: 'This project is only in Chinese for now.', contents: '目錄', photos: '{n} 張' },
-  en: { home: 'Home', crumbs: 'Breadcrumb', back: 'Back to Projects', notFound: 'Project not found', visit: 'Visit site', num: 'Project', type: 'Type', client: 'Client', scope: 'Scope', link: 'Link', noPage: '這個專案沒有內頁，卡片直接連到外部連結。在右邊的面板可以建立內頁。', untranslated: 'This project is only in Chinese for now.', contents: 'Contents', photos: '{n} photos' },
+  zh: { home: '首頁', crumbs: '導覽路徑', back: '返回 Projects', notFound: '找不到這個專案', visit: '造訪網站', num: 'Project', type: 'Type', client: 'Client', scope: 'Scope', link: 'Link', onView: 'On view', noPage: '這個專案沒有內頁，卡片直接連到外部連結。在右邊的面板可以建立內頁。', untranslated: 'This project is only in Chinese for now.', contents: '目錄', photos: '{n} 張' },
+  en: { home: 'Home', crumbs: 'Breadcrumb', back: 'Back to Projects', notFound: 'Project not found', visit: 'Visit site', num: 'Project', type: 'Type', client: 'Client', scope: 'Scope', link: 'Link', onView: 'On view', noPage: '這個專案沒有內頁，卡片直接連到外部連結。在右邊的面板可以建立內頁。', untranslated: 'This project is only in Chinese for now.', contents: 'Contents', photos: '{n} photos' },
 }
 
 /** The site's name alone: a long path does not fit in the fact row. A link that is not a full URL shows as written. */
@@ -64,16 +64,21 @@ export function linkLabel(link: string): string {
   return link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 }
 
-/** The row of facts a project's page opens with, read from its card: [label, lines, href?]. Empty ones are left out. */
+/**
+ * The row of facts a project's page opens with, read from its card: [label, lines, href?]. Empty ones are left out.
+ * An exhibition shows when and where it was on instead of a link.
+ */
 export type ProjectFact = [label: string, lines: string[], href?: string]
 export function projectFacts(item: WorkItem, lang: Lang): ProjectFact[] {
   const t = PROJECT_PAGE_LABELS[lang]
+  const type = projectType(item)
   const link = safeHref(item.link)
+  const onView = [item.date, item.venue].filter((line): line is string => Boolean(line))
   const facts: (ProjectFact | '' | 0 | null | undefined)[] = [
-    [t.type, [SECTION_NAMES[projectType(item)][lang]]],
+    [t.type, [SECTION_NAMES[type][lang]]],
     item.client && [t.client, [item.client]],
     item.tags?.length && [t.scope, item.tags],
-    link && [t.link, [linkLabel(link)], link],
+    type === 'exhibition' ? onView.length && [t.onView, onView] : link && [t.link, [linkLabel(link)], link],
   ]
   return facts.filter((f): f is ProjectFact => Array.isArray(f))
 }

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { localizeWork, projectLink, publishedWork, withCodeProjects } from '../src/lib/projectHref.ts'
-import { linkLabel } from '../src/data/work.ts'
+import { linkLabel, projectFacts } from '../src/data/work.ts'
 import type { CodeProject } from '../src/lib/projectHref.ts'
 import type { WorkData } from '../src/lib/siteData.ts'
 import { docOf, nodeAt } from './testDoc.ts'
@@ -65,4 +65,14 @@ test('the Link fact shows the site name, and a link that is not a full URL as wr
   assert.equal(linkLabel('https://'), '')
   assert.equal(linkLabel('mailto:hi@example.com'), 'mailto:hi@example.com')
   assert.equal(linkLabel('/projects/sre'), '/projects/sre')
+})
+
+test('an exhibition opens with when and where it was on, a website with its link', () => {
+  const item = { id: 'chaos', type: 'exhibition' as const, link: 'https://monolab.world/', date: '2022.05.20 – 05.22', venue: '台北 101', en: { venue: 'Taipei 101' } }
+  const labels = (facts: ReturnType<typeof projectFacts>) => facts.map(([label]) => label)
+  assert.deepEqual(projectFacts(item, 'zh').at(-1), ['On view', ['2022.05.20 – 05.22', '台北 101']])
+  assert.deepEqual(labels(projectFacts({ ...item, date: '', venue: '' }, 'zh')), ['Type'])
+  assert.deepEqual(projectFacts({ ...item, type: 'web' }, 'zh').at(-1), ['Link', ['monolab.world'], 'https://monolab.world/'])
+  const en = localizeWork({ items: [item] }, 'en').items[0]
+  assert.deepEqual(en && projectFacts(en, 'en').at(-1), ['On view', ['2022.05.20 – 05.22', 'Taipei 101']])
 })

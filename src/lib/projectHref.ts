@@ -31,6 +31,7 @@ function ownEnglish(item: WorkItem): Partial<WorkItem> {
   const own: Partial<WorkItem> = {}
   if (item.en?.client) own.client = item.en.client
   if (item.en?.title) own.title = item.en.title
+  if (item.en?.venue) own.venue = item.en.venue
   return own
 }
 

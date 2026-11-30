@@ -67,13 +67,17 @@ export interface WorkItem {
   descriptionLines?: string[]
   tags?: string[]
   link?: string
+  /** An exhibition's dates, as written, shared by both languages. */
+  date?: string
+  /** An exhibition's venue. */
+  venue?: string
   thumbBg?: string
   thumbSvg?: string
   /** The cover: the list card and the top of the project page. */
   thumbImage?: ImageRef
   draft?: boolean
   /** English written in the edit panel; empty fields fall back to the bundled or Chinese text. */
-  en?: { client?: string; title?: string }
+  en?: { client?: string; title?: string; venue?: string }
 }
 
 export interface WorkData {
@@ -152,6 +156,8 @@ const ITEM_SPEC: Spec = {
   descriptionLines: 'strings',
   tags: 'strings',
   link: 'string',
+  date: 'string',
+  venue: 'string',
   thumbBg: 'string',
   thumbSvg: 'string',
   thumbImage: 'image',
@@ -203,7 +209,7 @@ function parseJournal(v: unknown): JournalData | null {
 }
 
 const parseItem = (v: unknown): v is WorkItem =>
-  isRecord(v) && isString(v.id) && fieldsOk(v, ITEM_SPEC) && (v.en === undefined || (isRecord(v.en) && fieldsOk(v.en, { client: 'string', title: 'string' })))
+  isRecord(v) && isString(v.id) && fieldsOk(v, ITEM_SPEC) && (v.en === undefined || (isRecord(v.en) && fieldsOk(v.en, { client: 'string', title: 'string', venue: 'string' })))
 
 const bodiesOk = (content: unknown) =>
   !isRecord(content) || LANGS.every((l) => content[l] === undefined || parseBodies(content[l]) !== null)

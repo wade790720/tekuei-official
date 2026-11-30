@@ -155,8 +155,11 @@ export function ProjectEditPanel({ id, coded = false }: ProjectEditPanelProps) {
       const x = d.items.find((y) => y.id === id)
       if (x) change(x)
     })
-  const text = lang === 'en' ? { title: item.en?.title ?? '', client: item.en?.client ?? '' } : { title: projectTitle(item), client: item.client }
-  const setText = (key: 'title' | 'client', value: string) =>
+  const text =
+    lang === 'en'
+      ? { title: item.en?.title ?? '', client: item.en?.client ?? '', venue: item.en?.venue ?? '' }
+      : { title: projectTitle(item), client: item.client, venue: item.venue ?? '' }
+  const setText = (key: 'title' | 'client' | 'venue', value: string) =>
     set((x) => {
       if (lang === 'en') x.en = { ...x.en, [key]: value }
       else {
@@ -214,7 +217,7 @@ export function ProjectEditPanel({ id, coded = false }: ProjectEditPanelProps) {
             <TranslateSection
               zhDoc={getDoc(projectBody(draft, id, 'zh'))}
               enDoc={getDoc(projectBody(draft, id, 'en'))}
-              fields={{ title: projectTitle(item), client: item.client }}
+              fields={{ title: projectTitle(item), client: item.client, venue: item.venue }}
               onDone={({ doc, fields }: { doc: Doc; fields: Record<string, string> }) => {
                 cms.updateDraft((d) => {
                   d.content = { ...d.content, en: { ...d.content?.en, [id]: { doc } } }
@@ -252,6 +255,16 @@ export function ProjectEditPanel({ id, coded = false }: ProjectEditPanelProps) {
           </Button>
         </div>
       </FormRow>
+      {sectionOf(item) === 'exhibition' ? (
+        <>
+          <FormRow label="展期" htmlFor="cms-project-date" hint="內頁開場的 On view，中英文共用">
+            <TextField id="cms-project-date" value={item.date ?? ''} onChange={(v) => set((x) => (x.date = v))} placeholder="填入時間" />
+          </FormRow>
+          <FormRow label="地點" htmlFor="cms-project-venue" hint={lang === 'en' ? '留空時顯示中文地點' : '寫在展期下面'}>
+            <TextField id="cms-project-venue" value={text.venue} onChange={(v) => setText('venue', v)} placeholder="填入地點" />
+          </FormRow>
+        </>
+      ) : null}
       <FormRow label="外部連結" htmlFor="cms-project-link" hint={hasPage ? '專案的網站。顯示在內頁的標題下方' : coded ? '內頁寫在程式碼裡，這個欄位目前用不到' : '沒有內頁時，卡片直接連到這個網址'}>
         <TextField id="cms-project-link" value={item.link ?? ''} onChange={(v) => set((x) => (x.link = v.trim()))} placeholder="https://" />
       </FormRow>
