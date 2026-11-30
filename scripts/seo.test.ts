@@ -116,7 +116,7 @@ describe('sitemap and llms.txt', () => {
     const other = journal.posts.zh[1].slug
     assert.match(xml, new RegExp(`<loc>https://tekuei.com/en/journal/${other}</loc>`))
     assert.match(xml, new RegExp(`<loc>https://tekuei.com/journal/${other}</loc><lastmod>[^<]+</lastmod><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tekuei.com/journal/${other}"/><xhtml:link rel="alternate" hreflang="en" href="https://tekuei.com/en/journal/${other}"/><xhtml:link rel="alternate" hreflang="x-default"`))
-    assert.match(xml, /<loc>https:\/\/tekuei.com\/en\/labs\/living-portrait<\/loc>/)
+    assert.match(xml, /<loc>https:\/\/tekuei.com\/en\/labs\/ascii-reveal<\/loc>/)
     assert.doesNotMatch(xml, /\/cases\//)
   })
 
@@ -134,8 +134,8 @@ describe('sitemap and llms.txt', () => {
     assert.deepEqual(cases.slice(0, work.length).map((w) => w.id), work.map((w) => w.id))
     const text = llmsTxt(journal, cases, siteCases(work, undefined, 'en'), true)
     assert.match(text, /^# TEKUEI/)
-    assert.match(text, /\[Living Portrait\]\(https:\/\/tekuei.com\/labs\/living-portrait\)/)
-    assert.match(text, /\[Living Portrait\]\(https:\/\/tekuei.com\/en\/labs\/living-portrait\)/)
+    assert.match(text, /\[ASCII Reveal\]\(https:\/\/tekuei.com\/labs\/ascii-reveal\)/)
+    assert.match(text, /\[ASCII Reveal\]\(https:\/\/tekuei.com\/en\/labs\/ascii-reveal\)/)
   })
 
   it('lists only the English posts that have an English body under English', () => {

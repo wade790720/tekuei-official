@@ -1,7 +1,7 @@
 import type { LabId } from './index.ts'
 
 export const LAB_PROMPTS: Record<LabId, string> = {
-  'living-portrait': `Build an interactive hero section with three stacked layers on one full-screen canvas.
+  'ascii-reveal': `Build an interactive hero section with three stacked layers on one full-screen canvas.
 
 Layers, back to front:
 1. A background photo that covers the viewport.

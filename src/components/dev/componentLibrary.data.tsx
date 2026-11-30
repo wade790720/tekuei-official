@@ -1137,12 +1137,12 @@ export const GROUPS: ComponentGroup[] = [
       {
         id: 'hero-fx',
         name: 'mountHeroFx',
-        file: 'src/labs/living-portrait/heroFx.ts',
-        summary: 'Living Portrait 的互動：游標移到人物上出現追蹤框和 ASCII，雙擊出現 glitch',
+        file: 'src/labs/ascii-reveal/heroFx.ts',
+        summary: 'ASCII Reveal 的互動：游標移到人物上出現追蹤框和 ASCII，雙擊出現 glitch',
         hero: { code: `useEffect(() => mountHeroFx({ root, bg, cut, alt, canvas }), [])` },
         api: [
           {
-            description: '依賴同一個資料夾裡三張圖的尺寸和焦點位置，只用在 Living Portrait',
+            description: '依賴同一個資料夾裡三張圖的尺寸和焦點位置，只用在 ASCII Reveal',
             props: [['els', '{ root, bg, cut, alt, canvas }', '—', '必填，Hero 的根元素、三張圖和 canvas']],
           },
         ],

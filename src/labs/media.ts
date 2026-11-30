@@ -1,12 +1,12 @@
-import portraitThumb from './living-portrait/thumb.webp'
-import portraitVideo from './living-portrait/preview.mp4'
+import portraitThumb from './ascii-reveal/thumb.webp'
+import portraitVideo from './ascii-reveal/preview.mp4'
 import shatterThumb from './shatter-footer/thumb.webp'
 import { labLinks } from './index.ts'
 import type { LabId } from './index.ts'
 import type { Lang, WorkItem } from '../lib/siteData.ts'
 
 export const LAB_THUMBS: Record<LabId, { url: string; video?: string }> = {
-  'living-portrait': { url: portraitThumb, video: portraitVideo },
+  'ascii-reveal': { url: portraitThumb, video: portraitVideo },
   'shatter-footer': { url: shatterThumb },
 }
 

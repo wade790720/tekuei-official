@@ -223,7 +223,7 @@ Token 都在 `src/styles/tokens.css`。底層是兩組 12 階色階：`--gray-1�
 |---|---|---|
 | `src/lib/koiPond.ts` | 首頁 Hero | 字元拼成的錦鯉在文字後面游，點一下水面丟飼料，附近的錦鯉游過來吃 |
 | `src/lib/grainHaze.ts` | 首頁 Hero，錦鯉的背景；About 的背景 | 一塊柔邊的光碎成沙粒，明暗很慢地流動。在首頁它和錦鯉算同一個招牌效果，在 About 它是那一頁唯一的效果 |
-| `src/labs/living-portrait/heroFx.ts` | Labs 的 Living Portrait | hover 出現追蹤框和 ASCII，雙擊出現 glitch |
+| `src/labs/ascii-reveal/heroFx.ts` | Labs 的 ASCII Reveal | hover 出現追蹤框和 ASCII，雙擊出現 glitch |
 | `src/lib/glyphField.ts` | Journal 頁首 | 字元雨，游標附近的字會亮 |
 | `src/lib/glyphReveal.ts` | 展覽的專案內頁 | 照片捲進畫面時先畫成等寬字元，字元越來越細，再淡入成照片。一個固定的 Canvas 畫所有正在出現的照片，全部出現後停止 |
 | `src/lib/measureLines.ts` | Projects 頁首 | 量測標註線：標出頁首寬度和高度的尺寸線，尺上的小三角形跟著游標的水平位置移動 |

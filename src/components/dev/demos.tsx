@@ -34,8 +34,8 @@ import { mountKoiPond } from '../../lib/koiPond.ts'
 import { mountShatterImage } from '../../labs/shatter-footer/shatterImage.ts'
 import { playWaterRipple } from '../../lib/waterRipple.ts'
 import { SOUNDS } from '../../lib/uiSound.ts'
-import heroImage from '../../labs/living-portrait/bg.webp'
-import cutImage from '../../labs/living-portrait/cut.webp'
+import heroImage from '../../labs/ascii-reveal/bg.webp'
+import cutImage from '../../labs/ascii-reveal/cut.webp'
 import seaImage from '../../labs/shatter-footer/sea.webp'
 import demoClip from '../../assets/dev/demo-clip.mp4'
 
@@ -426,7 +426,7 @@ const DEMOS: Record<string, ComponentType> = {
     <PostNav
       variant="feature"
       label="其他專案"
-      prev={{ href: '/projects', title: 'Living Portrait' }}
+      prev={{ href: '/projects', title: 'ASCII Reveal' }}
       next={{ href: '/projects', title: 'Shatter Footer', image: seaImage, kicker: 'Project 09', meta: 'Labs' }}
     />
   ),

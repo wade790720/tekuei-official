@@ -261,5 +261,6 @@ export function llmsTxt(journal: JournalData, cases: CaseLink[], enCases: CaseLi
 }
 
 export const MOVED: Record<string, string> = {
-  '/cases/living-portrait': '/labs/living-portrait',
+  '/cases/living-portrait': '/labs/ascii-reveal',
+  '/labs/living-portrait': '/labs/ascii-reveal',
 }

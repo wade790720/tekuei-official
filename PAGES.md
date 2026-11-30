@@ -81,11 +81,11 @@
 - 網址是 `/labs/<id>`。版面照 Framer Marketplace 的元件頁，由上到下：`Breadcrumbs`（首頁、Projects、標題）、標題、一句說明、標籤，右邊兩顆按鈕「全螢幕預覽」和「複製提示詞」；可以直接玩的預覽框（16:10，手機 3:4，lab 可以用 `previewAspect` 改比例）；「關於」幾段介紹，右欄是年份和參考來源；「更多 Labs」列出其他 lab 的縮圖；最後是 `SiteFooter`。
 - 這一頁是推廣用的：介紹文字讓人知道效果怎麼做，「複製提示詞」把一段英文 brief 放進剪貼簿，貼給 AI 就能重做一份。介紹寫在 `index.ts` 的 `intro`（雙語），prompt 寫在 `prompts.ts`（只有英文）。
 - 效果本身在 `/labs/<id>/live`，沒有頁首和頁尾。預覽框用 iframe 放它，所以效果自己的捲動和固定的 Canvas 不會影響外面的頁面。「全螢幕預覽」在新分頁打開它。
-- 舊網址 `/cases/living-portrait` 301 轉到 `/labs/living-portrait`，其他 `/cases/<slug>` 301 轉到 `/projects/<slug>`。轉址寫在 `src/routes/moved-case.ts`，對照表是 `src/lib/seo.ts` 的 `MOVED`。
+- 舊網址 `/cases/living-portrait` 和改名前的 `/labs/living-portrait`（含 `/live`）301 轉到 `/labs/ascii-reveal`，其他 `/cases/<slug>` 301 轉到 `/projects/<slug>`。轉址寫在 `src/routes/moved-case.ts` 和 Lab 頁的 loader，對照表是 `src/lib/seo.ts` 的 `MOVED`。
 - 不存在的 `/projects/<slug>` 和 `/labs/<id>` 由各自的 loader 回 404 狀態碼，畫面顯示找不到。
 - 每個 lab 都要寫參考來源、介紹和 prompt。
 - Projects 列表的卡片只放圖片，不放影片。從客戶網站錄的導覽影片放在內頁的影片卡片。Labs 的卡片仍然可以是影片（`src/labs/media.ts`），減少動態效果開啟時只顯示 webp。
-- 現有兩個：`living-portrait`（`LivingPortrait`，首頁改版前的 Hero）、`shatter-footer`（`ShatterFooter`，Journal 改版前的頁尾）。
+- 現有兩個：`ascii-reveal`（`AsciiReveal`，首頁改版前的 Hero）、`shatter-footer`（`ShatterFooter`，Journal 改版前的頁尾）。
 - Shatter Footer：四欄（品牌、Explore、Resources、Contact）。Resources 讀 `HOME_FOOTER` 的 `resources`，FAQ 和 Privacy policy 還沒有頁面，先顯示成文字。下面是版畫海浪（`shatterImage.ts`），露出 35% 時由碎片拼起來，文字依序淡入。預覽框是 4:3，比預設高，海浪才能接近全寬。live 頁的頁尾佔滿一個螢幕，海浪縮到剛好放得下，所以在預覽框裡也看得到整個效果。燈塔在圖的 75% 處，海浪變窄時仍讓這一點落在寬度的 75%，對齊第三條虛線；畫面太矮時（手機的預覽框）海浪至少佔 40% 高，其餘往下捲。
 
 ## About

@@ -1,6 +1,6 @@
 import type { Lang } from '../lib/siteData.ts'
 
-export type LabId = 'living-portrait' | 'shatter-footer'
+export type LabId = 'ascii-reveal' | 'shatter-footer'
 
 export interface LabText {
   title: string
@@ -22,10 +22,10 @@ export interface Lab {
 
 export const LABS: Lab[] = [
   {
-    id: 'living-portrait',
+    id: 'ascii-reveal',
     year: '2026',
     zh: {
-      title: 'Living Portrait',
+      title: 'ASCII Reveal',
       subtitle: 'INTERACTIVE HERO',
       summary: '名字夾在背景和人物之間，滑過人物會出現追蹤框和 ASCII 字元，雙擊出現 glitch',
       tags: ['Canvas', 'Interaction'],
@@ -37,7 +37,7 @@ export const LABS: Lab[] = [
       ],
     },
     en: {
-      title: 'Living Portrait',
+      title: 'ASCII Reveal',
       subtitle: 'INTERACTIVE HERO',
       summary: 'A name between the background and the figure. Hover the figure for tracking boxes and ASCII, double-click for a glitch.',
       tags: ['Canvas', 'Interaction'],
