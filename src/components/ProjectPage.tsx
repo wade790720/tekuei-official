@@ -49,7 +49,7 @@ export default function ProjectPage({ work, pages }: { work: WorkData; pages: st
   if (!item || (!zh && !editing)) {
     return (
       <div className="journal-page journal-page--post">
-        <DefaultHead title={item ? `${title} · Projects · TEKUEI` : 'Not Found · Projects · TEKUEI'} />
+        <DefaultHead title={item ? `${title} · Projects · TEKUEI` : `${t.notFound} · Projects · TEKUEI`} />
         <div className="journal-not-found">
           <div className="journal-not-found__num">—</div>
           <h1>{t.notFound}</h1>
@@ -144,7 +144,7 @@ export default function ProjectPage({ work, pages }: { work: WorkData; pages: st
           </div>
 
           <footer className="journal-post__footer">
-            <PostNav variant="feature" label={t.more} prev={near(adjacent.prev)} next={near(adjacent.next)} />
+            <PostNav variant="feature" prevLabel={t.prev} nextLabel={t.next} label={t.more} prev={near(adjacent.prev)} next={near(adjacent.next)} />
             <div className="journal-post__end">
               <Link to={localePath('/projects')} className="journal-post__back">
                 <span className="journal-post__back-line" aria-hidden />

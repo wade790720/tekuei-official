@@ -32,8 +32,8 @@ export const JOURNAL_FILTER = {
 
 /** Text on a post page outside the post itself. */
 export const JOURNAL_POST_LABELS = {
-  zh: { back: '返回 Journal', notFound: '文章不存在', crumbs: '導覽路徑', home: '首頁', untranslated: '這篇文章目前只有中文', share: '分享這篇文章', shareTo: '分享到', copy: '複製連結', copied: '已複製', copyFailed: '複製失敗' },
-  en: { back: 'Back to Journal', notFound: 'Post not found', crumbs: 'Breadcrumb', home: 'Home', untranslated: 'This post is only in Chinese for now.', share: 'Share this post', shareTo: 'Share on', copy: 'Copy link', copied: 'Copied', copyFailed: 'Copy failed' },
+  zh: { back: '返回 Journal', notFound: '文章不存在', crumbs: '導覽路徑', postNav: '上一篇和下一篇', prev: '上一篇', next: '下一篇', home: '首頁', untranslated: '這篇文章目前只有中文', share: '分享這篇文章', shareTo: '分享到', copy: '複製連結', copied: '已複製', copyFailed: '複製失敗' },
+  en: { back: 'Back to Journal', notFound: 'Post not found', crumbs: 'Breadcrumb', postNav: 'Previous and next posts', prev: 'Previous', next: 'Next', home: 'Home', untranslated: 'This post is only in Chinese for now.', share: 'Share this post', shareTo: 'Share on', copy: 'Copy link', copied: 'Copied', copyFailed: 'Copy failed' },
 }
 
 /** A post as readers see it: an English post with no body yet shows the Chinese one, marked `untranslated`. */

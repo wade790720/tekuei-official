@@ -26,6 +26,15 @@
         "value": "instrument serif",
         "createdAt": "2026-11-27T20:33:48.390Z",
         "reason": "DESIGN.md 字型表：Instrument Serif 是站上規定的品牌字型（--font-serif）；root.tsx 只是把原本 index.html 的 Google Fonts 連結搬過來"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/Editor.tsx"
+        ],
+        "createdAt": "2026-11-30T14:44:17.427Z",
+        "reason": "Claude: L829 is a Tiptap parseHTML selector string 'img[src]' for pasted HTML, not a rendered img tag"
       }
     ]
   }

@@ -97,10 +97,10 @@ export function JournalPostEditPanel({ slug }: { slug: string }) {
       }
     >
       <FormRow label="標題" htmlFor="cms-title">
-        <TextField id="cms-title" value={post.title} onChange={(v) => setPost('title', v)} placeholder="文章標題" />
+        <TextField id="cms-title" value={post.title} onChange={(v) => setPost('title', v)} placeholder="填入文章標題" />
       </FormRow>
       <FormRow label="英文副標" htmlFor="cms-title-en">
-        <TextField id="cms-title-en" value={post.titleEn} onChange={(v) => setPost('titleEn', v)} placeholder="English subtitle" />
+        <TextField id="cms-title-en" value={post.titleEn} onChange={(v) => setPost('titleEn', v)} placeholder="填入英文副標" />
       </FormRow>
       <FormRow label="標籤" htmlFor="cms-tags" hint="用逗號分開，例如 AI, MARKETING。中英文共用">
         <TagsInput key={slug} id="cms-tags" tags={postTags(post)} parse={parseTags} onChange={(tags: string[]) => setShared('tags', tags)} />
@@ -185,7 +185,7 @@ export function JournalListEditPanel() {
               id="cms-new-slug"
               value={slug}
               onChange={(v) => setSlug(v.trim().toLowerCase())}
-              placeholder="my-post"
+              placeholder="填入網址代稱"
               aria-invalid={Boolean(slugError) || undefined}
               onKeyDown={(e) => e.key === 'Enter' && create()}
             />

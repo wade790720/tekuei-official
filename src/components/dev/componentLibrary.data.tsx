@@ -764,7 +764,7 @@ export const GROUPS: ComponentGroup[] = [
         ],
         examples: [],
         notes: [
-          '項目之間 64px，文字是 18px 的 --font-serif、--text-secondary。左右各 10% 用 mask-image 淡出。',
+          '項目之間 64px，外層設定 --marquee-gap 可以改成別的間距。文字是 18px 的 --font-serif、--text-secondary。左右各 10% 用 mask-image 淡出。',
           '項目太少、一份清單比容器窄時，清單會自動重複，畫面上不會出現空隙。',
           '第二份清單和重複的項目加上 aria-hidden，螢幕閱讀器只讀一次。',
           '減少動態效果開啟時不捲動，項目置中換行排列。',
@@ -905,11 +905,13 @@ export const GROUPS: ComponentGroup[] = [
               ['prev', 'PostNavItem | null', '—', '上一個：href、title，選填 state（router state）'],
               ['next', 'PostNavItem | null', '—', '下一個，同上。feature 另外讀 image（封面）、kicker（標題上方的小字）、meta（標題下方的小字）'],
               ['variant', `'plain' | 'feature'`, `'plain'`, 'plain：兩個連結並排，手機上一欄。feature：上一個是一行小字，下一個是開場預告'],
+              ['prevLabel', 'string', `'Previous'`, '上一個標題前面的字。中文頁傳「上一篇」（Journal）或「上一個」（專案）'],
+              ['nextLabel', 'string', `'Next'`, '下一個標題前面的字；feature 的跑馬燈用它開頭，也是連結名稱的開頭'],
             ],
           },
         ],
         examples: [],
-        notes: ['plain 是 Journal 的寫法：標籤加一行小字標題。', 'feature 是專案內頁和案例頁的寫法：下一個是一條圖帶，封面鋪滿、下半部漸暗，上面是編號、和開場圖同字級的標題、單位，高度約半個螢幕，手機 4:5 並貼齊螢幕左右邊緣。滑過時照片微微放大、漸暗變淡，頁面有 --crop-marks 時四角浮出裁切線。', '點下去時用 View Transitions 把這張封面接成下一頁的開場圖（ProjectHero），減少動態效果開啟時直接換頁。'],
+        notes: ['plain 是 Journal 的寫法：標籤加一行小字標題。', 'feature 是專案內頁的寫法：上一個是圖帶上方的一行小字；圖帶頂端是跑馬燈（Marquee），重複跑 nextLabel 加 kicker（NEXT PROJECT 03），等寬大寫 14px，每輪之間是對位記號 ⌖，右下角有一顆圓形的「→」。下一個是一條圖帶，封面鋪滿、下半部漸暗，上面是編號、和開場圖同字級的標題、單位，高度約半個螢幕，手機 4:5 並貼齊螢幕左右邊緣。滑過時照片微微放大、漸暗變淡，頁面有 --crop-marks 時四角浮出裁切線。', '點下去時用 View Transitions 把這張封面接成下一頁的開場圖（ProjectHero），減少動態效果開啟時直接換頁。'],
       },
 
       {

@@ -7,9 +7,9 @@
 .marquee__track {
   display: flex;
   flex-shrink: 0;
-  gap: 64px;
+  gap: var(--marquee-gap, 64px);
   margin: 0;
-  padding: 0 64px 0 0;
+  padding: 0 var(--marquee-gap, 64px) 0 0;
   list-style: none;
   animation: marquee-run var(--marquee-s, 60s) linear infinite;
 }

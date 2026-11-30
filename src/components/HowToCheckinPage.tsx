@@ -62,10 +62,10 @@ function StepBody({ body }: { body: Step['body'] }) {
   return <p className="howto-checkin-step__body">{body}</p>
 }
 
-function StepMedia({ item }: { item: Step }) {
+function StepMedia({ item, label }: { item: Step; label: string }) {
   if (item.images?.length) {
     return (
-      <figure className="howto-checkin-step__figures" aria-label="tutorial screenshots">
+      <figure className="howto-checkin-step__figures" aria-label={label}>
         {item.images.map((img) => (
           <img
             key={img.src}
@@ -131,7 +131,7 @@ export default function HowToCheckinPage() {
           <div className="howto-checkin-rule__line" />
         </div>
 
-        <section className="howto-checkin-steps" aria-label="check-in steps">
+        <section className="howto-checkin-steps" aria-label={meta.steps}>
           <ol className="howto-checkin-steps__list">
             {steps.map((item) => {
               const hasMedia = Boolean(item.images?.length || item.image)
@@ -167,7 +167,7 @@ export default function HowToCheckinPage() {
                       </a>
                     )}
                   </div>
-                  <StepMedia item={item} />
+                  <StepMedia item={item} label={meta.screenshots} />
                 </div>
               </li>
               )

@@ -90,7 +90,7 @@ export function WorkListEditPanel() {
               id="cms-new-project"
               value={slug}
               onChange={(v) => setSlug(v.trim().toLowerCase())}
-              placeholder="my-project"
+              placeholder="填入網址代稱"
               aria-invalid={Boolean(slugError) || undefined}
               onKeyDown={(e) => e.key === 'Enter' && create()}
             />

@@ -2,10 +2,14 @@ export const HOW_TO_CHECKIN_META = {
   zh: {
     title: 'TEKUEI · 報到教學',
     description: '活動報名成功後，請依步驟完成 LINE 報到手續，約 1 分鐘即可完成。',
+    screenshots: '教學截圖',
+    steps: '報到步驟',
   },
   en: {
     title: 'TEKUEI · Check-In Guide',
     description: 'After registering, follow these steps to complete your LINE check-in. Takes about 1 minute.',
+    screenshots: 'Tutorial screenshots',
+    steps: 'Check-in steps',
   },
 }
 

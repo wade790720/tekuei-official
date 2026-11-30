@@ -72,6 +72,7 @@ const RESOURCES = [
 
 export const HOME_FOOTER = {
   zh: {
+    nav: '頁尾導覽',
     titles: { explore: 'Explore', resources: 'Resources', contact: 'Contact' },
     explore: [
       { label: 'About', href: '/about' },
@@ -82,6 +83,7 @@ export const HOME_FOOTER = {
     contact: CONTACT,
   },
   en: {
+    nav: 'Footer',
     titles: { explore: 'Explore', resources: 'Resources', contact: 'Contact' },
     explore: [
       { label: 'About', href: '/about' },

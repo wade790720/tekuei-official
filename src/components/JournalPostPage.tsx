@@ -49,7 +49,7 @@ export default function JournalPostPage({ journal: reader, english }: { journal:
   if (!post || !content) {
     return (
       <div className="journal-page journal-page--post">
-        <DefaultHead title="Not Found · Journal · TEKUEI" />
+        <DefaultHead title={`${t.notFound} · Journal · TEKUEI`} />
         <div className="journal-not-found">
           <div className="journal-not-found__num">—</div>
           <h1>{t.notFound}</h1>
@@ -101,7 +101,9 @@ export default function JournalPostPage({ journal: reader, english }: { journal:
         <footer className="journal-post__footer">
           <div className="journal-post__sig">{sig}</div>
           <PostNav
-            label="post navigation"
+            label={t.postNav}
+            prevLabel={t.prev}
+            nextLabel={t.next}
             prev={prev && { href: localePath(`/journal/${prev.slug}`), title: prev.title, state: fromList ? { fromList: fromList + 1 } : undefined }}
             next={next && { href: localePath(`/journal/${next.slug}`), title: next.title, state: fromList ? { fromList: fromList + 1 } : undefined }}
           />

@@ -17,7 +17,7 @@ export function SiteFooter() {
   const { lang } = useLang()
   const localePath = useLocalePath()
   const pathname = stripLang(useLocation().pathname)
-  const { explore, contact } = HOME_FOOTER[lang]
+  const { explore, contact, nav: navLabel } = HOME_FOOTER[lang]
   const email = contact.find((c) => c.href?.startsWith('mailto:'))?.href
   const links = [...explore, ...(email ? [{ label: 'Contact', href: email }] : [])]
   const socials = contact.flatMap((c) => {
@@ -59,7 +59,7 @@ export function SiteFooter() {
           <Link to={localePath('/')} className="site-footer__logo">TEKUEI</Link>
           <span className="site-footer__copy">© {new Date().getFullYear()}</span>
         </div>
-        <nav ref={nav} aria-label="Footer" className="site-footer__nav">
+        <nav ref={nav} aria-label={navLabel} className="site-footer__nav">
           <ul className="site-footer__links" onPointerLeave={() => setHot(-1)}>
             {links.map((l, i) => {
               const props = {

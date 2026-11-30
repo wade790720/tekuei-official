@@ -74,7 +74,7 @@ const UI = {
     hint: '僅用於課程通知，不會用於其他用途。',
     preview: '將送出',
     submitIdle: '提交資料',
-    submitBusy: 'Sending ...',
+    submitBusy: '送出中……',
     invalidPhone: '請輸入正確的手機號碼',
     emptyPhone: '請輸入手機號碼',
     submitFailed: '提交失敗，請稍後再試',
