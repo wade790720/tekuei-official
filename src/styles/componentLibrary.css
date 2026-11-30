@@ -1031,6 +1031,10 @@
   border-radius: var(--radius-lg);
 }
 
+.doc-example__preview > :is(.gallery, .carousel) {
+  margin: 0;
+}
+
 
 .doc-prose > :first-child > :first-child,
 .doc-prose > :first-child {

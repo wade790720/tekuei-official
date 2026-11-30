@@ -34,10 +34,20 @@ import { mountKoiPond } from '../../lib/koiPond.ts'
 import { mountShatterImage } from '../../labs/shatter-footer/shatterImage.ts'
 import { playWaterRipple } from '../../lib/waterRipple.ts'
 import { SOUNDS } from '../../lib/uiSound.ts'
-import heroImage from '../../labs/ascii-reveal/bg.webp'
-import cutImage from '../../labs/ascii-reveal/cut.webp'
 import seaImage from '../../labs/shatter-footer/sea.webp'
 import demoClip from '../../assets/dev/demo-clip.mp4'
+
+const dream = (id: string, alt: string) => ({ src: `https://tekuei.com/api/file/images/${id}.webp`, alt })
+const DREAM = [
+  dream('bac2b163-f23e-42d4-b695-bac6274d4b2b', '紅色的光點鋪滿天花板與地面，觀眾坐在其中'),
+  dream('79f0afd0-d043-4fd9-82fb-ea25e691600a', '黑白畫面，牆上是雪花般的光，地面散落著光點，演奏者坐在鋼琴前'),
+  dream('f25dd5db-cacb-4fdd-883e-7aa35a17dd0a', '觀眾圍坐在地面白色的漣漪光圈旁，鋼琴在光圈中央'),
+  dream('0e511633-1c9e-479f-bbbe-ba221359ddec', '橙金色的漩渦投影前，演奏者在鋼琴前，旁邊立著麥克風'),
+  dream('c26c7412-a2c9-4d07-bcbf-a64b4ebb962a', '暗場中，地面亮起一片紅色的光，鋼琴在遠處'),
+  dream('2674d30a-b22e-4120-8229-7fa450091447', '藍白色的弧形光線像星軌一樣鋪滿牆面'),
+  dream('f54e6360-22bd-41a9-9c00-5102f7253bb6', '粉紅色的花朵投影和彩色光點鋪在地面'),
+]
+const DREAM_VIDEO = 'https://www.youtube.com/watch?v=ZftxHSOXO9Q'
 
 const SAMPLE_CODE = `// Stream a reply and let the model call two tools.
 const result = streamText({
@@ -302,7 +312,7 @@ function IoPane({ dir, title, meta, className = '', children }: IoPaneProps) {
   )
 }
 
-const sampleImages = async () => [heroImage, cutImage, seaImage].map((url) => ({ url, size: 0, uploaded: '2026-11-30T00:00:00.000Z' }))
+const sampleImages = async () => DREAM.map(({ src: url }) => ({ url, size: 0, uploaded: '2026-11-30T00:00:00.000Z' }))
 const Editor = lazy(() => import('../Editor.tsx').then((m) => ({ default: m.Editor })))
 
 function EditorDemo() {
@@ -325,40 +335,26 @@ const DEMOS: Record<string, ComponentType> = {
   code: () => <CodeBlock lang="ts" filename="route.ts" code={SAMPLE_CODE} />,
   'code-shell': () => <CodeBlock lang="bash" code={'# install and run\nnpm install\nnpm run dev'} />,
   'code-plain': () => <CodeBlock lang="css" code={'.journal-card {\n  padding: var(--space-4);\n}'} />,
-  image: () => <ImageCard src={heroImage} alt="示範：Hero 背景圖" caption="滿版" />,
-  'image-frame': () => <ImageCard src={cutImage} alt="示範：人物去背圖" caption="frame" frame />,
-  video: () => <VideoPlayer src={demoClip} caption="示範影片" />,
+  image: () => <ImageCard {...DREAM[0]} caption="滿版" />,
+  'image-frame': () => <ImageCard {...DREAM[5]} caption="frame" frame />,
+  video: () => <VideoPlayer src={demoClip} caption="夢境與孤寂的邊界" />,
   'video-loop': () => <VideoPlayer src={demoClip} caption="播完重新播放" loop />,
+  'video-youtube': () => <VideoPlayer src={DREAM_VIDEO} caption="夢境與孤寂的邊界" />,
   slides: () => (
     <Carousel
-      slides={[
-        { src: heroImage, alt: '示範：Hero 背景圖', caption: '第一張' },
-        { src: seaImage, alt: '示範：Shatter Footer 的海浪', caption: '第二張' },
-        { src: cutImage, alt: '示範：人物去背圖', caption: '第三張' },
-      ]}
+      slides={DREAM.slice(0, 4).map((p, i) => ({ ...p, caption: `第 ${i + 1} 張` }))}
     />
   ),
   gallery: () => (
     <Gallery
-      photos={[
-        { src: heroImage, alt: '示範：Hero 背景圖', caption: '第一張' },
-        { src: cutImage, alt: '示範：人物去背圖' },
-        { src: seaImage, alt: '示範：Shatter Footer 的海浪', caption: '第三張' },
-        { src: seaImage, alt: '示範：Shatter Footer 的海浪' },
-        { src: heroImage, alt: '示範：Hero 背景圖', caption: '第五張' },
-        { src: cutImage, alt: '示範：人物去背圖', caption: '第六張' },
-      ]}
+      photos={DREAM.map((p, i) => (i % 2 ? p : { ...p, caption: `第 ${i + 1} 張` }))}
     />
   ),
   'featured-photos': () => (
     <FeaturedPhotos
-      title="示範作品"
-      text={'創作者姓名\n一兩句說明，寫這件作品在做什麼。'}
-      photos={[
-        { src: heroImage, alt: '示範：Hero 背景圖' },
-        { src: seaImage, alt: '示範：Shatter Footer 的海浪' },
-        { src: cutImage, alt: '示範：人物去背圖' },
-      ]}
+      title="夢境與孤寂的邊界"
+      text={'填入創作者\n填入一兩句說明，寫這件作品在做什麼。'}
+      photos={DREAM.slice(0, 5)}
     />
   ),
   'menu-actions': () => <ActionMenuDemo />,
@@ -427,7 +423,7 @@ const DEMOS: Record<string, ComponentType> = {
       variant="feature"
       label="其他專案"
       prev={{ href: '/projects', title: 'ASCII Reveal' }}
-      next={{ href: '/projects', title: 'Shatter Footer', image: seaImage, kicker: 'Project 09', meta: 'Labs' }}
+      next={{ href: '/projects', title: '夢境與孤寂的邊界', image: DREAM[0].src, kicker: 'Project 09', meta: '填入單位' }}
     />
   ),
   'back-to-top': () => (

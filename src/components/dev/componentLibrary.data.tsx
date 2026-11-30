@@ -263,73 +263,6 @@ export const GROUPS: ComponentGroup[] = [
         ],
       },
       {
-        id: 'featured-photos',
-        name: 'FeaturedPhotos',
-        file: 'src/components/FeaturedPhotos.tsx',
-        summary: '一件作品配一段文字：一邊是一張大圖，另一邊是標題、說明和每張照片的縮圖',
-        hero: {
-          demo: 'featured-photos',
-          code: `<FeaturedPhotos title="作品名" text={'創作者\n一句說明'} photos={[{ src, alt }, …]} />`,
-        },
-        api: [
-          {
-            description: '以 section 元素渲染，標題是 h3。每張縮圖是一顆按鈕，按下後那張照片換到大圖的位置。文章裡排法是「作品」的 slidesCard 節點由 RichText 轉成 FeaturedPhotos',
-            props: [
-              ['photos', '{ src, alt, caption? }[]', '—', '必填。第一張先顯示成大圖。只有一張時沒有縮圖'],
-              ['title', 'string', '—', '作品名'],
-              ['text', 'string', '—', '創作者和說明。換行會保留，創作者可以自己一行'],
-            ],
-          },
-        ],
-        examples: [],
-        keyboard: [
-          ['Tab', '在縮圖之間移動'],
-          ['Enter / Space', '把聚焦的縮圖換成大圖'],
-        ],
-        notes: [
-          '大圖的圓角用 --featured-radius 調整，寫在上層元素。專案內頁在手機上設成 0，大圖貼齊螢幕邊緣。',
-          '大圖佔 65%，文字和縮圖佔 31%，中間 32px。縮圖兩張一排，貼齊大圖的下緣。',
-          '大圖和縮圖都是 16:9，比例不同的照片會裁切置中。',
-          '目前的縮圖是不透明加一圈白線，其他的是半透明，所以不只靠顏色分辨。',
-          '容器比 720px 窄時改成上下排：大圖、文字、縮圖四張一排。看的是容器的寬度，不是螢幕的寬度。',
-          '減少動態效果開啟時，縮圖的透明度不做過渡。',
-        ],
-      },
-      {
-        id: 'gallery',
-        name: 'Gallery',
-        file: 'src/components/Gallery.tsx',
-        summary: '一面照片牆，兩張一排，每五張有一張佔滿整排，點一張放大檢視',
-        hero: {
-          demo: 'gallery',
-          code: `<Gallery photos={[{ src, alt: '展場入口', caption: '開幕當天' }, …]} />`,
-        },
-        api: [
-          {
-            description: '照片牆是一個清單，每張照片是一顆按鈕。放大檢視用 dialog 元素。文章裡排法是「圖庫」的 slidesCard 節點由 RichText 轉成 Gallery',
-            props: [
-              ['photos', '{ src, alt, caption? }[]', '—', '必填。alt 是按鈕的名稱，沒有 alt 時用「第 n 張，共 total 張」'],
-              ['limit', 'number', '—', '頁面上只排出前幾張，下面一顆「顯示全部 N 張」，按下後從下一張開始放大檢視。照片不超過這個數字時沒有按鈕'],
-            ],
-          },
-        ],
-        examples: [],
-        keyboard: [
-          ['Enter / Space', '放大聚焦的照片'],
-          ['← / →', '放大檢視時，切到上一張或下一張，到頭會繞回另一端'],
-          ['Esc', '關閉放大檢視，焦點回到原本的照片'],
-        ],
-        notes: [
-          '兩張一排，由左到右、由上到下，順序就是 photos 的順序。每五張的第一張佔滿整排，最後一排只剩一張時也佔滿整排，不留半格空白。768px 以下一張一排。',
-          '每格固定 16:9，比例不同的照片會裁切置中。放大檢視顯示完整的照片。',
-          '圓角用 --gallery-radius 調整（預設 20px，768px 以下 12px），寫在上層元素。專案內頁在手機上設成 0，照片貼齊螢幕邊緣。',
-          '圖說疊在照片下緣，滑鼠移上去或鍵盤聚焦時出現。觸控裝置一直顯示。',
-          '寬度 900px 以上時，比容器左右各寬 80px，和 Carousel 相同。在文章頁裡和內文同寬。',
-          '放大檢視時頁面不能捲動，點照片以外的地方也會關閉。',
-          '減少動態效果開啟時，照片不放大，放大檢視不淡入。',
-        ],
-      },
-      {
         id: 'video-player',
         name: 'VideoPlayer',
         file: 'src/components/VideoPlayer.tsx',
@@ -358,6 +291,7 @@ export const GROUPS: ComponentGroup[] = [
             id: 'youtube',
             title: 'YouTube',
             description: 'src 是 YouTube 連結時，換成 YouTube 的播放器（隱私模式 youtube-nocookie.com），比例 16:9',
+            demo: 'video-youtube',
             code: `<VideoPlayer src="https://youtu.be/VIDEO_ID" caption="說明" />`,
           },
         ],
@@ -883,36 +817,6 @@ export const GROUPS: ComponentGroup[] = [
         ],
       },
 
-      {
-        id: 'post-nav',
-        name: 'PostNav',
-        file: 'src/components/PostNav.tsx',
-        summary: '文末的上一篇、下一篇：兩個連結並排，或把下一個畫成它的開場預告',
-        hero: {
-          demo: 'post-nav',
-          code: `<PostNav
-  variant="feature"
-  label="其他專案"
-  prev={{ href: '/projects/monolab', title: 'MONOLAB Official' }}
-  next={{ href: '/projects/chaos-experiment', title: '混沌實驗室', image: cover, kicker: 'Project 07', meta: 'Wade' }}
-/>`,
-        },
-        api: [
-          {
-            description: 'nav 元素。前後都沒有時不畫任何東西，只有一邊時另一邊留空，連結維持在原本那一側',
-            props: [
-              ['label', 'string', '—', '必填，nav 的無障礙名稱'],
-              ['prev', 'PostNavItem | null', '—', '上一個：href、title，選填 state（router state）'],
-              ['next', 'PostNavItem | null', '—', '下一個，同上。feature 另外讀 image（封面）、kicker（標題上方的小字）、meta（標題下方的小字）'],
-              ['variant', `'plain' | 'feature'`, `'plain'`, 'plain：兩個連結並排，手機上一欄。feature：上一個是一行小字，下一個是開場預告'],
-              ['prevLabel', 'string', `'Previous'`, '上一個標題前面的字。中文頁傳「上一篇」（Journal）或「上一個」（專案）'],
-              ['nextLabel', 'string', `'Next'`, '下一個標題前面的字；feature 的跑馬燈用它開頭，也是連結名稱的開頭'],
-            ],
-          },
-        ],
-        examples: [],
-        notes: ['plain 是 Journal 的寫法：標籤加一行小字標題。', 'feature 是專案內頁的寫法：上一個是圖帶上方的一行小字；圖帶頂端是跑馬燈（Marquee），重複跑 nextLabel 加 kicker（NEXT PROJECT 03），等寬大寫 14px，每輪之間是對位記號 ⌖，右下角有一顆圓形的「→」。下一個是一條圖帶，封面鋪滿、下半部漸暗，上面是編號、和開場圖同字級的標題、單位，高度約半個螢幕，手機 4:5 並貼齊螢幕左右邊緣。滑過時照片微微放大、漸暗變淡，頁面有 --crop-marks 時四角浮出裁切線。', '點下去時用 View Transitions 把這張封面接成下一頁的開場圖（ProjectHero），減少動態效果開啟時直接換頁。'],
-      },
 
       {
         id: 'scroll-shadow',
@@ -1013,6 +917,110 @@ export const GROUPS: ComponentGroup[] = [
           '減少動態效果開啟時不動，只顯示灰色方塊。',
           'Journal 列表在 R2 資料回來之前，用它排出精選文章和三列文章的形狀。',
         ],
+      },
+    ],
+  },
+  {
+    id: 'blocks',
+    title: 'Blocks',
+    intro: '由幾個元件組成、自帶版面的一段介面，整段放進頁面或文章，只換內容',
+    items: [
+      {
+        id: 'featured-photos',
+        name: 'FeaturedPhotos',
+        file: 'src/components/FeaturedPhotos.tsx',
+        summary: '一件作品配一段文字：一邊是一張大圖，另一邊是標題、說明和每張照片的縮圖',
+        hero: {
+          demo: 'featured-photos',
+          code: `<FeaturedPhotos title="作品名" text={'創作者\n一句說明'} photos={[{ src, alt }, …]} />`,
+        },
+        api: [
+          {
+            description: '以 section 元素渲染，標題是 h3。每張縮圖是一顆按鈕，按下後那張照片換到大圖的位置。文章裡排法是「作品」的 slidesCard 節點由 RichText 轉成 FeaturedPhotos',
+            props: [
+              ['photos', '{ src, alt, caption? }[]', '—', '必填。第一張先顯示成大圖。只有一張時沒有縮圖'],
+              ['title', 'string', '—', '作品名'],
+              ['text', 'string', '—', '創作者和說明。換行會保留，創作者可以自己一行'],
+            ],
+          },
+        ],
+        examples: [],
+        keyboard: [
+          ['Tab', '在縮圖之間移動'],
+          ['Enter / Space', '把聚焦的縮圖換成大圖'],
+        ],
+        notes: [
+          '大圖的圓角用 --featured-radius 調整，寫在上層元素。專案內頁在手機上設成 0，大圖貼齊螢幕邊緣。',
+          '大圖佔 65%，文字和縮圖佔 31%，中間 32px。縮圖兩張一排，貼齊大圖的下緣。',
+          '大圖和縮圖都是 16:9，比例不同的照片會裁切置中。',
+          '目前的縮圖是不透明加一圈白線，其他的是半透明，所以不只靠顏色分辨。',
+          '容器比 720px 窄時改成上下排：大圖、文字、縮圖四張一排。看的是容器的寬度，不是螢幕的寬度。',
+          '減少動態效果開啟時，縮圖的透明度不做過渡。',
+        ],
+      },
+      {
+        id: 'gallery',
+        name: 'Gallery',
+        file: 'src/components/Gallery.tsx',
+        summary: '一面照片牆，兩張一排，每五張有一張佔滿整排，點一張放大檢視',
+        hero: {
+          demo: 'gallery',
+          code: `<Gallery photos={[{ src, alt: '展場入口', caption: '開幕當天' }, …]} />`,
+        },
+        api: [
+          {
+            description: '照片牆是一個清單，每張照片是一顆按鈕。放大檢視用 dialog 元素。文章裡排法是「圖庫」的 slidesCard 節點由 RichText 轉成 Gallery',
+            props: [
+              ['photos', '{ src, alt, caption? }[]', '—', '必填。alt 是按鈕的名稱，沒有 alt 時用「第 n 張，共 total 張」'],
+              ['limit', 'number', '—', '頁面上只排出前幾張，下面一顆「顯示全部 N 張」，按下後從下一張開始放大檢視。照片不超過這個數字時沒有按鈕'],
+            ],
+          },
+        ],
+        examples: [],
+        keyboard: [
+          ['Enter / Space', '放大聚焦的照片'],
+          ['← / →', '放大檢視時，切到上一張或下一張，到頭會繞回另一端'],
+          ['Esc', '關閉放大檢視，焦點回到原本的照片'],
+        ],
+        notes: [
+          '兩張一排，由左到右、由上到下，順序就是 photos 的順序。每五張的第一張佔滿整排，最後一排只剩一張時也佔滿整排，不留半格空白。768px 以下一張一排。',
+          '每格固定 16:9，比例不同的照片會裁切置中。放大檢視顯示完整的照片。',
+          '圓角用 --gallery-radius 調整（預設 20px，768px 以下 12px），寫在上層元素。專案內頁在手機上設成 0，照片貼齊螢幕邊緣。',
+          '圖說疊在照片下緣，滑鼠移上去或鍵盤聚焦時出現。觸控裝置一直顯示。',
+          '寬度 900px 以上時，比容器左右各寬 80px，和 Carousel 相同。在文章頁裡和內文同寬。',
+          '放大檢視時頁面不能捲動，點照片以外的地方也會關閉。',
+          '減少動態效果開啟時，照片不放大，放大檢視不淡入。',
+        ],
+      },
+      {
+        id: 'post-nav',
+        name: 'PostNav',
+        file: 'src/components/PostNav.tsx',
+        summary: '文末的上一篇、下一篇：兩個連結並排，或把下一個畫成它的開場預告',
+        hero: {
+          demo: 'post-nav',
+          code: `<PostNav
+  variant="feature"
+  label="其他專案"
+  prev={{ href: '/projects/monolab', title: 'MONOLAB Official' }}
+  next={{ href: '/projects/chaos-experiment', title: '混沌實驗室', image: cover, kicker: 'Project 07', meta: 'Wade' }}
+/>`,
+        },
+        api: [
+          {
+            description: 'nav 元素。前後都沒有時不畫任何東西，只有一邊時另一邊留空，連結維持在原本那一側',
+            props: [
+              ['label', 'string', '—', '必填，nav 的無障礙名稱'],
+              ['prev', 'PostNavItem | null', '—', '上一個：href、title，選填 state（router state）'],
+              ['next', 'PostNavItem | null', '—', '下一個，同上。feature 另外讀 image（封面）、kicker（標題上方的小字）、meta（標題下方的小字）'],
+              ['variant', `'plain' | 'feature'`, `'plain'`, 'plain：兩個連結並排，手機上一欄。feature：上一個是一行小字，下一個是開場預告'],
+              ['prevLabel', 'string', `'Previous'`, '上一個標題前面的字。中文頁傳「上一篇」（Journal）或「上一個」（專案）'],
+              ['nextLabel', 'string', `'Next'`, '下一個標題前面的字；feature 的跑馬燈用它開頭，也是連結名稱的開頭'],
+            ],
+          },
+        ],
+        examples: [],
+        notes: ['plain 是 Journal 的寫法：標籤加一行小字標題。', 'feature 是專案內頁的寫法：上一個是圖帶上方的一行小字；圖帶頂端是跑馬燈（Marquee），重複跑 nextLabel 加 kicker（NEXT PROJECT 03），等寬大寫 14px，每輪之間是對位記號 ⌖，右下角有一顆圓形的「→」。下一個是一條圖帶，封面鋪滿、下半部漸暗，上面是編號、和開場圖同字級的標題、單位，高度約半個螢幕，手機 4:5 並貼齊螢幕左右邊緣。滑過時照片微微放大、漸暗變淡，頁面有 --crop-marks 時四角浮出裁切線。', '點下去時用 View Transitions 把這張封面接成下一頁的開場圖（ProjectHero），減少動態效果開啟時直接換頁。'],
       },
     ],
   },
