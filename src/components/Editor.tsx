@@ -1036,7 +1036,8 @@ export const Editor = memo(function Editor({ doc, onChange, upload, images, prev
   return (
     <div className="cms-ed" ref={root} onMouseMove={track} hidden={previewing}>
       <EditorContent editor={editor} />
-      {previewing ? null : (
+      {/* useEditor returns null while rendering on the server, whatever its type says. */}
+      {previewing || !editor ? null : (
         <>
           <BlockGutter editor={editor} block={block} gutterRef={gutter} />
           <Toolbar editor={editor} />
