@@ -729,47 +729,6 @@
   text-align: center;
 }
 
-.journal-post__nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-8);
-}
-
-.journal-post__nav-link {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  text-decoration: none;
-  color: inherit;
-  padding: var(--space-6) 0;
-  border-top: 0.5px solid var(--line);
-  transition: opacity var(--duration-slow) var(--ease-touch);
-}
-
-@media (hover: hover) {
-  .journal-post__nav-link:hover {
-    opacity: 0.75;
-  }
-}
-
-.journal-post__nav-link--next {
-  text-align: right;
-  align-items: flex-end;
-}
-
-.journal-post__nav-label {
-  font-family: var(--font-label);
-  font-size: var(--type-label);
-  letter-spacing: var(--type-label-ls);
-  color: var(--j-stone);
-}
-
-.journal-post__nav-title {
-  font-size: var(--type-small);
-  letter-spacing: 0;
-  color: var(--j-text-dim);
-}
-
 .journal-post__end {
   display: flex;
   flex-wrap: wrap;
@@ -872,14 +831,6 @@ button.journal-post__back {
     text-align: right;
   }
 
-  .journal-post__nav {
-    grid-template-columns: 1fr;
-  }
-
-  .journal-post__nav-link--next {
-    text-align: left;
-    align-items: flex-start;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,13 +1,15 @@
 import { BackToTop } from './BackToTop.tsx'
+import { PostNav } from './PostNav.tsx'
+import { projectPageHref } from '../lib/projectHref.ts'
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
-import { PROJECT_PAGE_LABELS, projectFacts, projectNumber, projectTitle } from '../data/work.ts'
+import { adjacentProjects, PROJECT_PAGE_LABELS, projectFacts, projectNumber, projectTitle } from '../data/work.ts'
 import type { ProjectFact } from '../data/work.ts'
 import { projectCover } from '../data/workMedia.ts'
 import { useCaseContent } from '../hooks/useCaseContent.ts'
 import { useWorkContent } from '../hooks/useWorkContent.ts'
 import { useLang, useLocalePath } from '../i18n'
-import type { CaseAssets, WorkData } from '../lib/siteData.ts'
+import type { CaseAssets, WorkData, WorkItem } from '../lib/siteData.ts'
 import { caseDoc } from '../lib/caseDoc.ts'
 import { RichText } from './RichText.tsx'
 import { SiteFooter } from './SiteFooter.tsx'
@@ -23,12 +25,13 @@ import { creativeWorkLd, imageUrl, pageUrl } from '../lib/seo.ts'
  * @param work  the loader's cards, for this case's number, title and facts
  * @param assets  the pictures stored in R2 for this case
  */
-export default function CaseStudyPage({ work, assets }: { work: WorkData; assets: CaseAssets | undefined }) {
+export default function CaseStudyPage({ work, assets, pages }: { work: WorkData; assets: CaseAssets | undefined; pages: string[] }) {
   const { slug = '' } = useParams<{ slug: string }>()
   const { lang } = useLang()
   const localePath = useLocalePath()
   const data = useCaseContent(slug, assets)
-  const { items } = useWorkContent(work).content
+  const workContent = useWorkContent(work).content
+  const { items } = workContent
   const doc = useMemo(() => (data ? caseDoc(data, lang) : null), [data, lang])
   const t = PROJECT_PAGE_LABELS[lang]
 
@@ -38,6 +41,8 @@ export default function CaseStudyPage({ work, assets }: { work: WorkData; assets
   const listed = projectNumber(items, slug)
   const item = items.find((x) => x.id === slug)
   const cover = projectCover(item) || hero.image?.url
+  const adjacent = adjacentProjects(items, slug, pages)
+  const near = (x: WorkItem | null) => x && { href: localePath(projectPageHref(x)), title: projectTitle(x), image: projectCover(x), kicker: `${t.num} ${projectNumber(items, x.id)}`, meta: x.client }
   const site = hero.meta.find((m) => m.href)
   const facts: ProjectFact[] = item
     ? [...projectFacts(item, lang), ...(item.link || !site ? [] : [[t.link, site.lines, site.href] satisfies ProjectFact])]
@@ -69,6 +74,7 @@ export default function CaseStudyPage({ work, assets }: { work: WorkData; assets
             <RichText doc={doc} />
           </div>
           <footer className="journal-post__footer">
+            <PostNav variant="feature" label={t.more} prev={near(adjacent.prev)} next={near(adjacent.next)} />
             <div className="journal-post__end">
               <Link to={localePath('/projects')} className="journal-post__back">
                 <span className="journal-post__back-line" aria-hidden />

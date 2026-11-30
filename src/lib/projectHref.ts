@@ -24,8 +24,11 @@ export const projectInEnglish = (work: WorkData | undefined, id: string): boolea
 export function projectLink(item: WorkItem, work?: WorkData): string {
   const link = safeHref(item.link)
   if (link && !item.caseHref && !projectBody(work, item.id, 'zh')) return link
-  return safeHref(projectHref(item.caseHref)) ?? `/projects/${item.id}`
+  return projectPageHref(item)
 }
+
+/** A project's own page, written in code or in the editor. */
+export const projectPageHref = (item: WorkItem): string => safeHref(projectHref(item.caseHref)) ?? `/projects/${item.id}`
 
 function ownEnglish(item: WorkItem): Partial<WorkItem> {
   const own: Partial<WorkItem> = {}

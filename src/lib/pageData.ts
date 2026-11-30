@@ -66,18 +66,21 @@ export interface ProjectPageData {
   /** The pictures stored for one of the first three cases, whose text is code. */
   assets?: CaseAssets
   found: boolean
+  /** Ids of the projects with a page of their own, for the previous and next links: `work` carries only this page's body. */
+  pages: string[]
 }
 
 /** @param isCase  one of the first three cases (CASE_BY_SLUG), whose page is code */
 export function projectPage(site: SiteData, slug: string, isCase: boolean): ProjectPageData {
   const work = readerWork(site)
-  if (isCase) return { work: { items: work.items }, assets: site.cases?.[slug], found: true }
+  const pages = work.items.filter((x) => projectLink(x, work).startsWith('/')).map((x) => x.id)
+  if (isCase) return { work: { items: work.items }, assets: site.cases?.[slug], found: true, pages }
   const found = work.items.some((x) => x.id === slug) && Boolean(projectBody(work, slug, 'zh'))
   const content = eachLang((lang): Record<string, Body> => {
     const body = found && projectBody(work, slug, lang)
     return body ? { [slug]: body } : {}
   })
-  return { work: { items: work.items, content }, found }
+  return { work: { items: work.items, content }, found, pages }
 }
 
 export const aboutPage = (site: SiteData): AboutPageData => site.aboutPage ?? getDefaultAbout()

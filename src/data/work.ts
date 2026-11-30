@@ -27,6 +27,17 @@ export const PROJECT_SECTIONS: ({ id: ProjectType } & Localized<string>)[] = (['
 /** The section a project is listed in. */
 export const projectType = (item: WorkItem): ProjectType => item.type ?? PROJECT_TYPES[item.id] ?? 'web'
 
+/**
+ * The projects before and after this one on the Projects list, skipping drafts and those with no page of their own.
+ * @param pages  ids of the projects with a page
+ */
+export function adjacentProjects(items: WorkItem[], id: string, pages: string[]): { prev: WorkItem | null; next: WorkItem | null } {
+  const order = PROJECT_SECTIONS.flatMap((s) => items.filter((x) => projectType(x) === s.id && !x.draft && pages.includes(x.id)))
+  const i = order.findIndex((x) => x.id === id)
+  if (i < 0) return { prev: null, next: null }
+  return { prev: order[i - 1] ?? null, next: order[i + 1] ?? null }
+}
+
 /** A project's number on the Projects list, as two digits: section by section, in saved order. */
 export const projectNumber = (items: WorkItem[], id: string): string =>
   String(PROJECT_SECTIONS.flatMap((s) => items.filter((x) => projectType(x) === s.id)).findIndex((x) => x.id === id) + 1).padStart(2, '0')
@@ -49,8 +60,8 @@ const BUNDLED_EN: Record<string, Partial<WorkItem>> = {
 export const localizeWork = (work: WorkData, lang: Lang): WorkData => localizeIn(work, lang, BUNDLED_EN)
 
 export const PROJECT_PAGE_LABELS = {
-  zh: { home: '首頁', crumbs: '導覽路徑', back: '返回 Projects', notFound: '找不到這個專案', visit: '造訪網站', num: 'Project', type: 'Type', client: 'Client', scope: 'Scope', link: 'Link', onView: 'On view', noPage: '這個專案沒有內頁，卡片直接連到外部連結。在右邊的面板可以建立內頁。', untranslated: 'This project is only in Chinese for now.', contents: '目錄', intro: '前言', photos: '{n} 張' },
-  en: { home: 'Home', crumbs: 'Breadcrumb', back: 'Back to Projects', notFound: 'Project not found', visit: 'Visit site', num: 'Project', type: 'Type', client: 'Client', scope: 'Scope', link: 'Link', onView: 'On view', noPage: '這個專案沒有內頁，卡片直接連到外部連結。在右邊的面板可以建立內頁。', untranslated: 'This project is only in Chinese for now.', contents: 'Contents', intro: 'Introduction', photos: '{n} photos' },
+  zh: { home: '首頁', crumbs: '導覽路徑', back: '返回 Projects', notFound: '找不到這個專案', visit: '造訪網站', num: 'Project', type: 'Type', client: 'Client', scope: 'Scope', link: 'Link', onView: 'On view', noPage: '這個專案沒有內頁，卡片直接連到外部連結。在右邊的面板可以建立內頁。', untranslated: 'This project is only in Chinese for now.', contents: '目錄', more: '其他專案', intro: '前言', photos: '{n} 張' },
+  en: { home: 'Home', crumbs: 'Breadcrumb', back: 'Back to Projects', notFound: 'Project not found', visit: 'Visit site', num: 'Project', type: 'Type', client: 'Client', scope: 'Scope', link: 'Link', onView: 'On view', noPage: '這個專案沒有內頁，卡片直接連到外部連結。在右邊的面板可以建立內頁。', untranslated: 'This project is only in Chinese for now.', contents: 'Contents', more: 'More projects', intro: 'Introduction', photos: '{n} photos' },
 }
 
 /** The site's name alone: a long path does not fit in the fact row. A link that is not a full URL shows as written. */

@@ -883,6 +883,35 @@ export const GROUPS: ComponentGroup[] = [
       },
 
       {
+        id: 'post-nav',
+        name: 'PostNav',
+        file: 'src/components/PostNav.tsx',
+        summary: '文末的上一篇、下一篇：兩個連結並排，或把下一個畫成它的開場預告',
+        hero: {
+          demo: 'post-nav',
+          code: `<PostNav
+  variant="feature"
+  label="其他專案"
+  prev={{ href: '/projects/monolab', title: 'MONOLAB Official' }}
+  next={{ href: '/projects/chaos-experiment', title: '混沌實驗室', image: cover, kicker: 'Project 07', meta: 'Wade' }}
+/>`,
+        },
+        api: [
+          {
+            description: 'nav 元素。前後都沒有時不畫任何東西，只有一邊時另一邊留空，連結維持在原本那一側',
+            props: [
+              ['label', 'string', '—', '必填，nav 的無障礙名稱'],
+              ['prev', 'PostNavItem | null', '—', '上一個：href、title，選填 state（router state）'],
+              ['next', 'PostNavItem | null', '—', '下一個，同上。feature 另外讀 image（封面）、kicker（標題上方的小字）、meta（標題下方的小字）'],
+              ['variant', `'plain' | 'feature'`, `'plain'`, 'plain：兩個連結並排，手機上一欄。feature：上一個是一行小字，下一個是開場預告'],
+            ],
+          },
+        ],
+        examples: [],
+        notes: ['plain 是 Journal 的寫法：標籤加一行小字標題。', 'feature 是專案內頁和案例頁的寫法：下一個是一條圖帶，封面鋪滿、下半部漸暗，上面是編號、和開場圖同字級的標題、單位，高度約半個螢幕，手機 4:5 並貼齊螢幕左右邊緣。滑過時照片微微放大、漸暗變淡，頁面有 --crop-marks 時四角浮出裁切線。', '點下去時用 View Transitions 把這張封面接成下一頁的開場圖（ProjectHero），減少動態效果開啟時直接換頁。'],
+      },
+
+      {
         id: 'scroll-shadow',
         name: 'ScrollShadow',
         file: 'src/components/ScrollShadow.tsx',

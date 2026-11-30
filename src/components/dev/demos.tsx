@@ -20,6 +20,7 @@ import { Tag, TagList } from '../Tag.tsx'
 import { ScrollShadow } from '../ScrollShadow.tsx'
 import { Breadcrumbs, BreadcrumbsItem } from '../Breadcrumbs.tsx'
 import { BackToTop } from '../BackToTop.tsx'
+import { PostNav } from '../PostNav.tsx'
 import { Accordion, AccordionItem } from '../Accordion.tsx'
 import { Skeleton } from '../Skeleton.tsx'
 import { Marquee } from '../Marquee.tsx'
@@ -421,6 +422,14 @@ const DEMOS: Record<string, ComponentType> = {
   tag: () => <TagList tags={['AI', 'MARKETING', 'ENGINEERING']} />,
   'tag-outline': () => <TagList tags={['WEB DESIGN', 'EXHIBITION']} variant="outline" />,
   'tag-filter': () => <TagFilterDemo />,
+  'post-nav': () => (
+    <PostNav
+      variant="feature"
+      label="其他專案"
+      prev={{ href: '/projects', title: 'Living Portrait' }}
+      next={{ href: '/projects', title: 'Shatter Footer', image: seaImage, kicker: 'Project 09', meta: 'Labs' }}
+    />
+  ),
   'back-to-top': () => (
     <BackToTop className="journal-post__back">
       <span aria-hidden>↑</span>

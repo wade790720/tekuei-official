@@ -10,25 +10,26 @@ import { ProjectHero } from './work/ProjectHero.tsx'
 import { useAdmin } from '../context/admin.ts'
 import { useWork } from '../context/work.ts'
 import { projectCover, withProjectVideo } from '../data/workMedia.ts'
-import { PROJECT_PAGE_LABELS, PROJECT_SECTIONS, projectBody, projectFacts, projectNumber, projectTitle, projectType } from '../data/work.ts'
-import { projectInEnglish } from '../lib/projectHref.ts'
+import { adjacentProjects, PROJECT_PAGE_LABELS, PROJECT_SECTIONS, projectBody, projectFacts, projectNumber, projectTitle, projectType } from '../data/work.ts'
+import { projectInEnglish, projectPageHref } from '../lib/projectHref.ts'
 import { useWorkContent } from '../hooks/useWorkContent.ts'
 import { useLang, useLocalePath } from '../i18n'
 import { listSiteImages, uploadSiteImage } from '../lib/adminApi.ts'
 import { docText, getDoc, safeHref } from '../lib/richText.ts'
-import type { Doc, WorkData } from '../lib/siteData.ts'
+import type { Doc, WorkData, WorkItem } from '../lib/siteData.ts'
 import '../styles/journal.css'
 import '../styles/project.css'
 import { DefaultHead } from './DefaultHead.tsx'
 import { PageHead } from './PageHead.tsx'
 import { BackToTop } from './BackToTop.tsx'
+import { PostNav } from './PostNav.tsx'
 import { creativeWorkLd, firstImage, imageUrl, pageUrl } from '../lib/seo.ts'
 
 const Editor = lazy(() => import('./Editor.tsx').then((m) => ({ default: m.Editor })))
 const ProjectEditPanel = lazy(() => import('./work/WorkEditPanel.tsx').then((m) => ({ default: m.ProjectEditPanel })))
 
 /** A project whose page is written in the editor: a title and one rich-text body, set out in the Journal post column. */
-export default function ProjectPage({ work }: { work: WorkData }) {
+export default function ProjectPage({ work, pages }: { work: WorkData; pages: string[] }) {
   const { slug = '' } = useParams<{ slug: string }>()
   const { lang } = useLang()
   const localePath = useLocalePath()
@@ -68,6 +69,8 @@ export default function ProjectPage({ work }: { work: WorkData }) {
   const body = withProjectVideo(doc, slug, lang)
   const saved = projectType(item) === 'exhibition' ? <Catalogue doc={body} /> : <RichText doc={body} />
   const cover = projectCover(item)
+  const adjacent = adjacentProjects(content.items, slug, pages)
+  const near = (x: WorkItem | null) => x && { href: localePath(projectPageHref(x)), title: projectTitle(x), image: projectCover(x), kicker: `${t.num} ${projectNumber(content.items, x.id)}`, meta: x.client }
   const link = safeHref(item.link)
   const description = docText(doc).slice(0, 120) || item.client
 
@@ -142,6 +145,7 @@ export default function ProjectPage({ work }: { work: WorkData }) {
           </div>
 
           <footer className="journal-post__footer">
+            <PostNav variant="feature" label={t.more} prev={near(adjacent.prev)} next={near(adjacent.next)} />
             <div className="journal-post__end">
               <Link to={localePath('/projects')} className="journal-post__back">
                 <span className="journal-post__back-line" aria-hidden />

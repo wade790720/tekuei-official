@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { localizeWork, projectLink, publishedWork, withCodeProjects } from '../src/lib/projectHref.ts'
-import { linkLabel, projectFacts } from '../src/data/work.ts'
+import { adjacentProjects, linkLabel, projectFacts } from '../src/data/work.ts'
 import type { CodeProject } from '../src/lib/projectHref.ts'
 import type { WorkData } from '../src/lib/siteData.ts'
 import { docOf, nodeAt } from './testDoc.ts'
@@ -75,4 +75,23 @@ test('an exhibition opens with when and where it was on, a website with its link
   assert.deepEqual(projectFacts({ ...item, type: 'web' }, 'zh').at(-1), ['Link', ['monolab.world'], 'https://monolab.world/'])
   const en = localizeWork({ items: [item] }, 'en').items[0]
   assert.deepEqual(en && projectFacts(en, 'en').at(-1), ['On view', ['2022.05.20 – 05.22', 'Taipei 101']])
+})
+
+test('the previous and next project follow the list, by section, skipping drafts and projects with no page', () => {
+  const items = [
+    { id: 'show', type: 'exhibition' as const },
+    { id: 'site-a', type: 'web' as const },
+    { id: 'draft', type: 'web' as const, draft: true },
+    { id: 'outside', type: 'web' as const },
+    { id: 'site-b', type: 'web' as const },
+  ]
+  const pages = ['show', 'site-a', 'draft', 'site-b']
+  const ids = (id: string) => {
+    const { prev, next } = adjacentProjects(items, id, pages)
+    return [prev?.id ?? null, next?.id ?? null]
+  }
+  assert.deepEqual(ids('site-a'), [null, 'site-b'])
+  assert.deepEqual(ids('site-b'), ['site-a', 'show'])
+  assert.deepEqual(ids('show'), ['site-b', null])
+  assert.deepEqual(ids('outside'), [null, null])
 })

@@ -1,4 +1,6 @@
 .journal-post.project-post {
+  --crop-marks: 1;
+
   max-width: var(--page-max);
 }
 

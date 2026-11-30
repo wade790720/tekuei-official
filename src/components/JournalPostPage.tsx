@@ -1,4 +1,5 @@
 import { BackToTop } from './BackToTop.tsx'
+import { PostNav } from './PostNav.tsx'
 import { lazy, Suspense } from 'react'
 import type { MouseEvent, ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
@@ -99,24 +100,11 @@ export default function JournalPostPage({ journal: reader, english }: { journal:
 
         <footer className="journal-post__footer">
           <div className="journal-post__sig">{sig}</div>
-          <nav className="journal-post__nav" aria-label="post navigation">
-            {prev ? (
-              <Link to={localePath(`/journal/${prev.slug}`)} state={fromList ? { fromList: fromList + 1 } : undefined} className="journal-post__nav-link journal-post__nav-link--prev">
-                <span className="journal-post__nav-label">Previous</span>
-                <span className="journal-post__nav-title">{prev.title}</span>
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <Link to={localePath(`/journal/${next.slug}`)} state={fromList ? { fromList: fromList + 1 } : undefined} className="journal-post__nav-link journal-post__nav-link--next">
-                <span className="journal-post__nav-label">Next</span>
-                <span className="journal-post__nav-title">{next.title}</span>
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
+          <PostNav
+            label="post navigation"
+            prev={prev && { href: localePath(`/journal/${prev.slug}`), title: prev.title, state: fromList ? { fromList: fromList + 1 } : undefined }}
+            next={next && { href: localePath(`/journal/${next.slug}`), title: next.title, state: fromList ? { fromList: fromList + 1 } : undefined }}
+          />
           <div className="journal-post__end">
             <BackLink className="journal-post__back">
               <span className="journal-post__back-line" aria-hidden />

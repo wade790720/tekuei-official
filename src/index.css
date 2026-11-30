@@ -130,3 +130,43 @@ figcaption {
     transition: none;
   }
 }
+
+/* Crop marks: four corner ticks, as printed on a proof, that close in on a photo under the pointer. A page turns them on with --crop-marks: 1. */
+:is(.image-card, .gallery__item, .post-stack__card, .post-nav__next)::after {
+  --mark: linear-gradient(var(--ember), var(--ember));
+
+  content: '';
+  position: absolute;
+  inset: var(--space-3);
+  z-index: 1;
+  background:
+    var(--mark) 0 0 / var(--space-3) 1px,
+    var(--mark) 0 0 / 1px var(--space-3),
+    var(--mark) 100% 0 / var(--space-3) 1px,
+    var(--mark) 100% 0 / 1px var(--space-3),
+    var(--mark) 0 100% / var(--space-3) 1px,
+    var(--mark) 0 100% / 1px var(--space-3),
+    var(--mark) 100% 100% / var(--space-3) 1px,
+    var(--mark) 100% 100% / 1px var(--space-3);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--ease-touch),
+    transform var(--duration-base) var(--ease-touch);
+}
+
+@media (hover: hover) {
+  :is(.image-card, .gallery__item, .post-stack__card, .post-nav__next):hover::after {
+    opacity: var(--crop-marks, 0);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.image-card, .gallery__item, .post-stack__card, .post-nav__next)::after {
+    transform: none;
+    transition: none;
+  }
+}

@@ -13,11 +13,11 @@ export default function CaseRouter({ page }: { page: ProjectPageData }) {
   const { slug = '' } = useParams<{ slug: string }>()
   const { editing } = useAdmin()
 
-  if (!Object.hasOwn(CASE_BY_SLUG, slug)) return <ProjectPage work={page.work} />
+  if (!Object.hasOwn(CASE_BY_SLUG, slug)) return <ProjectPage work={page.work} pages={page.pages} />
 
   return (
     <>
-      <CaseStudyPage work={page.work} assets={page.assets} />
+      <CaseStudyPage work={page.work} assets={page.assets} pages={page.pages} />
       {editing ? (
         <Suspense fallback={null}>
           <ProjectEditPanel id={slug} coded />
