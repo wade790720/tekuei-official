@@ -2,10 +2,6 @@
   "src/index.css": {
     "色碼": 4
   },
-  "src/labs/falling-figure/aboutFall.css": {
-    "色碼": 1,
-    "間距": 1
-  },
   "src/labs/shatter-footer/shatterFooter.css": {
     "色碼": 1
   },

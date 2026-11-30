@@ -250,7 +250,7 @@ head 的寫法用 React 19 原生的 `<title>`、`<meta>`、`<link>`、`<script 
 
 ## 六、Canvas、WebGL 和只能在瀏覽器跑的程式
 
-所有 Canvas 和 WebGL 效果（`koiPond`、`grainHaze`、`glyphField`、`measureLines`、`heroFx`、`fallScene`、`shatterImage`）都寫成 `mountXxx(canvas)`，只在 `useEffect` 裡呼叫，模組頂層沒有碰瀏覽器 API，伺服器上不會執行。`prefers-reduced-motion` 的檢查在 `mountXxx` 裡面，也只在瀏覽器執行，行為不變。`waterRipple` 只在事件裡呼叫，`mountReveal` 和 `mountClickSounds` 在 effect 裡掛載，都沒有問題。
+所有 Canvas 和 WebGL 效果（`koiPond`、`grainHaze`、`glyphField`、`measureLines`、`heroFx`、`shatterImage`）都寫成 `mountXxx(canvas)`，只在 `useEffect` 裡呼叫，模組頂層沒有碰瀏覽器 API，伺服器上不會執行。`prefers-reduced-motion` 的檢查在 `mountXxx` 裡面，也只在瀏覽器執行，行為不變。`waterRipple` 只在事件裡呼叫，`mountReveal` 和 `mountClickSounds` 在 effect 裡掛載，都沒有問題。
 
 只要開了 SSR 就會出錯、必須先改的有五處，第一個 PR 就在現在的 SPA 裡改掉：
 
@@ -264,7 +264,7 @@ head 的寫法用 React 19 原生的 `<title>`、`<meta>`、`<link>`、`<script 
 
 另外幾處不會當掉，但會讓伺服器畫出的第一個畫面和 hydrate 之後不同：
 
-- `has-scroll-document`、`lab-live-doc`、`about-fall-doc` 這些 `<html>` 上的 class 現在在 effect 裡才加上，`work.css` 讓 `<html>` 當捲動容器的規則在第一次繪製時不生效，會跳版。改成每個 route module 匯出 `handle: { htmlClass }`，`Layout` 用 `useMatches()` 讀出來直接寫在 `<html>` 上。`is-cms-editing` 只在登入後出現，維持在 effect 裡。
+- `has-scroll-document`、`lab-live-doc` 這些 `<html>` 上的 class 現在在 effect 裡才加上，`work.css` 讓 `<html>` 當捲動容器的規則在第一次繪製時不生效，會跳版。改成每個 route module 匯出 `handle: { htmlClass }`，`Layout` 用 `useMatches()` 讀出來直接寫在 `<html>` 上。`is-cms-editing` 只在登入後出現，維持在 effect 裡。
 - `SiteNav` 用 `document.getElementById('root')` 加 `inert`，`Layout` 保留一個 `<div id="root">` 包住 `App`，這段不用改。
 - `SiteFooter` 的 `new Date().getFullYear()` 只在跨年那一刻不一致，不處理。
 - `fade-in` 的元素在 HTML 裡是 `opacity: 0`，沒有執行 JS 的讀者看到空白。文字在 HTML 裡，SEO 讀得到，`Layout` 加一段 `<noscript><style>` 讓 `fade-in` 直接顯示。

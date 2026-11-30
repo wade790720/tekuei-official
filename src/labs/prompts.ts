@@ -27,27 +27,6 @@ Rules:
 
 Write it as mountHeroFx({ root, bg, cut, alt, canvas }) that returns a cleanup function, plus a small React component that calls it in useEffect.`,
 
-  'falling-figure': `Build a scroll-driven story page where a figure made of particles falls through stone slabs.
-
-Scene:
-- A fixed full-screen canvas behind the page. A dark background (#0B0B0D).
-- The figure is a cut-out photo sampled at about 420px wide into particles. Keep pixels with alpha; brighter pixels get brighter particles.
-- The page has one section per chapter. Each chapter is a stone slab with a small monospace label and a large serif title carved into it.
-
-Motion:
-- Smooth the scroll with Lenis.
-- The figure falls as the reader scrolls. When a section's top reaches the figure, it smashes through that slab: the slab breaks into chunks, a cloud of dust rises (shape it with fractal noise into tall clouds), and a short impact sound plays.
-- A thin progress dot on the side follows the scroll progress.
-- Report the index of the last slab the figure went through, so the page can highlight the current chapter.
-
-Rules:
-- Cap devicePixelRatio at 2 and stop drawing when the scene is off screen.
-- Add a sound toggle, and never play two impacts within 280ms.
-- With prefers-reduced-motion, skip the fall and show the slabs and text as a normal page.
-- Chapter text must be real HTML; the canvas is decorative (aria-hidden).
-
-Write it as mountFallScene({ canvas, figure, sections, acts, progressDot, onAct }) that returns { destroy, setSound }, plus a React page that calls it.`,
-
   'shatter-footer': `Build a site footer where an engraved image assembles from fragments when the footer scrolls into view.
 
 Layout:

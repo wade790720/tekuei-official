@@ -1150,21 +1150,6 @@ export const GROUPS: ComponentGroup[] = [
         notes: ['更換 Hero 圖時，同時修改 IW、IH 和焦點座標。'],
       },
       {
-        id: 'fall-scene',
-        name: 'mountFallScene',
-        file: 'src/labs/falling-figure/fallScene.ts',
-        summary: '粒子組成的人形隨捲動往下掉，穿過刻字的石板',
-        hero: { code: `useEffect(() => mountFallScene({ canvas, figure, sections, acts, progressDot, onAct }), [])` },
-        api: [
-          {
-            description: '接管整頁的捲動（Lenis），只用在 About 頁',
-            props: [['opts', '{ canvas, figure, sections, acts, progressDot, onAct }', '—', '必填，場景元素和每一幕的資料']],
-          },
-        ],
-        examples: [],
-        notes: ['cleanup 時一起銷毀 Lenis。'],
-      },
-      {
         id: 'water-ripple',
         name: 'playWaterRipple',
         file: 'src/lib/waterRipple.ts',

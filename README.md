@@ -35,7 +35,7 @@ Wade 寫了十年程式，也做了兩年策展，網站要讓人看得出他會
 | npm | 隨 Node.js 安裝 |
 | Wrangler | 已在 devDependencies，本機的 R2 和部署時使用 |
 
-技術：React 19、React Router 8（framework 模式，伺服器渲染）、TypeScript（strict）、Vite 7、Cloudflare Workers、Tiptap 3、Lenis、原生 Canvas 2D 和 WebGL。
+技術：React 19、React Router 8（framework 模式，伺服器渲染）、TypeScript（strict）、Vite 7、Cloudflare Workers、Tiptap 3、原生 Canvas 2D 和 WebGL。
 
 ### 本機開發
 

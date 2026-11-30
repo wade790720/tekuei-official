@@ -227,7 +227,6 @@ Token 都在 `src/styles/tokens.css`。底層是兩組 12 階色階：`--gray-1�
 | `src/lib/glyphField.ts` | Journal 頁首 | 字元雨，游標附近的字會亮 |
 | `src/lib/glyphReveal.ts` | 展覽的專案內頁 | 照片捲進畫面時先畫成等寬字元，字元越來越細，再淡入成照片。一個固定的 Canvas 畫所有正在出現的照片，全部出現後停止 |
 | `src/lib/measureLines.ts` | Projects 頁首 | 量測標註線：標出頁首寬度和高度的尺寸線，尺上的小三角形跟著游標的水平位置移動 |
-| `src/labs/falling-figure/fallScene.ts` | About | 粒子人形往下掉，穿過刻字石板 |
 | `src/labs/shatter-footer/shatterImage.ts` | Labs 的 Shatter Footer | 版畫圖由碎片從左到右組合，然後靜止 |
 
 另有一個小互動：`src/lib/waterRipple.ts`。按下語言按鈕時，水波從點擊處擴散，整頁文字跟著扭曲，1 秒內結束，語言在 0.3 秒時切換（`playWaterRipple(x, y, onSwap)`，動完自己移除）。切換是換到另一個語言的網址（`/journal` 和 `/en/journal`），但算同一頁：不捲回最上面，焦點不移動，也不重新讀資料，所以字在水波最強時就換好。扭曲用 SVG 濾鏡，掛在 `<html>` 上，因為只有根元素的 filter 不會改變 `position: fixed`。

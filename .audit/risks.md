@@ -37,7 +37,6 @@
 
 - 已修（#11）：`docHtml` 和 `RichText` 各寫一套節點 switch 的問題，`docHtml` 已刪除。
 - 已修（#11）：頁面 Function 經由 `seo.ts` 匯入前端資料的問題，頁面 Function 已刪除，`seo.ts` 只在 `src/` 和測試裡使用。
-- `src/labs/falling-figure/fallScene.ts:529` 在畫面外不停 rAF（只在 lab iframe 內）。
 
 ## 檢查過沒有問題
 

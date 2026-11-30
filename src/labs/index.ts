@@ -1,6 +1,6 @@
 import type { Lang } from '../lib/siteData.ts'
 
-export type LabId = 'living-portrait' | 'falling-figure' | 'shatter-footer'
+export type LabId = 'living-portrait' | 'shatter-footer'
 
 export interface LabText {
   title: string
@@ -46,34 +46,6 @@ export const LABS: Lab[] = [
         'The home page hero before the redesign. The background, the name and the figure are three layers, with the name in the middle, so it seems to stand behind the figure.',
         'Hover the figure and tracking boxes and ASCII characters appear along its outline, coloured from the photo underneath. Double-click it for a glitch, then a second photo for two seconds.',
         'Everything is drawn on one canvas, and drawing stops while the pointer is still.',
-      ],
-    },
-  },
-  {
-    id: 'falling-figure',
-    year: '2026',
-    zh: {
-      title: 'Falling Figure',
-      subtitle: 'SCROLL STORY',
-      summary: '往下捲動時，粒子組成的人形一路往下掉，穿過刻著每段經歷的石板',
-      tags: ['Canvas', 'Scroll'],
-      credit: { label: 'Palindrome of a Fall（0xkev21）', href: 'https://github.com/0xkev21/palindrome-of-a-fall' },
-      intro: [
-        '這是 About 改版前的頁面，把經歷寫成一段往下掉的過程，每段經歷刻在一塊石板上。',
-        '往下捲動時，粒子組成的人形一路往下掉，碰到石板就撞碎它，揚起一陣塵土，再繼續往下。',
-        '捲動用 Lenis 讓速度平順，人形是一張去背照片取樣成的粒子。',
-      ],
-    },
-    en: {
-      title: 'Falling Figure',
-      subtitle: 'SCROLL STORY',
-      summary: 'Scroll down and a figure made of particles falls through stone slabs carved with each chapter of a career.',
-      tags: ['Canvas', 'Scroll'],
-      credit: { label: 'Palindrome of a Fall (0xkev21)', href: 'https://github.com/0xkev21/palindrome-of-a-fall' },
-      intro: [
-        'The About page before the redesign. It tells a career as a fall, with each chapter carved on a stone slab.',
-        'Scroll down and a figure made of particles falls, smashes through each slab in a cloud of dust, and keeps falling.',
-        'Lenis keeps the scroll smooth, and the particles are sampled from a cut-out photo.',
       ],
     },
   },

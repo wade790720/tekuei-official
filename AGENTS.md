@@ -17,7 +17,7 @@ TEKUEI 德溎，Wade 的個人網站。文章是主角，案例第二，聯絡�
 | 前端 | Vite 7、React 19、React Router 8（framework 模式，伺服器渲染）、TypeScript strict |
 | 後端 | 一個 Cloudflare Worker（`workers/app.ts`）：`workers/api.ts` 列出的 API 交給 `functions/api/`，其他由 React Router 畫出。一個 R2 bucket `tekuei-cms` |
 | 語言 | 中文在 `/`，英文在 `/en`。`localStorage` 的 `lang` 只記讀者選過的語言 |
-| 動畫 | 原生 Canvas 2D、IntersectionObserver。Falling Figure lab 用 Lenis |
+| 動畫 | 原生 Canvas 2D、IntersectionObserver |
 
 正式站 tekuei.com 是 Worker `tekuei-official`，合進 `main` 就由 Workers Builds 自動部署。要先在測試站看，用 `npm run build:next` 加 `npx wrangler deploy` 部署到 `tekuei-next`。
 

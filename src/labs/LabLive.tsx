@@ -1,7 +1,6 @@
 import { useParams } from 'react-router'
 import './lab.css'
 import CaseStub from '../components/CaseStub.tsx'
-import { FallingFigure } from './falling-figure/FallingFigure.tsx'
 import { LivingPortrait } from './living-portrait/LivingPortrait.tsx'
 import { ShatterFooterStage } from './shatter-footer/ShatterFooter.tsx'
 import { HOME_HERO } from '../data/homepage.ts'
@@ -20,8 +19,6 @@ export default function LabLive() {
       {lab ? <PageHead title={`${lab.title} · TEKUEI`} description={lab.summary} path={`/labs/${slug}/live`} oneUrl noindex /> : null}
       {slug === 'living-portrait' ? (
         <LivingPortrait name={HOME_HERO[lang].name} label="Living Portrait" />
-      ) : slug === 'falling-figure' ? (
-        <FallingFigure />
       ) : slug === 'shatter-footer' ? (
         <ShatterFooterStage />
       ) : (
