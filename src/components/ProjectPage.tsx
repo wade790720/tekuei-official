@@ -14,7 +14,7 @@ import { PROJECT_PAGE_LABELS, PROJECT_SECTIONS, projectBody, projectFacts, proje
 import { projectInEnglish } from '../lib/projectHref.ts'
 import { useWorkContent } from '../hooks/useWorkContent.ts'
 import { useLang, useLocalePath } from '../i18n'
-import { uploadSiteImage } from '../lib/adminApi.ts'
+import { listSiteImages, uploadSiteImage } from '../lib/adminApi.ts'
 import { docText, getDoc, safeHref } from '../lib/richText.ts'
 import type { Doc, WorkData } from '../lib/siteData.ts'
 import '../styles/journal.css'
@@ -63,6 +63,7 @@ export default function ProjectPage({ work }: { work: WorkData }) {
       d.content = { ...d.content, [lang]: { ...d.content?.[lang], [slug]: { doc: next } } }
     })
   const upload = async (file: File) => (await uploadSiteImage(file, admin.getToken())).url
+  const images = () => listSiteImages(admin.getToken())
   const body = withProjectVideo(doc, slug, lang)
   const saved = projectType(item) === 'exhibition' ? <Catalogue doc={body} /> : <RichText doc={body} />
   const cover = projectCover(item)
@@ -131,7 +132,7 @@ export default function ProjectPage({ work }: { work: WorkData }) {
               <p className="journal-post__notice">{t.noPage}</p>
             ) : editing ? (
               <Suspense fallback={saved}>
-                <Editor key={`${slug}-${lang}-${admin.editorKey}`} doc={doc} onChange={setDoc} upload={upload} previewing={admin.previewing} />
+                <Editor key={`${slug}-${lang}-${admin.editorKey}`} doc={doc} onChange={setDoc} upload={upload} images={images} previewing={admin.previewing} />
                 {admin.previewing ? saved : null}
               </Suspense>
             ) : (

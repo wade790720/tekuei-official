@@ -1,5 +1,6 @@
 import * as data from '../functions/api/data.ts'
 import * as upload from '../functions/api/upload.ts'
+import * as images from '../functions/api/images.ts'
 import * as file from '../functions/api/file/[[path]].ts'
 import * as translate from '../functions/api/translate.ts'
 import * as verify from '../functions/api/admin/verify.ts'
@@ -15,6 +16,7 @@ interface Methods {
 const API: Record<string, Methods> = {
   '/api/data': { GET: data.onRequestGet, PUT: data.onRequestPut },
   '/api/upload': { POST: upload.onRequestPost },
+  '/api/images': { GET: images.onRequestGet },
   '/api/translate': { POST: translate.onRequestPost },
   '/api/admin/verify': { POST: verify.onRequestPost },
 }

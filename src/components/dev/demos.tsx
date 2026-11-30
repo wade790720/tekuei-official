@@ -300,6 +300,7 @@ function IoPane({ dir, title, meta, className = '', children }: IoPaneProps) {
   )
 }
 
+const sampleImages = async () => [heroImage, cutImage, seaImage].map((url) => ({ url, size: 0, uploaded: '2026-11-30T00:00:00.000Z' }))
 const Editor = lazy(() => import('../Editor.tsx').then((m) => ({ default: m.Editor })))
 
 function EditorDemo() {
@@ -308,7 +309,7 @@ function EditorDemo() {
     <div className="cl-editor">
       <IoPane dir="in" title="Input" meta="Editor" className="journal-post__body doc-prose">
         <Suspense fallback={null}>
-          <Editor doc={EDITOR_SAMPLE} onChange={setDoc} upload={async (file) => URL.createObjectURL(file)} />
+          <Editor doc={EDITOR_SAMPLE} onChange={setDoc} upload={async (file) => URL.createObjectURL(file)} images={sampleImages} />
         </Suspense>
       </IoPane>
       <IoPane dir="out" title="Output" meta="RichText" className="journal-post__body doc-prose">

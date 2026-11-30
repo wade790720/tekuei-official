@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { useAdmin } from '../../context/admin.ts'
 import { useJournal } from '../../context/journal.ts'
 import { useLang } from '../../i18n'
-import { uploadSiteImage } from '../../lib/adminApi.ts'
+import { listSiteImages, uploadSiteImage } from '../../lib/adminApi.ts'
 import { getDoc } from '../../lib/richText.ts'
 import { RichText } from '../RichText.tsx'
 import type { Doc } from '../../lib/siteData.ts'
@@ -31,10 +31,11 @@ export function JournalPostBody({ slug, children }: JournalPostBodyProps) {
       d.content[lang][slug] = { doc }
     })
   const upload = async (file: File) => (await uploadSiteImage(file, admin.getToken())).url
+  const images = () => listSiteImages(admin.getToken())
 
   return (
     <Suspense fallback={children}>
-      <Editor key={`${slug}-${lang}-${admin.editorKey}`} doc={getDoc(body)} onChange={setDoc} upload={upload} previewing={admin.previewing} />
+      <Editor key={`${slug}-${lang}-${admin.editorKey}`} doc={getDoc(body)} onChange={setDoc} upload={upload} images={images} previewing={admin.previewing} />
       {admin.previewing ? <RichText doc={getDoc(body)} /> : null}
     </Suspense>
   )

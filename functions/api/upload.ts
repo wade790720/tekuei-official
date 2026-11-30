@@ -26,10 +26,10 @@ export async function onRequestPost({ request, env }: ApiContext) {
     return json({ error: 'File exceeds 1MB limit' }, 400)
   }
 
-  const key = `images/${crypto.randomUUID()}.${EXT.get(ct)}`
-  await env.BUCKET.put(key, await file.arrayBuffer(), {
-    httpMetadata: { contentType: ct },
-  })
+  const bytes = await file.arrayBuffer()
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), (b) => b.toString(16).padStart(2, '0')).join('')
+  const key = `images/${hash.slice(0, 32)}.${EXT.get(ct)}`
+  if (!(await env.BUCKET.head(key))) await env.BUCKET.put(key, bytes, { httpMetadata: { contentType: ct } })
 
   const origin = new URL(request.url).origin
   return json({ ok: true, url: `${origin}/api/file/${key}`, key })

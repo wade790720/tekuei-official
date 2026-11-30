@@ -29,6 +29,10 @@ export function fakeR2(initial: Record<string, unknown> = {}) {
       if (opts?.onlyIf?.etagMatches && cur?.etag !== opts.onlyIf.etagMatches) return null
       return write(key, typeof body === 'string' ? body : String(body))
     },
+    async list({ prefix }) {
+      const objects = [...store].filter(([key]) => key.startsWith(prefix)).map(([key, { body, etag }]) => ({ key, size: body.length, uploaded: new Date(Number(etag.slice(1))) }))
+      return { objects, truncated: false }
+    },
   }
   return {
     ...bucket,

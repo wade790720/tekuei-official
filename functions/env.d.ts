@@ -10,10 +10,16 @@ interface PutOptions {
   httpMetadata?: { contentType?: string }
   onlyIf?: { etagMatches: string }
 }
+interface BucketList {
+  objects: { key: string; size: number; uploaded: Date }[]
+  truncated: boolean
+  cursor?: string
+}
 export interface Bucket {
   get(key: string): Promise<BucketObject | null>
   head(key: string): Promise<{ etag: string } | null>
   put(key: string, value: string | ArrayBuffer, options?: PutOptions): Promise<{ etag: string; httpEtag: string } | null>
+  list(options: { prefix: string; cursor?: string }): Promise<BucketList>
 }
 
 export interface Env {

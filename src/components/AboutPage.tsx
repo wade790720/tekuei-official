@@ -7,7 +7,7 @@ import { SiteFooter } from './SiteFooter.tsx'
 import { useAdmin } from '../context/admin.ts'
 import { useAbout } from '../context/about.ts'
 import { ABOUT_CLIENTS, ABOUT_META, aboutInEnglish } from '../data/about.ts'
-import { uploadSiteImage } from '../lib/adminApi.ts'
+import { listSiteImages, uploadSiteImage } from '../lib/adminApi.ts'
 import { docText, getDoc } from '../lib/richText.ts'
 import { mountGrainHaze } from '../lib/grainHaze.ts'
 import { useLang } from '../i18n'
@@ -61,6 +61,7 @@ export default function AboutPage({ about }: { about: AboutPageData }) {
       d[lang] = { doc: next }
     })
   const upload = async (file: File) => (await uploadSiteImage(file, admin.getToken())).url
+  const images = () => listSiteImages(admin.getToken())
   const saved = <RichText doc={doc} />
 
   return (
@@ -86,7 +87,7 @@ export default function AboutPage({ about }: { about: AboutPageData }) {
           <div className="journal-post__body">
             {editing ? (
               <Suspense fallback={saved}>
-                <Editor key={`${lang}-${admin.editorKey}`} doc={doc} onChange={setDoc} upload={upload} previewing={admin.previewing} />
+                <Editor key={`${lang}-${admin.editorKey}`} doc={doc} onChange={setDoc} upload={upload} images={images} previewing={admin.previewing} />
                 {admin.previewing ? saved : null}
               </Suspense>
             ) : (

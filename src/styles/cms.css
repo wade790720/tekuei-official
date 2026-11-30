@@ -533,14 +533,18 @@
 
 .cms-ed-card__head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-2);
   cursor: grab;
 }
 
 .cms-ed-card__tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--space-2);
 }
 
@@ -551,6 +555,7 @@
 
 .cms-ed-card__title {
   display: flex;
+  white-space: nowrap;
   align-items: center;
   gap: var(--space-2);
   font-family: var(--font-label);
@@ -1198,6 +1203,73 @@
 
 .cms-ed-slide > .cms-drag {
   height: 48px;
+}
+
+.cms-lib__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+  gap: var(--space-2);
+  padding: var(--space-6);
+}
+
+.cms-lib__item {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+.cms-lib__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--duration-fast) var(--ease-touch);
+}
+
+.cms-lib__item[aria-pressed="true"] {
+  outline: 2px solid var(--ember);
+  outline-offset: -2px;
+}
+
+.cms-lib__item[aria-pressed="true"] img {
+  opacity: 0.6;
+}
+
+.cms-lib__item:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .cms-lib__item:hover img {
+    opacity: 0.8;
+  }
+}
+
+.cms-lib__order {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background: var(--ember);
+  color: var(--surface-0);
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+}
+
+.cms-lib__note {
+  padding: var(--space-6);
+  color: var(--text-secondary);
 }
 
 .cms-ed-slide__add {

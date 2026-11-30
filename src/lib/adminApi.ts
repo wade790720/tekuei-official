@@ -147,3 +147,20 @@ export async function uploadSiteImage(file: File, token: string | null): Promise
   }
   return { url }
 }
+
+export interface SiteImage {
+  url: string
+  size: number
+  uploaded: string
+}
+const isSiteImage = (v: unknown): v is SiteImage =>
+  obj(v) && 'url' in v && typeof v.url === 'string' && 'size' in v && typeof v.size === 'number' && 'uploaded' in v && typeof v.uploaded === 'string'
+
+/** Every image in R2, newest first. */
+export async function listSiteImages(token: string | null): Promise<SiteImage[]> {
+  const res = await adminFetch('/api/images', { headers: authHeader(token) })
+  const data: unknown = await res.json().catch(() => ({}))
+  const images = obj(data) && 'images' in data && Array.isArray(data.images) ? data.images.filter(isSiteImage) : null
+  if (!res.ok || !images) throw new Error(errorOf(data) || '讀不到雲端的圖片')
+  return images
+}

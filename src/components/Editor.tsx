@@ -17,9 +17,12 @@ import { ImageCard } from './ImageCard.tsx'
 import { Switch } from './Switch.tsx'
 import { SortRows } from './SidePanel.tsx'
 import { Button } from './Button.tsx'
+import { Drawer, DrawerBody, DrawerHeader } from './Drawer.tsx'
+import { Skeleton } from './Skeleton.tsx'
 import { TooltipGroup } from './Tooltip.tsx'
 import { safeHref } from '../lib/richText.ts'
 import type { Doc } from '../lib/siteData.ts'
+import type { SiteImage } from '../lib/adminApi.ts'
 
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
@@ -28,6 +31,7 @@ declare module '@tiptap/core' {
 }
 
 type Upload = (file: File) => Promise<string>
+type ListImages = () => Promise<SiteImage[]>
 
 type BlockKind = 'paragraph' | 'lead' | 'h2' | 'h3' | 'quote' | 'bullet' | 'ordered' | 'code' | 'image' | 'slides' | 'video' | 'hr'
 
@@ -76,6 +80,7 @@ interface SlidesAttrs {
 }
 interface CardOptions {
   upload: Upload | null
+  images: ListImages | null
 }
 
 const failText = (e: unknown) => (e instanceof Error && e.message) || '上傳失敗'
@@ -296,8 +301,9 @@ function CardShell({ title, icon, meta, tools, selected, deleteNode, children }:
 
 function ImageCardView({ node, updateAttributes, deleteNode, selected, extension }: NodeViewProps) {
   const a = attrsOf<ImageAttrs>(node)
-  const { upload: store }: CardOptions = extension.options
+  const { upload: store, images }: CardOptions = extension.options
   const [busy, setBusy] = useState(() => pendingUploads.has(a.src))
+  const [library, setLibrary] = useState(false)
   const [err, setErr] = useState('')
 
   async function follow(job: Promise<string>) {
@@ -351,6 +357,11 @@ function ImageCardView({ node, updateAttributes, deleteNode, selected, extension
               {busy ? '上傳中' : '選擇檔案'}
               {fileInput}
             </Button>
+            {images ? (
+              <Button variant="ghost" className="cms-upload" onClick={() => setLibrary(true)}>
+                從雲端選
+              </Button>
+            ) : null}
             <CardField label="圖片網址" value={a.src} onChange={(src) => updateAttributes({ src })} placeholder="或貼上圖片網址" />
           </div>
         )}
@@ -370,6 +381,11 @@ function ImageCardView({ node, updateAttributes, deleteNode, selected, extension
                     {busy ? '上傳中' : '換圖'}
                     {fileInput}
                   </Button>
+                  {images ? (
+                    <Button variant="ghost" className="cms-upload" onClick={() => setLibrary(true)}>
+                      從雲端選
+                    </Button>
+                  ) : null}
                 </span>
               </label>
               <label className="cms-check">
@@ -384,7 +400,116 @@ function ImageCardView({ node, updateAttributes, deleteNode, selected, extension
         </div>
         {err ? <div className="cms-row__error">{err}</div> : null}
       </div>
+      {images ? (
+        <ImageLibrary open={library} load={images} onClose={() => setLibrary(false)} onPick={([src]) => src && updateAttributes({ src })} />
+      ) : null}
     </NodeViewWrapper>
+  )
+}
+
+interface ImageLibraryProps {
+  open: boolean
+  load: ListImages
+  onClose: () => void
+  onPick: (urls: string[]) => void
+  /** Pick several, in the order clicked, and add them with one button. Otherwise a click picks and closes. */
+  multiple?: boolean
+}
+
+/** The images already uploaded, in a drawer, so the same photo is not uploaded again. */
+function ImageLibrary({ open, load, onClose, onPick, multiple = false }: ImageLibraryProps) {
+  const [list, setList] = useState<SiteImage[] | null>(null)
+  const [err, setErr] = useState('')
+  const [picked, setPicked] = useState<string[]>([])
+  const close = () => {
+    setPicked([])
+    onClose()
+  }
+  const closeOnEsc = useEffectEvent(close)
+
+  useEffect(() => {
+    if (!open) return undefined
+    let live = true
+    load().then(
+      (got) => {
+        if (!live) return
+        setList(got)
+        setErr('')
+      },
+      (e: unknown) => {
+        if (live) setErr(e instanceof Error ? e.message : '讀不到雲端的圖片')
+      },
+    )
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeOnEsc()
+    }
+    document.addEventListener('keydown', esc)
+    return () => {
+      live = false
+      document.removeEventListener('keydown', esc)
+    }
+  }, [open, load])
+
+  const choose = (url: string) => {
+    if (!multiple) {
+      onPick([url])
+      close()
+      return
+    }
+    setPicked((p) => (p.includes(url) ? p.filter((u) => u !== url) : [...p, url]))
+  }
+
+  return (
+    <Drawer open={open} label="雲端圖庫">
+      <DrawerHeader title="雲端圖庫" subtitle={list ? `${list.length} 張` : '讀取中'}>
+        {multiple ? (
+          <Button
+            disabled={!picked.length}
+            onClick={() => {
+              onPick(picked)
+              close()
+            }}
+          >
+            {picked.length ? `加入 ${picked.length} 張` : '加入'}
+          </Button>
+        ) : null}
+        <Button variant="icon" onClick={close} aria-label="關閉" data-tip="關閉">
+          ✕
+        </Button>
+      </DrawerHeader>
+      <DrawerBody>
+        {err ? (
+          <p className="cms-lib__note">{err}</p>
+        ) : !list ? (
+          <div className="cms-lib__grid" aria-busy="true">
+            {Array.from({ length: 8 }, (_, i) => (
+              <Skeleton key={i} className="cms-lib__item" />
+            ))}
+          </div>
+        ) : !list.length ? (
+          <p className="cms-lib__note">雲端還沒有圖片</p>
+        ) : (
+          <div className="cms-lib__grid">
+            {list.map((img) => {
+              const order = picked.indexOf(img.url) + 1
+              return (
+                <button
+                  key={img.url}
+                  type="button"
+                  className="cms-lib__item"
+                  aria-pressed={multiple ? order > 0 : undefined}
+                  aria-label={`${img.uploaded.slice(0, 10)} 上傳的圖片`}
+                  onClick={() => choose(img.url)}
+                >
+                  <img src={img.url} alt="" loading="lazy" decoding="async" />
+                  {order ? <span className="cms-lib__order">{order}</span> : null}
+                </button>
+              )
+            })}
+          </div>
+        )}
+      </DrawerBody>
+    </Drawer>
   )
 }
 
@@ -441,8 +566,9 @@ const SLIDE_LAYOUT_LABEL = Object.fromEntries(SLIDE_LAYOUTS.map((x) => [x.value,
 
 function CarouselView({ node, updateAttributes, deleteNode, selected, extension, editor, getPos }: NodeViewProps) {
   const a = attrsOf<SlidesAttrs>(node)
-  const { upload: store }: CardOptions = extension.options
+  const { upload: store, images }: CardOptions = extension.options
   const slides = a.slides ?? []
+  const [library, setLibrary] = useState(false)
   const layout = a.layout || 'carousel'
   const [busy, setBusy] = useState(-1)
   const [batch, setBatch] = useState('')
@@ -530,6 +656,11 @@ function CarouselView({ node, updateAttributes, deleteNode, selected, extension,
             value={layout}
             onSelect={(next: string) => updateAttributes({ layout: next })}
           />
+          {images ? (
+            <Button variant="ghost" className="cms-upload" onClick={() => setLibrary(true)}>
+              從雲端選
+            </Button>
+          ) : null}
           <Button as="label" variant="ghost" className="cms-upload" aria-disabled={Boolean(batch) || undefined}>
             {batch || '上傳多張'}
             <input
@@ -597,6 +728,15 @@ function CarouselView({ node, updateAttributes, deleteNode, selected, extension,
       <Button variant="ghost" className="cms-ed-slide__add" onClick={() => setSlides([...slides, { src: '', alt: '', caption: '' }])}>
         ＋ 新增一張
       </Button>
+      {images ? (
+        <ImageLibrary
+          open={library}
+          multiple
+          load={images}
+          onClose={() => setLibrary(false)}
+          onPick={(urls) => setSlides([...slides, ...urls.map((src) => ({ src, alt: '', caption: '' }))])}
+        />
+      ) : null}
     </CardShell>
   )
 }
@@ -638,7 +778,7 @@ function card(name: string, attrs: Record<string, unknown>, view: ComponentType<
     group: 'block',
     atom: true,
     draggable: true,
-    addOptions: () => ({ upload: null }),
+    addOptions: () => ({ upload: null, images: null }),
     addAttributes: () => Object.fromEntries(Object.entries(attrs).map(([k, v]) => [k, attrSpec(k, v)])),
     parseHTML: () => [{ tag: `div[data-type="${name}"]` }],
     renderHTML: ({ HTMLAttributes }) => ['div', mergeAttributes(HTMLAttributes, { 'data-type': name })],
@@ -757,7 +897,7 @@ function slashItems(query: string): BlockEntry[] {
   return BLOCKS.filter((it) => it !== 'divider' && (it.slash.includes(q) || it.label.includes(q)))
 }
 
-function editorExtensions({ upload, placeholder, slash }: { upload: Upload; placeholder: string; slash: SlashRender }) {
+function editorExtensions({ upload, images, placeholder, slash }: { upload: Upload; images: ListImages | null; placeholder: string; slash: SlashRender }) {
   return [
     StarterKit.configure({
       heading: { levels: [2, 3] },
@@ -768,8 +908,8 @@ function editorExtensions({ upload, placeholder, slash }: { upload: Upload; plac
     Lead,
     Quote,
     CodeBlockNode,
-    ImageCardNode.configure({ upload }),
-    CarouselNode.configure({ upload }),
+    ImageCardNode.configure({ upload, images }),
+    CarouselNode.configure({ upload, images }),
     VideoPlayerNode,
     Placeholder.configure({ placeholder }),
     SlashCommand.configure({ render: slash }),
@@ -781,6 +921,8 @@ export interface EditorProps {
   doc: Doc
   onChange: (doc: Doc) => void
   upload: Upload
+  /** The images already in the cloud. Without it, image cards offer no cloud picker. */
+  images?: ListImages
   /** Hides the editor and its toolbars but keeps it mounted. The caller draws the preview beside it. */
   previewing?: boolean
 }
@@ -797,7 +939,7 @@ interface Block {
  * The document is the editor's own JSON (src/lib/richText.ts). doc, onChange and upload are read once on mount;
  * remount with a new key to load a different post. Only `previewing` re-renders it, so typing upstream does not.
  */
-export const Editor = memo(function Editor({ doc, onChange, upload, previewing = false }: EditorProps) {
+export const Editor = memo(function Editor({ doc, onChange, upload, images, previewing = false }: EditorProps) {
   const change = useRef(onChange)
   useEffect(() => {
     change.current = onChange
@@ -820,6 +962,7 @@ export const Editor = memo(function Editor({ doc, onChange, upload, previewing =
   const [options] = useState(() => ({
     extensions: editorExtensions({
       upload,
+      images: images ?? null,
       placeholder: '開始寫……　輸入 / 插入區塊',
       slash: () => slashRender(setSlash),
     }),

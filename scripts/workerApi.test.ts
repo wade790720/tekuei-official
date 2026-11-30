@@ -38,6 +38,27 @@ describe('Worker API table', () => {
     assert.deepEqual(await res.json(), { error: 'Missing file' })
   })
 
+  it('POST /api/upload stores the same file once, under a name from its content', async () => {
+    const bucket = fakeR2()
+    const send = () => {
+      const form = new FormData()
+      form.append('file', new File(['same bytes'], 'a.png', { type: 'image/png' }))
+      return routeApi(new Request('https://tekuei.com/api/upload', { method: 'POST', headers: auth, body: form }), { ADMIN_SECRET: SECRET, BUCKET: bucket })
+    }
+    const first: unknown = await (await send())?.json()
+    const second: unknown = await (await send())?.json()
+    assert.deepEqual(first, second)
+    assert.equal((await bucket.list({ prefix: 'images/' })).objects.length, 1)
+  })
+
+  it('GET /api/images asks for the code, then lists the uploaded images', async () => {
+    assert.equal((await call('GET', '/api/images')).status, 401)
+    const res = await call('GET', '/api/images', { headers: auth })
+    const body: unknown = await res.json()
+    assert.ok(typeof body === 'object' && body !== null && 'images' in body && Array.isArray(body.images))
+    assert.deepEqual(body.images.map((i: { url: string }) => i.url), ['https://tekuei.com/api/file/images/a.png'])
+  })
+
   it('POST /api/translate reaches the translate handler', async () => {
     const res = await call('POST', '/api/translate', { headers: auth, body: '{}' })
     assert.equal(res.status, 503, 'no AI binding in the fake env')
