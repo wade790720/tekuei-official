@@ -10,6 +10,10 @@ export interface Slide {
   src: string
   alt: string
   caption?: string
+  /** a short title, shown big over the photo in the stack layout */
+  title?: string
+  /** a word or two above that title, after the photo's number */
+  label?: string
 }
 
 const slideEls = (el: HTMLElement) => [...el.children].filter((c) => c instanceof HTMLElement)

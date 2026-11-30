@@ -51,6 +51,8 @@ interface Slide {
   src: string
   alt: string
   caption: string
+  title?: string
+  label?: string
 }
 interface QuoteAttrs {
   cite: string
@@ -719,6 +721,12 @@ function CarouselView({ node, updateAttributes, deleteNode, selected, extension,
                 </button>
               </div>
               <CardField label={`第 ${i + 1} 張的替代文字`} value={s.alt} onChange={(alt) => setSlide(i, { alt })} placeholder="替代文字（必填）" />
+              {layout === 'stack' ? (
+                <>
+                  <CardField label={`第 ${i + 1} 張的小標`} value={s.label} onChange={(label) => setSlide(i, { label })} placeholder="小標（選填，標題上方的小字，例如 SURVEY）" />
+                  <CardField label={`第 ${i + 1} 張的標題`} value={s.title} onChange={(title) => setSlide(i, { title })} placeholder="標題（選填，壓在照片上的大字）" />
+                </>
+              ) : null}
               <CardField label={`第 ${i + 1} 張的圖說`} value={s.caption} onChange={(caption) => setSlide(i, { caption })} placeholder="圖說（選填）" />
             </div>
           </>

@@ -23,20 +23,20 @@ const doc = {
     },
     { type: 'codeBlock', attrs: { language: 'ts' }, content: [{ type: 'text', text: '// 中文註解' }] },
     { type: 'imageCard', attrs: { src: 'x.webp', alt: '海浪', caption: '' } },
-    { type: 'slidesCard', attrs: { slides: [{ src: 'y.webp', alt: 'photo', caption: '第二張' }] } },
+    { type: 'slidesCard', attrs: { slides: [{ src: 'y.webp', alt: 'photo', title: '混沌', caption: '第二張' }] } },
     { type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: '清單' }] }] }] },
     { type: 'paragraph', content: [{ type: 'text', text: 'English only' }] },
   ],
 }
 
 test('only Chinese text becomes a slot; code and English stay out', () => {
-  assert.deepEqual(docSlots(doc).slots.map((s) => s.text), ['我寫<t1>程式</t1><br/>a &lt; b 的時候', '海浪', '第二張', '清單'])
+  assert.deepEqual(docSlots(doc).slots.map((s) => s.text), ['我寫<t1>程式</t1><br/>a &lt; b 的時候', '海浪', '混沌', '第二張', '清單'])
 })
 
 test('a translation keeps marks, line breaks, images and code, and leaves the source doc alone', () => {
   const before = structuredClone(doc)
   const { doc: out, slots } = docSlots(doc)
-  ;['I write <t1>code</t1><br/>when a &lt; b', 'Waves', 'Second', 'List'].forEach((t, i) => slots[i].set(t))
+  ;['I write <t1>code</t1><br/>when a &lt; b', 'Waves', 'Chaos', 'Second', 'List'].forEach((t, i) => slots[i].set(t))
   assert.deepEqual(nodeAt(out, 0).content, [
     { type: 'text', text: 'I write ' },
     { type: 'text', text: 'code', marks: [{ type: 'link', attrs: { href: 'https://a.b' } }] },
@@ -46,6 +46,7 @@ test('a translation keeps marks, line breaks, images and code, and leaves the so
   assert.equal(nodeAt(out, 1, 0).text, '// 中文註解')
   assert.equal(nodeAt(out, 2).attrs?.src, 'x.webp')
   assert.equal(nodeAt(out, 2).attrs?.alt, 'Waves')
+  assert.equal(nodeAt(out, 3).attrs?.slides[0].title, 'Chaos')
   assert.equal(nodeAt(out, 3).attrs?.slides[0].caption, 'Second')
   assert.deepEqual(doc, before)
 })

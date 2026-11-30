@@ -25,7 +25,7 @@ function slidesOf(v: unknown): Slide[] {
     if (typeof s !== 'object' || s === null || !('src' in s)) return []
     const src = str(s.src)
     if (!src) return []
-    return [{ src, alt: ('alt' in s && str(s.alt)) || '', caption: 'caption' in s ? str(s.caption) : undefined }]
+    return [{ src, alt: ('alt' in s && str(s.alt)) || '', caption: 'caption' in s ? str(s.caption) : undefined, title: 'title' in s ? str(s.title) : undefined, label: 'label' in s ? str(s.label) : undefined }]
   })
 }
 
@@ -142,8 +142,10 @@ function Node({ node }: { node: Doc }) {
             {slides.map((s, i) => (
               <figure className="post-stack__card" key={`${s.src}-${i}`}>
                 <img src={s.src} alt={s.alt} loading="lazy" decoding="async" />
-                <figcaption>
-                  <span>{s.caption}</span>
+                <figcaption data-empty={s.title || s.caption ? undefined : ''}>
+                  {s.label ? <span className="post-stack__label">{`${String(i + 1).padStart(2, '0')}. ${s.label}`}</span> : null}
+                  {s.title ? <span className="post-stack__title">{s.title}</span> : null}
+                  {s.caption ? <span className="post-stack__text">{s.caption}</span> : null}
                   <span className="post-stack__num">{`${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`}</span>
                 </figcaption>
               </figure>

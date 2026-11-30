@@ -467,33 +467,94 @@
 }
 
 .post-stack__card {
+  position: relative;
   margin: 0;
-  background: var(--surface-0);
+  overflow: hidden;
+  border-radius: var(--post-stack-radius, 16px);
+  background: var(--surface-1);
 }
 
 .post-stack__card img {
   display: block;
   width: 100%;
-  border-radius: var(--post-stack-radius, 16px);
-  background: var(--surface-1);
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
+/* The scrim and type follow React Bits Pro's Scroll Stack, mapped to the site's tokens and weights. */
 .post-stack__card figcaption {
+  position: absolute;
+  inset: 0;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: flex-end;
   gap: var(--space-4);
-  padding-block: var(--space-4);
+  padding: var(--space-8);
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--surface-0) 85%, transparent),
+    color-mix(in srgb, var(--surface-0) 35%, transparent) 50%,
+    color-mix(in srgb, var(--surface-0) 10%, transparent)
+  );
+}
+
+.post-stack__card figcaption[data-empty] {
+  background: none;
+}
+
+.post-stack__label {
   color: var(--text-secondary);
-  font-size: var(--type-small);
+  font-family: var(--font-label);
+  font-size: var(--type-label);
+  letter-spacing: var(--type-label-ls);
+  text-transform: uppercase;
+}
+
+.post-stack__title {
+  max-width: 16em;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: var(--type-h1);
+  line-height: 1.15;
+  letter-spacing: var(--type-display-ls);
+  text-wrap: balance;
+}
+
+.post-stack__text {
+  max-width: 28em;
+  color: var(--text-secondary);
+  font-size: var(--type-body);
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .post-stack__num {
-  flex: none;
-  color: var(--text-tertiary);
+  position: absolute;
+  top: var(--space-8);
+  right: var(--space-8);
+  color: var(--text-secondary);
   letter-spacing: var(--type-label-ls);
   font-size: var(--type-label);
   font-family: var(--font-label);
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 768px) {
+  .post-stack__card figcaption {
+    gap: var(--space-3);
+    padding: var(--space-6);
+  }
+
+  .post-stack__num {
+    top: var(--space-6);
+    right: var(--space-6);
+  }
+
+  .post-stack__title {
+    font-size: var(--type-h2);
+  }
+
+  .post-stack__text {
+    font-size: var(--type-small);
+  }
 }

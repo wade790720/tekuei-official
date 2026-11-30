@@ -63,8 +63,16 @@
     margin-inline: calc(-1 * (var(--page-pad) + var(--space-2)));
   }
 
-  .project-post :is(.post-stack__card, .post-figure) > figcaption {
+  .project-post .post-figure > figcaption {
     padding-inline: var(--page-pad);
+  }
+
+  .project-post .post-stack__card > figcaption {
+    padding-inline: calc(var(--page-pad) + var(--space-2));
+  }
+
+  .project-post .post-stack__num {
+    right: calc(var(--page-pad) + var(--space-2));
   }
 
   .project-post .featured__stage > figcaption {

@@ -64,6 +64,8 @@ export function docSlots(doc: Doc): { doc: Doc; slots: Slot[] } {
     if (node.type === 'slidesCard') {
       for (const slide of node.attrs?.slides ?? []) {
         addAttr(slide, 'alt')
+        addAttr(slide, 'label')
+        addAttr(slide, 'title')
         addAttr(slide, 'caption')
       }
     }
