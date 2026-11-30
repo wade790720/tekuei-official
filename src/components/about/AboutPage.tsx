@@ -1,31 +1,30 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { RichText } from './RichText.tsx'
-import { Marquee } from './Marquee.tsx'
-import { PageHead } from './PageHead.tsx'
-import { firstImage, profileLd } from '../lib/seo.ts'
-import { SiteFooter } from './SiteFooter.tsx'
-import { useAdmin } from '../context/admin.ts'
-import { useAbout } from '../context/about.ts'
-import { ABOUT_CLIENTS, ABOUT_META, aboutInEnglish } from '../data/about.ts'
-import { listSiteImages, uploadSiteFile } from '../lib/adminApi.ts'
-import { docText, getDoc } from '../lib/richText.ts'
-import { mountGrainHaze } from '../lib/grainHaze.ts'
-import { useLang } from '../i18n'
-import type { AboutPageData, Doc } from '../lib/siteData.ts'
-import '../styles/journal.css'
-import '../styles/about.css'
+import { RichText } from '../RichText.tsx'
+import { Marquee } from '../Marquee.tsx'
+import { PageHead } from '../PageHead.tsx'
+import { firstImage, profileLd } from '../../lib/seo.ts'
+import { SiteFooter } from '../SiteFooter.tsx'
+import { useAdmin } from '../../context/admin.ts'
+import { useAbout } from '../../context/about.ts'
+import { ABOUT_CLIENTS, ABOUT_META, aboutInEnglish } from '../../data/about.ts'
+import { listSiteImages, uploadSiteFile } from '../../lib/adminApi.ts'
+import { docText, getDoc } from '../../lib/richText.ts'
+import { mountGrainHaze } from '../../lib/grainHaze.ts'
+import { useLang } from '../../i18n'
+import type { AboutPageData, Doc } from '../../lib/siteData.ts'
+import '../../styles/journal.css'
+import '../../styles/about.css'
 
-const LOGOS = import.meta.glob<string>('../assets/about/clients/*', { eager: true, import: 'default' })
+const LOGOS = import.meta.glob<string>('../../assets/about/clients/*', { eager: true, import: 'default' })
 
 interface ClientProps {
   name: string
   logo?: string
-  /** The logo's height in px, when it differs from the default. */
   height?: number
 }
 
 function Client({ name, logo, height }: ClientProps) {
-  const src = logo && LOGOS[`../assets/about/clients/${logo}`]
+  const src = logo && LOGOS[`../../assets/about/clients/${logo}`]
   if (!src) return name
   return (
     <span className="about-clients__logo" style={{ '--logo': `url("${src}")`, '--logo-h': height && `${height}px` }}>
@@ -34,11 +33,9 @@ function Client({ name, logo, height }: ClientProps) {
   )
 }
 
-const Editor = lazy(() => import('./Editor.tsx').then((m) => ({ default: m.Editor })))
-const AboutEditPanel = lazy(() => import('./about/AboutEditPanel.tsx').then((m) => ({ default: m.AboutEditPanel })))
+const Editor = lazy(() => import('../Editor.tsx').then((m) => ({ default: m.Editor })))
+const AboutEditPanel = lazy(() => import('./AboutEditPanel.tsx').then((m) => ({ default: m.AboutEditPanel })))
 
-/** The About page: one rich-text document per language, set out in the Journal post column. */
-/** @param about  the loader's document */
 export default function AboutPage({ about }: { about: AboutPageData }) {
   const { lang } = useLang()
   const admin = useAdmin()

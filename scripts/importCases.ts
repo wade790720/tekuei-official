@@ -1,5 +1,5 @@
 // Puts the four case pages into a site's R2 through its own API, as the editor would:
-// uploads each case's video and screenshots, then saves the pages into work.content.
+// uploads each case's video and screenshots, then saves the pages into projects.content.
 //   node scripts/importCases.ts <site> <media folder>
 // The media folder has one folder per case id, holding highlight.mp4, highlight.webp and the screenshots.
 // Uploads are named by their content, so running it again stores nothing twice. The pages of these four
@@ -57,17 +57,17 @@ for (const c of CASES) {
 
 const res = await call('/api/data', { token, headers: { Accept: 'application/json' } })
 const etag = res.headers.get('ETag')
-const data = (await res.json()) as { work?: { items: { id: string; link?: string }[]; content?: Record<string, Record<string, unknown>> } }
-const work = data.work
-if (!work) throw new Error('data.json 裡沒有 work')
+const data = (await res.json()) as { projects?: { items: { id: string; link?: string }[]; content?: Record<string, Record<string, unknown>> } }
+const projects = data.projects
+if (!projects) throw new Error('data.json 裡沒有 projects')
 for (const c of CASES) {
-  const item = work.items.find((x) => x.id === c.id)
+  const item = projects.items.find((x) => x.id === c.id)
   if (!item) throw new Error(`Projects 裡沒有 ${c.id} 這張卡片`)
   item.link ||= c.link
   for (const lang of LANGS) {
-    work.content ??= {}
-    work.content[lang] = { ...work.content[lang], [c.id]: { doc: caseDoc(c, lang, docs[c.id]) } }
+    projects.content ??= {}
+    projects.content[lang] = { ...projects.content[lang], [c.id]: { doc: caseDoc(c, lang, docs[c.id]) } }
   }
 }
-await call('/api/data', { method: 'PUT', token, headers: { 'Content-Type': 'application/json', ...(etag ? { 'If-Match': etag } : {}) }, body: JSON.stringify({ work }) })
+await call('/api/data', { method: 'PUT', token, headers: { 'Content-Type': 'application/json', ...(etag ? { 'If-Match': etag } : {}) }, body: JSON.stringify({ projects }) })
 console.log(`已存入 ${CASES.map((c) => c.id).join('、')} 的內頁`)

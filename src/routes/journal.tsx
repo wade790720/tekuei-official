@@ -1,4 +1,4 @@
-import JournalListPage from '../components/JournalListPage.tsx'
+import JournalListPage from '../components/journal/JournalListPage.tsx'
 import type { ReadableJournal } from '../data/journal.ts'
 import { found, pageHeaders, readSite } from '../lib/cf.server.ts'
 import { langSwitchCache } from '../lib/langSwitch.ts'

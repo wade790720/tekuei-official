@@ -1,41 +1,40 @@
 import { lazy, Suspense } from 'react'
 import { Link, useParams } from 'react-router'
-import { Breadcrumbs, BreadcrumbsItem } from './Breadcrumbs.tsx'
-import { Button } from './Button.tsx'
-import { RichText } from './RichText.tsx'
-import { SiteFooter } from './SiteFooter.tsx'
-import { TagList } from './Tag.tsx'
-import { Catalogue } from './work/Catalogue.tsx'
-import { ProjectHero } from './work/ProjectHero.tsx'
-import { useAdmin } from '../context/admin.ts'
-import { useWork } from '../context/work.ts'
-import { projectCover } from '../data/workMedia.ts'
-import { adjacentProjects, PROJECT_PAGE_LABELS, PROJECT_SECTIONS, projectBody, projectFacts, projectNumber, projectTitle, projectType } from '../data/work.ts'
-import { projectInEnglish, projectPageHref } from '../lib/projectHref.ts'
-import { useWorkContent } from '../hooks/useWorkContent.ts'
-import { useLang, useLocalePath } from '../i18n'
-import { listSiteImages, uploadSiteFile } from '../lib/adminApi.ts'
-import { docText, getDoc, safeHref } from '../lib/richText.ts'
-import type { Doc, WorkData, WorkItem } from '../lib/siteData.ts'
-import '../styles/journal.css'
-import '../styles/project.css'
-import { DefaultHead } from './DefaultHead.tsx'
-import { PageHead } from './PageHead.tsx'
-import { BackToTop } from './BackToTop.tsx'
-import { PostNav } from './PostNav.tsx'
-import { creativeWorkLd, firstImage, imageUrl, pageUrl } from '../lib/seo.ts'
+import { Breadcrumbs, BreadcrumbsItem } from '../Breadcrumbs.tsx'
+import { Button } from '../Button.tsx'
+import { RichText } from '../RichText.tsx'
+import { SiteFooter } from '../SiteFooter.tsx'
+import { TagList } from '../Tag.tsx'
+import { Catalogue } from './Catalogue.tsx'
+import { ProjectHero } from './ProjectHero.tsx'
+import { useAdmin } from '../../context/admin.ts'
+import { useProjects } from '../../context/projects.ts'
+import { projectCover } from '../../data/projectsMedia.ts'
+import { adjacentProjects, PROJECT_PAGE_LABELS, PROJECT_SECTIONS, projectBody, projectFacts, projectNumber, projectTitle, projectType } from '../../data/projects.ts'
+import { projectInEnglish, projectPageHref } from '../../lib/projectHref.ts'
+import { useProjectContent } from '../../hooks/useProjectContent.ts'
+import { useLang, useLocalePath } from '../../i18n'
+import { listSiteImages, uploadSiteFile } from '../../lib/adminApi.ts'
+import { docText, getDoc, safeHref } from '../../lib/richText.ts'
+import type { Doc, ProjectData, ProjectItem } from '../../lib/siteData.ts'
+import '../../styles/journal.css'
+import '../../styles/project.css'
+import { DefaultHead } from '../DefaultHead.tsx'
+import { PageHead } from '../PageHead.tsx'
+import { BackToTop } from '../BackToTop.tsx'
+import { PostNav } from '../PostNav.tsx'
+import { creativeWorkLd, firstImage, imageUrl, pageUrl } from '../../lib/seo.ts'
 
-const Editor = lazy(() => import('./Editor.tsx').then((m) => ({ default: m.Editor })))
-const ProjectEditPanel = lazy(() => import('./work/WorkEditPanel.tsx').then((m) => ({ default: m.ProjectEditPanel })))
+const Editor = lazy(() => import('../Editor.tsx').then((m) => ({ default: m.Editor })))
+const ProjectEditPanel = lazy(() => import('./ProjectsEditPanel.tsx').then((m) => ({ default: m.ProjectEditPanel })))
 
-/** A project whose page is written in the editor: a title and one rich-text body, set out in the Journal post column. */
-export default function ProjectPage({ work, pages }: { work: WorkData; pages: string[] }) {
+export default function ProjectPage({ projects, pages }: { projects: ProjectData; pages: string[] }) {
   const { slug = '' } = useParams<{ slug: string }>()
   const { lang } = useLang()
   const localePath = useLocalePath()
   const admin = useAdmin()
-  const cms = useWork()
-  const { content } = useWorkContent(work)
+  const cms = useProjects()
+  const { content } = useProjectContent(projects)
   const t = PROJECT_PAGE_LABELS[lang]
 
   const item = content.items.find((x) => x.id === slug)
@@ -69,7 +68,7 @@ export default function ProjectPage({ work, pages }: { work: WorkData; pages: st
   const saved = projectType(item) === 'side' ? <RichText doc={doc} /> : <Catalogue doc={doc} />
   const cover = projectCover(item)
   const adjacent = adjacentProjects(content.items, slug, pages)
-  const near = (x: WorkItem | null) => x && { href: localePath(projectPageHref(x)), title: projectTitle(x), image: projectCover(x), kicker: `${t.num} ${projectNumber(content.items, x.id)}`, meta: x.client }
+  const near = (x: ProjectItem | null) => x && { href: localePath(projectPageHref(x)), title: projectTitle(x), image: projectCover(x), kicker: `${t.num} ${projectNumber(content.items, x.id)}`, meta: x.client }
   const link = safeHref(item.link)
   const description = docText(doc).slice(0, 120) || item.client
 

@@ -1,38 +1,34 @@
-import { BackToTop } from './BackToTop.tsx'
-import { PostNav } from './PostNav.tsx'
+import { BackToTop } from '../BackToTop.tsx'
+import { PostNav } from '../PostNav.tsx'
 import { lazy, Suspense } from 'react'
 import type { MouseEvent, ReactNode } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
-import { SiteFooter } from './SiteFooter.tsx'
-import { TagList } from './Tag.tsx'
-import { JournalPostBody } from './journal/JournalPostBody.tsx'
-import { ShareLinks } from './journal/ShareLinks.tsx'
-import { RichText } from './RichText.tsx'
-import { Breadcrumbs, BreadcrumbsItem } from './Breadcrumbs.tsx'
-import { docText, getDoc } from '../lib/richText.ts'
-import { useJournalContent } from '../context/journal.ts'
-import { useAdmin } from '../context/admin.ts'
-import { getAdjacentPosts, getJournalPost, JOURNAL_POST_LABELS, postTags } from '../data/journal.ts'
-import type { ReadableJournal, ReadablePost } from '../data/journal.ts'
-import type { Body } from '../lib/siteData.ts'
-import { useLang, useLocalePath } from '../i18n'
-import '../styles/work.css'
-import '../styles/journal.css'
-import { DefaultHead } from './DefaultHead.tsx'
-import { PageHead } from './PageHead.tsx'
-import { firstImage, pageUrl, postLd } from '../lib/seo.ts'
+import { SiteFooter } from '../SiteFooter.tsx'
+import { TagList } from '../Tag.tsx'
+import { JournalPostBody } from './JournalPostBody.tsx'
+import { ShareLinks } from './ShareLinks.tsx'
+import { RichText } from '../RichText.tsx'
+import { Breadcrumbs, BreadcrumbsItem } from '../Breadcrumbs.tsx'
+import { docText, getDoc } from '../../lib/richText.ts'
+import { useJournalContent } from '../../context/journal.ts'
+import { useAdmin } from '../../context/admin.ts'
+import { getAdjacentPosts, getJournalPost, JOURNAL_POST_LABELS, postTags } from '../../data/journal.ts'
+import type { ReadableJournal, ReadablePost } from '../../data/journal.ts'
+import type { Body } from '../../lib/siteData.ts'
+import { useLang, useLocalePath } from '../../i18n'
+import '../../styles/work.css'
+import '../../styles/journal.css'
+import { DefaultHead } from '../DefaultHead.tsx'
+import { PageHead } from '../PageHead.tsx'
+import { firstImage, pageUrl, postLd } from '../../lib/seo.ts'
 
-const JournalPostEditPanel = lazy(() => import('./journal/JournalEditPanel.tsx').then((m) => ({ default: m.JournalPostEditPanel })))
+const JournalPostEditPanel = lazy(() => import('./JournalEditPanel.tsx').then((m) => ({ default: m.JournalPostEditPanel })))
 
 function listDepth(state: unknown): number {
   return typeof state === 'object' && state !== null && 'fromList' in state && typeof state.fromList === 'number' ? state.fromList : 0
 }
 
-/**
- * @param journal  the loader's post and its neighbours, as readers see them; empty for an unknown slug or a draft
- * @param english  the post has an English version of its own (postInEnglish)
- */
-export default function JournalPostPage({ journal: reader, english }: { journal: ReadableJournal; english: boolean }) {
+export default function JournalPostPage({ journal: reader, postInEnglish }: { journal: ReadableJournal; postInEnglish: boolean }) {
   const { slug = '' } = useParams<{ slug: string }>()
   const { lang } = useLang()
   const localePath = useLocalePath()
@@ -61,7 +57,7 @@ export default function JournalPostPage({ journal: reader, english }: { journal:
 
   return (
     <div className="journal-page journal-page--post">
-      <PostHead post={post} content={content} slug={slug} english={english} />
+      <PostHead post={post} content={content} slug={slug} postInEnglish={postInEnglish} />
       <main>
       <article className="journal-post" lang={post.untranslated ? 'zh-Hant' : undefined}>
         <header className="journal-post__header">
@@ -129,11 +125,11 @@ export default function JournalPostPage({ journal: reader, english }: { journal:
   )
 }
 
-function PostHead({ post, content, slug, english }: { post: ReadablePost; content: Body; slug: string; english: boolean }) {
+function PostHead({ post, content, slug, postInEnglish }: { post: ReadablePost; content: Body; slug: string; postInEnglish: boolean }) {
   const { lang } = useLang()
   const doc = getDoc(content)
   const image = firstImage(doc)
-  const shown = english ? lang : 'zh'
+  const shown = postInEnglish ? lang : 'zh'
   return (
     <PageHead
       title={`${post.title} · Journal · TEKUEI`}
@@ -142,7 +138,7 @@ function PostHead({ post, content, slug, english }: { post: ReadablePost; conten
       type="article"
       image={image}
       ld={postLd(post, shown, pageUrl(`/journal/${slug}`, shown), image)}
-      english={english}
+      english={postInEnglish}
     />
   )
 }
@@ -152,7 +148,7 @@ function BackLink({ className, children }: { className: string; children: ReactN
   const localePath = useLocalePath()
   const fromList = listDepth(useLocation().state)
   const back = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (!fromList || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // keep "open in new tab"
+    if (!fromList || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     e.preventDefault()
     navigate(-fromList)
   }

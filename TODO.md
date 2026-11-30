@@ -9,7 +9,7 @@ TEKUEI 網站的待辦清單
 - [ ] **檢查英文翻譯**（Wade）
   首頁的 title、description 和 Hero 的文字，英文是 AI 翻的。位置在 `src/data/homepage.ts`。
 - [ ] **案例頁的內文**（Wade）
-  Matsu Biennial 和 MONOLAB 的中文內文還有「（內容待補）」，位置在 `src/data/cases/`。
+  Matsu Biennial 和 MONOLAB 的中文內文在 R2 `data.json` 的 `projects.content`。本機 fallback 的 `projects.items` 只有卡片。
 - [ ] **案例的新格式圖片**（Wade）
   案例改成以圖片為主的短格式時需要：封面、一組大圖。
 - [ ] **YouTube 頻道網址**（Wade 提供，Claude 放上去）

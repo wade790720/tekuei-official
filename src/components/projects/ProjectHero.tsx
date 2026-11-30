@@ -1,19 +1,14 @@
-import type { ProjectFact } from '../../data/work.ts'
-import '../../styles/project-hero.css'
+import type { ProjectFact } from '../../data/projects.ts'
+import '../../styles/projectHero.css'
 
 interface ProjectHeroProps {
   cover?: string
-  /** A CSS background for a page with no picture. */
   background?: string
   num: string
   title: string
   facts: ProjectFact[]
 }
 
-/**
- * The opening screen of a project page: a picture edge to edge, darkening toward the bottom, where the
- * number, the title and a row of facts sit. ProjectPage opens with it.
- */
 export function ProjectHero({ cover, background, num, title, facts }: ProjectHeroProps) {
   return (
     <header className="project-hero">

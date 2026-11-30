@@ -1,23 +1,16 @@
 import { Children, useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
-import '../styles/scroll-stack.css'
+import '../styles/scrollStack.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const label = (index: number, total: number) => `${pad(index)} / ${pad(total)}`
 
 export interface ScrollStackProps {
-  /** one card per child */
   children: ReactNode
   className?: string
-  /** the rail and counter under the stack. Turn it off when the cards number themselves. */
   rail?: boolean
 }
 
-/**
- * Cards that pin one over another while the page scrolls. Each card sticks in place, the next one
- * slides over it, and the covered ones shrink, lift, blur and darken, then fade out behind the third.
- * A rail and a counter under the stack show how far along it is. With reduced motion the cards are a plain list.
- */
 export function ScrollStack({ children, className, rail = true }: ScrollStackProps) {
   const root = useRef<HTMLDivElement>(null)
   const count = Children.count(children)

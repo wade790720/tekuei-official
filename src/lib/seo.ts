@@ -3,10 +3,10 @@ import { labLinks } from '../labs/index.ts'
 import { localePath } from './localePath.ts'
 import { projectInEnglish, projectLink, projectTitle } from './projectHref.ts'
 import { SITE_URL } from './siteUrl.ts'
-import type { Doc, JournalData, JournalPost, Lang, SiteData, WorkData, WorkItem } from './siteData.ts'
+import type { Doc, JournalData, JournalPost, Lang, ProjectData, ProjectItem, SiteData } from './siteData.ts'
 
 /** A project or lab with a page here, at its own address. */
-export type CaseLink = Pick<WorkItem, 'id' | 'client' | 'title' | 'titleEmWord' | 'tags' | 'descriptionLines'> & {
+export type CaseLink = Pick<ProjectItem, 'id' | 'client' | 'title' | 'titleEmWord' | 'tags' | 'descriptionLines'> & {
   caseHref: string
   /** False for a project written in the editor whose English body is still empty. */
   english: boolean
@@ -176,15 +176,15 @@ export const profileLd = (lang: Lang) => ({
 })
 
 /**
- * Pages for sitemap and llms.txt: the client cases (R2 work items, at their /projects links), then the labs.
- * @param work  the work section the items came from, so a project with a page written in the editor is found
+ * Pages for sitemap and llms.txt: the client projects (at their /projects links), then the labs.
+ * @param projects  the projects section the items came from, so a project with a page written in the editor is found
  */
-export const siteCases = (workItems: WorkItem[], work?: WorkData, lang: Lang = 'zh'): CaseLink[] => [
-  ...workItems
-    .filter((w) => !w.draft)
-    .map((w) => ({ ...w, caseHref: projectLink(w, work), english: projectInEnglish(work, w.id) }))
+export const siteCases = (items: ProjectItem[], projects?: ProjectData, lang: Lang = 'zh'): CaseLink[] => [
+  ...items
+    .filter((item) => !item.draft)
+    .map((item) => ({ ...item, caseHref: projectLink(item, projects), english: projectInEnglish(projects, item.id) }))
     // A card that only links to another site has no page here
-    .filter((w) => w.caseHref.startsWith('/')),
+    .filter((item) => item.caseHref.startsWith('/')),
   ...labLinks(lang).map((l) => ({ ...l, english: true })),
 ]
 

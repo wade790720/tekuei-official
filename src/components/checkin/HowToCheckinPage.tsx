@@ -6,10 +6,10 @@ import {
   HOW_TO_CHECKIN_PERKS,
   HOW_TO_CHECKIN_PERKS_LABEL,
   HOW_TO_CHECKIN_STEPS,
-} from '../data/howToCheckin.ts'
-import { useLang } from '../i18n'
-import { PageHead } from './PageHead.tsx'
-import '../styles/howToCheckin.css'
+} from '../../data/howToCheckin.ts'
+import { useLang } from '../../i18n'
+import { PageHead } from '../PageHead.tsx'
+import '../../styles/howToCheckin.css'
 
 type Step = (typeof HOW_TO_CHECKIN_STEPS)['zh'][number]
 type BodyLine = Extract<NonNullable<Step['body']>, unknown[]>[number]

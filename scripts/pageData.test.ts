@@ -8,7 +8,7 @@ import { hasEnglish, langOf, localePath, otherLangPath, samePage, servedPath, st
 import { postInEnglish } from '../src/data/journal.ts'
 import { journalList, journalPost, projectList, projectPage } from '../src/lib/pageData.ts'
 import { LANGS } from '../src/lib/siteData.ts'
-import type { SiteData, WorkData } from '../src/lib/siteData.ts'
+import type { SiteData, ProjectData } from '../src/lib/siteData.ts'
 import { fakeR2 } from './fakeR2.ts'
 import { sampleJournal } from './fixtures/journal.ts'
 
@@ -18,7 +18,7 @@ function site(): SiteData {
   const journal = cloneJournal(sampleJournal())
   const draft = journal.posts.zh[1].slug
   for (const l of LANGS) journal.posts[l] = journal.posts[l].map((p) => (p.slug === draft ? { ...p, draft: true } : p))
-  const work: WorkData = {
+  const projects: ProjectData = {
     items: [
       { id: 'live', title: 'Live project' },
       { id: 'secret', title: 'Secret project', draft: true },
@@ -26,7 +26,7 @@ function site(): SiteData {
     ],
     content: { zh: { live: doc('live body'), secret: doc('secret body') }, en: {} },
   }
-  return { journal, work }
+  return { journal, projects }
 }
 
 it('the Journal list sends every published post and no draft, without bodies', () => {
@@ -61,9 +61,9 @@ it('a post page says whether the post has an English version by the sitemap rule
   const [first, , third] = journal.posts.zh.map((p) => p.slug)
   journal.content.en = { [third]: doc('English body') }
   journal.posts.en = journal.posts.en.filter((p) => p.slug !== first)
-  assert.equal(journalPost(s, first)?.english, postInEnglish(journal, first))
-  assert.equal(journalPost(s, first)?.english, false)
-  assert.equal(journalPost(s, third)?.english, true)
+  assert.equal(journalPost(s, first)?.postInEnglish, postInEnglish(journal, first))
+  assert.equal(journalPost(s, first)?.postInEnglish, false)
+  assert.equal(journalPost(s, third)?.postInEnglish, true)
 })
 
 it('a draft project sends no body; the list points each card where it goes', () => {
@@ -71,11 +71,11 @@ it('a draft project sends no body; the list points each card where it goes', () 
   const secret = projectPage(s, 'secret')
   assert.equal(secret.found, false)
   assert.ok(!JSON.stringify(secret).includes('secret body'))
-  assert.ok(!secret.work.items.some((i) => i.id === 'secret'))
+  assert.ok(!secret.projects.items.some((i) => i.id === 'secret'))
 
   const live = projectPage(s, 'live')
   assert.equal(live.found, true)
-  assert.deepEqual(Object.keys(live.work.content?.zh ?? {}), ['live'])
+  assert.deepEqual(Object.keys(live.projects.content?.zh ?? {}), ['live'])
 
   const list = projectList(s)
   assert.equal(list.content, undefined)
@@ -111,7 +111,7 @@ it('readSite: the bundled defaults with no data.json, a 503 when R2 cannot be re
 
   const bad = fakeR2({ 'data.json': { ...site(), journal: { posts: 'nope' } } })
   assert.equal(await statusOf(readSite(contextWith(bad), ['journal'])), 503)
-  assert.equal(await statusOf(readSite(contextWith(bad), ['work'])), 200)
+  assert.equal(await statusOf(readSite(contextWith(bad), ['projects'])), 200)
 })
 
 it('localePath: English under /en, one-URL pages and outside links unchanged', () => {

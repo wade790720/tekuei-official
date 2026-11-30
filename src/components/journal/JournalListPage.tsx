@@ -1,24 +1,23 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { Tag, TagList } from './Tag.tsx'
-import { JOURNAL_FILTER, JOURNAL_HEADER, JOURNAL_META, postTags, tagCounts } from '../data/journal.ts'
-import { useJournalContent } from '../context/journal.ts'
-import { useAdmin } from '../context/admin.ts'
-import { useLang, useLocalePath } from '../i18n'
-import { mountGlyphField } from '../lib/glyphField.ts'
-import { SiteFooter } from './SiteFooter.tsx'
-import { PageHead } from './PageHead.tsx'
-import { blogLd } from '../lib/seo.ts'
-import type { ReadableJournal, ReadablePost } from '../data/journal.ts'
-import type { JournalPost } from '../lib/siteData.ts'
-import '../styles/work.css'
-import '../styles/journal.css'
+import { Tag, TagList } from '../Tag.tsx'
+import { JOURNAL_FILTER, JOURNAL_HEADER, JOURNAL_META, postTags, tagCounts } from '../../data/journal.ts'
+import { useJournalContent } from '../../context/journal.ts'
+import { useAdmin } from '../../context/admin.ts'
+import { useLang, useLocalePath } from '../../i18n'
+import { mountGlyphField } from '../../lib/glyphField.ts'
+import { SiteFooter } from '../SiteFooter.tsx'
+import { PageHead } from '../PageHead.tsx'
+import { blogLd } from '../../lib/seo.ts'
+import type { ReadableJournal, ReadablePost } from '../../data/journal.ts'
+import type { JournalPost } from '../../lib/siteData.ts'
+import '../../styles/work.css'
+import '../../styles/journal.css'
 
-const JournalListEditPanel = lazy(() => import('./journal/JournalEditPanel.tsx').then((m) => ({ default: m.JournalListEditPanel })))
+const JournalListEditPanel = lazy(() => import('./JournalEditPanel.tsx').then((m) => ({ default: m.JournalListEditPanel })))
 
 const FROM_LIST = { fromList: 1 }
 
-/** @param journal  the loader's published posts, without bodies */
 export default function JournalListPage({ journal }: { journal: ReadableJournal }) {
   const { lang } = useLang()
   const localePath = useLocalePath()

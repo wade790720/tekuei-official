@@ -1,10 +1,10 @@
 import { getDefaultAbout } from '../data/about.ts'
 import { getAdjacentPosts, getDefaultJournal, postInEnglish, readableJournal } from '../data/journal.ts'
 import type { ReadableJournal } from '../data/journal.ts'
-import { cloneWork, getDefaultWork } from '../data/work.ts'
-import { projectBody, projectInEnglish, projectLink, publishedWork } from './projectHref.ts'
+import { cloneProjects, getDefaultProjects } from '../data/projects.ts'
+import { projectBody, projectInEnglish, projectLink, publishedProjects } from './projectHref.ts'
 import { LANGS } from './siteData.ts'
-import type { AboutPageData, Body, Lang, SiteData, WorkData } from './siteData.ts'
+import type { AboutPageData, Body, Lang, ProjectData, SiteData } from './siteData.ts'
 
 const eachLang = <T>(f: (lang: Lang) => T): Record<Lang, T> => ({ zh: f('zh'), en: f('en') })
 
@@ -14,10 +14,9 @@ export function journalList(site: SiteData): ReadableJournal {
   return { posts, content: { zh: {}, en: {} } }
 }
 
-/** A post page: the post and its neighbours, and whether the post has an English version (postInEnglish, the sitemap's rule). */
 export interface PostPageData {
   journal: ReadableJournal
-  english: boolean
+  postInEnglish: boolean
 }
 
 /** One post with its body, and the posts before and after it for the links at the end. Null for an unknown slug or a draft. */
@@ -39,44 +38,44 @@ export function journalPost(site: SiteData, slug: string): PostPageData | null {
         return body ? { [slug]: body } : {}
       }),
     },
-    english: postInEnglish(stored, slug),
+    postInEnglish: postInEnglish(stored, slug),
   }
 }
 
-/** The work section as readers see it: the projects that began as code added, drafts left out. */
-export const readerWork = (site: SiteData): WorkData => publishedWork(cloneWork(site.work ?? getDefaultWork()))
+/** The projects section as readers see it: the projects that began as code added, drafts left out. */
+export const readerProjects = (site: SiteData): ProjectData => publishedProjects(cloneProjects(site.projects ?? getDefaultProjects()))
 
 /** The Projects list: the cards, each already pointing where it goes, without the pages' bodies. */
-export type ProjectListData = WorkData & {
+export type ProjectListData = ProjectData & {
   /** The projects with an English version of their own (projectInEnglish, the sitemap's rule). */
   inEnglish: string[]
 }
 
 export function projectList(site: SiteData): ProjectListData {
-  const work = readerWork(site)
+  const projects = readerProjects(site)
   return {
-    items: work.items.map((item) => ({ ...item, caseHref: projectLink(item, work) })),
-    inEnglish: work.items.filter((item) => projectInEnglish(work, item.id)).map((item) => item.id),
+    items: projects.items.map((item) => ({ ...item, caseHref: projectLink(item, projects) })),
+    inEnglish: projects.items.filter((item) => projectInEnglish(projects, item.id)).map((item) => item.id),
   }
 }
 
 /** A project page: every card (for its number) and this project's body. */
 export interface ProjectPageData {
-  work: WorkData
+  projects: ProjectData
   found: boolean
-  /** Ids of the projects with a page of their own, for the previous and next links: `work` carries only this page's body. */
+  /** Ids of the projects with a page of their own, for the previous and next links: `projects` carries only this page's body. */
   pages: string[]
 }
 
 export function projectPage(site: SiteData, slug: string): ProjectPageData {
-  const work = readerWork(site)
-  const pages = work.items.filter((x) => projectLink(x, work).startsWith('/')).map((x) => x.id)
-  const found = work.items.some((x) => x.id === slug) && Boolean(projectBody(work, slug, 'zh'))
+  const projects = readerProjects(site)
+  const pages = projects.items.filter((x) => projectLink(x, projects).startsWith('/')).map((x) => x.id)
+  const found = projects.items.some((x) => x.id === slug) && Boolean(projectBody(projects, slug, 'zh'))
   const content = eachLang((lang): Record<string, Body> => {
-    const body = found && projectBody(work, slug, lang)
+    const body = found && projectBody(projects, slug, lang)
     return body ? { [slug]: body } : {}
   })
-  return { work: { items: work.items, content }, found, pages }
+  return { projects: { items: projects.items, content }, found, pages }
 }
 
 export const aboutPage = (site: SiteData): AboutPageData => site.aboutPage ?? getDefaultAbout()

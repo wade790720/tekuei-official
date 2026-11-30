@@ -1,4 +1,4 @@
-import AboutPage from '../components/AboutPage.tsx'
+import AboutPage from '../components/about/AboutPage.tsx'
 import { found, pageHeaders, readSite } from '../lib/cf.server.ts'
 import { langSwitchCache } from '../lib/langSwitch.ts'
 import { aboutPage } from '../lib/pageData.ts'

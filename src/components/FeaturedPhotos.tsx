@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { CARD_LABELS } from '../data/cards.ts'
 import { useLang } from '../i18n'
 import type { Slide } from './Carousel.tsx'
-import '../styles/featured-photos.css'
+import '../styles/featuredPhotos.css'
 
 export interface FeaturedPhotosProps {
   title?: string
@@ -11,11 +11,6 @@ export interface FeaturedPhotosProps {
   photos: readonly Slide[]
 }
 
-/**
- * One work shown with its words beside it (the look of React Bits Pro's Gallery 3, rewritten without its code or tabs): a large
- * photo on one side, and on the other the title, a few lines about it, and a thumbnail of every photo.
- * Choosing a thumbnail puts that photo in the large frame.
- */
 export function FeaturedPhotos({ title, text, photos }: FeaturedPhotosProps) {
   const { lang } = useLang()
   const t = CARD_LABELS[lang]
