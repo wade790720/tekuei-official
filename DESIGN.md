@@ -51,7 +51,7 @@ Token 都在 `src/styles/tokens.css`。底層是兩組 12 階色階：`--gray-1�
 | 成功，只用在狀態燈 | `--success` | `#7fc08f` |
 
 - 比例：約 70% 黑與炭灰、25% 象牙白文字、5% 金色。
-- 金色只用在三個地方：目前頁、聚焦、hover。一般的邊框和分隔線用 `--line`。
+- 金色只用在三個地方：目前頁、聚焦、hover。一般的邊框和分隔線用 `--line`。例外：圖組堆疊壓在照片上的小標（`01. SURVEY`）用 `--ember`，照 React Bits Pro 的 Scroll Stack，它是那一層唯一的彩色字。
 - 頁面自己的變數（例如 `--j-lamp`、`--hh-gold`）必須指向全站 token，不可以寫色碼。
 - 頁面只用語意 token，不直接用色階的某一階或品牌色。舊的名稱（`--paper*`、`--ink-*`、`--gold-10*`、`--ls-*` 等）已經全部移除。
 
@@ -288,7 +288,7 @@ useEffect(() => mountXxx(canvas.current), [])
 - 先查 Component Library，有就用，差一點就加變體。
 - 顏色、間距、字級、圓角、easing 都用 token。
 - 層級靠字級和文字階。
-- 金色只給目前頁、聚焦、hover。
+- 金色只給目前頁、聚焦、hover（例外見「顏色」）。
 - 每個動畫都有減少動態效果的版本，停下後停止 `requestAnimationFrame`。
 - 用 375px、1440px、2560px 三種寬度看過畫面。
 

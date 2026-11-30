@@ -503,7 +503,7 @@
 }
 
 .post-stack__label {
-  color: var(--text-secondary);
+  color: var(--ember);
   font-family: var(--font-label);
   font-size: var(--type-label);
   letter-spacing: var(--type-label-ls);
