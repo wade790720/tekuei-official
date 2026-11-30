@@ -8,7 +8,7 @@ export interface Chapter {
   photos: number
 }
 
-const photosIn = (nodes: Doc[]): number =>
+export const photosIn = (nodes: Doc[]): number =>
   nodes.reduce((n, node) => {
     if (node.type === 'imageCard') return n + 1
     if (node.type === 'slidesCard' && Array.isArray(node.attrs?.slides)) return n + node.attrs.slides.length
