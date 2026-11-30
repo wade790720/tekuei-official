@@ -175,14 +175,22 @@ interface CardFieldProps {
   value: string | null | undefined
   onChange: (value: string) => void
   placeholder?: string
+  className?: string
 }
 
-function CardField({ label, value, onChange, placeholder }: CardFieldProps) {
+function CardField({ label, value, onChange, placeholder, className = 'cms-ed-field' }: CardFieldProps) {
+  // A node view re-renders after updateAttributes, not during the keystroke, so the focused field keeps its own draft or the caret jumps to the end.
+  const [draft, setDraft] = useState<string | null>(null)
   return (
     <input
-      className="cms-ed-field"
-      value={value ?? ''}
-      onChange={(e) => onChange(e.target.value)}
+      className={className}
+      value={draft ?? value ?? ''}
+      onFocus={() => setDraft(value ?? '')}
+      onBlur={() => setDraft(null)}
+      onChange={(e) => {
+        setDraft(e.target.value)
+        onChange(e.target.value)
+      }}
       placeholder={placeholder}
       aria-label={label}
     />
@@ -321,12 +329,12 @@ function ImageCardView({ node, updateAttributes, deleteNode, selected, extension
 
   const fileInput = <input type="file" accept="image/*" hidden onChange={(e) => upload(e.target.files?.[0])} />
   const caption = (
-    <input
+    <CardField
       className="cms-ed-caption"
-      value={a.caption ?? ''}
-      onChange={(e) => updateAttributes({ caption: e.target.value })}
+      value={a.caption}
+      onChange={(caption) => updateAttributes({ caption })}
       placeholder="圖說（選填）"
-      aria-label="圖說"
+      label="圖說"
     />
   )
   const note = busy ? '上傳中' : a.src && !a.alt ? '缺替代文字' : ''
