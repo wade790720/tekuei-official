@@ -202,13 +202,13 @@ npm run dev`,
       ['sections', '區段間距'],
     ],
     maxWidth: {
-      text: '所有內容最寬 1920px，螢幕更寬時內容置中，只有背景延伸到兩側。區段的左右留白用 --page-gutter 加 --page-pad。',
+      text: '所有內容最寬 1440px，螢幕更寬時內容置中，只有背景延伸到兩側。區段的左右留白用 --page-gutter 加 --page-pad。',
       code: `.journal-section {
   padding-inline: calc(var(--page-gutter) + var(--page-pad));
 }`,
       rows: [
-        ['--page-max', '1920px', '內容的最大寬度，heroFx.ts 也讀這個值'],
-        ['--page-gutter', 'max(0px, (100vw − 1920px) / 2)', '超過 1920px 時兩側多出的寬度，1920px 以下是 0'],
+        ['--page-max', '1440px', '內容的最大寬度，heroFx.ts 也讀這個值'],
+        ['--page-gutter', 'max(0px, (100vw − 1440px) / 2)', '超過 1440px 時兩側多出的寬度，1440px 以下是 0'],
         ['--page-pad', 'clamp(20px, 4vw, 68px)', '內容和螢幕邊緣的距離'],
       ],
     },
@@ -441,7 +441,7 @@ var(--accent-a4); /* --ember-whisper：hover 的淡底 */`,
     rows: [
       ['手機', '768px 以下', '一欄版面、手機選單的細節'],
       ['平板以下', '900px 以下', '導覽列收進選單、雙欄改成一欄'],
-      ['最大寬度', '1920px 以上', '內容停止變寬，兩側只延伸背景'],
+      ['最大寬度', '1440px 以上', '內容停止變寬，兩側只延伸背景'],
     ],
     usage: '用 max-width 寫，新程式碼只用 900px 和 768px。',
     code: `@media (max-width: 900px) {

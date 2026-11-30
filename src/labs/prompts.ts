@@ -21,7 +21,7 @@ Double-click on the figure:
 Rules:
 - Read the images once at a small size (about 420px wide) for hit tests and colour.
 - Stop requestAnimationFrame when nothing is moving.
-- Cap the content width at 1920px.
+- Cap the content width at 1440px.
 - With prefers-reduced-motion, show the still layers only.
 - The name must be real HTML text; the canvas is decorative (aria-hidden).
 
@@ -53,7 +53,7 @@ Write it as mountFallScene({ canvas, figure, sections, acts, progressDot, onAct 
 Layout:
 - Four columns: brand (spaced-out wordmark, a small subtitle, the copyright), Explore links, Resources links (support, FAQ, privacy policy, sitemap), Contact links.
 - Thin dashed rules between the columns on desktop. Two columns by two rows below 900px.
-- Under the columns, a full-width canvas showing a strip of a black-and-white engraving (a sea), at a 1280:470 ratio, capped at 1920px wide. Past 1920px, fade its cut edges with a mask-image gradient.
+- Under the columns, a full-width canvas showing a strip of a black-and-white engraving (a sea), at a 1280:470 ratio, capped at 1440px wide. Past 1440px, fade its cut edges with a mask-image gradient.
 - The lighthouse in the engraving sits at 75% of its width, on the third column rule. When the footer fills one screen and the strip must shrink to fit under the links, keep that point at 75% of the width (offset the strip by 75% of the leftover space) instead of centring it.
 
 Effect (canvas 2D):

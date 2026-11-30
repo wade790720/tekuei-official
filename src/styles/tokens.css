@@ -74,7 +74,7 @@
   --ember-line: var(--accent-a7);
   --ember-whisper: var(--accent-a4);
 
-  --page-max: 1920px;
+  --page-max: 1440px;
   --page-gutter: max(0px, (100vw - var(--page-max)) / 2);
   --page-pad: clamp(20px, 4vw, 68px);
   --page-column: 1104px;
