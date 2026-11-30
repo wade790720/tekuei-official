@@ -3,6 +3,10 @@
 }
 
 @media (min-width: 1100px) {
+  html.has-drawer {
+    --page-gutter: max(0px, (100vw - var(--drawer-w) - var(--page-max)) / 2);
+  }
+
   html.has-drawer body {
     padding-right: var(--drawer-w);
   }
