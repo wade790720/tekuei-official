@@ -171,15 +171,15 @@
 }
 
 .project-post .journal-post__body > .catalogue-strip > .catalogue-strip__row {
-  max-width: var(--page-max);
+  max-width: none;
+  margin: 0;
 }
 
 .catalogue-strip__row {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  margin-inline: auto;
-  padding: var(--space-3) var(--page-pad);
+  padding: var(--space-3) calc(var(--page-gutter) + var(--page-pad));
   font-family: var(--font-label);
   font-size: var(--type-label);
   letter-spacing: var(--type-label-ls);
