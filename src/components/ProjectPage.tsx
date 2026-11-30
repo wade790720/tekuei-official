@@ -66,7 +66,7 @@ export default function ProjectPage({ work, pages }: { work: WorkData; pages: st
     })
   const upload = async (file: File) => (await uploadSiteFile(file, admin.getToken())).url
   const images = () => listSiteImages(admin.getToken())
-  const saved = projectType(item) === 'exhibition' ? <Catalogue doc={doc} /> : <RichText doc={doc} />
+  const saved = projectType(item) === 'side' ? <RichText doc={doc} /> : <Catalogue doc={doc} />
   const cover = projectCover(item)
   const adjacent = adjacentProjects(content.items, slug, pages)
   const near = (x: WorkItem | null) => x && { href: localePath(projectPageHref(x)), title: projectTitle(x), image: projectCover(x), kicker: `${t.num} ${projectNumber(content.items, x.id)}`, meta: x.client }
