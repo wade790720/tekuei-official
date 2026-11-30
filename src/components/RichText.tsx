@@ -61,14 +61,13 @@ function wrapMark(mark: Mark, child: ReactNode, key: number): ReactNode {
 
 function BodyLink({ href, children }: { href: string; children: ReactNode }) {
   const localePath = useLocalePath()
-  if (/^https?:/i.test(href)) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer">
-        {children}
-      </a>
-    )
-  }
-  return <a href={localePath(href)}>{children}</a>
+  if (/^mailto:/i.test(href)) return <a href={href}>{children}</a>
+  const external = /^https?:/i.test(href)
+  return (
+    <a href={external ? href : localePath(href)} target="_blank" rel={external ? 'noopener noreferrer' : 'noopener'}>
+      {children}
+    </a>
+  )
 }
 
 function inline(nodes: Doc[] = []) {

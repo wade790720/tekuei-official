@@ -436,6 +436,29 @@
   translate: 0 calc(-100% - var(--space-2));
 }
 
+.cms-ed-bar--ask {
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+}
+
+.cms-ed-ask__label {
+  display: grid;
+  color: var(--text-tertiary);
+}
+
+.cms-ed-ask {
+  width: calc(var(--space-24) * 3);
+  min-height: var(--space-8);
+  font-family: var(--font-label);
+  font-size: var(--type-caption);
+}
+
+.cms-ed-ask__error {
+  font-family: var(--font-label);
+  font-size: var(--type-caption);
+  color: var(--danger);
+}
+
 .cms-ed-sep {
   width: 0.5px;
   height: 18px;

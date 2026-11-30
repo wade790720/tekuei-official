@@ -20,6 +20,7 @@ import { Button } from './Button.tsx'
 import { Drawer, DrawerBody, DrawerHeader } from './Drawer.tsx'
 import { Skeleton } from './Skeleton.tsx'
 import { TooltipGroup } from './Tooltip.tsx'
+import { TextField } from './TextField.tsx'
 import { safeHref } from '../lib/richText.ts'
 import type { Doc } from '../lib/siteData.ts'
 import type { SiteImage } from '../lib/adminApi.ts'
@@ -1252,6 +1253,7 @@ function blockKind(e: TiptapEditor): BlockKind {
 function Toolbar({ editor }: { editor: TiptapEditor }) {
   const bar = useRef<HTMLDivElement>(null)
   const [inside, setInside] = useState(false)
+  const [ask, setAsk] = useState<{ value: string; at: number; bad: boolean } | null>(null)
   const s = useEditorState({
     editor,
     selector: ({ editor: e }) => {
@@ -1272,7 +1274,11 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
 
   useEffect(() => {
     if (!inside) return undefined
-    const away = (e: PointerEvent) => !(e.target instanceof Element && bar.current?.contains(e.target)) && setInside(false)
+    const away = (e: PointerEvent) => {
+      if (e.target instanceof Element && bar.current?.contains(e.target)) return
+      setInside(false)
+      setAsk(null)
+    }
     document.addEventListener('pointerdown', away)
     return () => document.removeEventListener('pointerdown', away)
   }, [inside, bar])
@@ -1289,14 +1295,63 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
       run().unsetLink().run()
       return
     }
-    const input = window.prompt('連結網址', 'https://')
-    if (input === null) return
-    const href = safeHref(input)
+    setAsk({ value: 'https://', at: s.from, bad: false })
+  }
+  const apply = () => {
+    if (!ask) return
+    const href = safeHref(ask.value)
     if (!href) {
-      window.alert('這個網址不能用，請用 https://、mailto: 或 / 開頭的網址。')
+      setAsk({ ...ask, bad: true })
       return
     }
+    setAsk(null)
     run().extendMarkRange('link').setLink({ href }).run()
+  }
+  const cancel = () => {
+    setAsk(null)
+    editor.commands.focus()
+  }
+
+  if (ask && ask.at === s.from) {
+    return (
+      <div
+        ref={bar}
+        className="cms-ed-bar cms-ed-bar--ask"
+        role="group"
+        aria-label="連結"
+        style={{ top: at.top - box.top, left: at.left - box.left }}
+        onPointerDownCapture={() => setInside(true)}
+        onFocusCapture={() => setInside(true)}
+      >
+        <span className="cms-ed-ask__label" aria-hidden>
+          <LinkIcon />
+        </span>
+        <TextField
+          className="cms-ed-ask"
+          aria-label="連結網址"
+          aria-invalid={ask.bad || undefined}
+          aria-describedby={ask.bad ? 'cms-ed-ask-error' : undefined}
+          value={ask.value}
+          autoFocus
+          onFocus={(e) => e.currentTarget.select()}
+          onChange={(value) => setAsk({ ...ask, value, bad: false })}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault()
+              apply()
+            } else if (e.key === 'Escape') {
+              e.preventDefault()
+              cancel()
+            }
+          }}
+        />
+        {ask.bad ? (
+          <span id="cms-ed-ask-error" className="cms-ed-ask__error" role="alert">
+            網址要用 https://、mailto: 或 / 開頭
+          </span>
+        ) : null}
+      </div>
+    )
   }
 
   return (
