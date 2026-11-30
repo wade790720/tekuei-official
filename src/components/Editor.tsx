@@ -1165,10 +1165,11 @@ function blockAt(view: EditorView, y: number): Block | null {
     const dom = view.nodeDOM(pos)
     if (!(dom instanceof HTMLElement)) continue
     const r = dom.getBoundingClientRect()
-    if (y >= r.bottom) continue
     const cs = getComputedStyle(dom)
+    // The block owns its bottom margin, so the pointer can travel from a thin divider to its handles.
+    if (y >= r.bottom + parseFloat(cs.marginBottom)) continue
     const line = parseFloat(cs.lineHeight)
-    const first = node.isAtom || !Number.isFinite(line) ? 0 : parseFloat(cs.paddingTop) + (line - HANDLE) / 2
+    const first = r.height < HANDLE ? (r.height - HANDLE) / 2 : node.isAtom || !Number.isFinite(line) ? 0 : parseFloat(cs.paddingTop) + (line - HANDLE) / 2
     return { pos, node, top: r.top + first, left: r.left }
   }
   return null
