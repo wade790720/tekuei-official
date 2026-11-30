@@ -134,11 +134,9 @@ export function WorkListEditPanel() {
 
 interface ProjectEditPanelProps {
   id: string
-  /** The page is written in code (the first three cases): only the card's fields are edited. */
-  coded?: boolean
 }
 
-export function ProjectEditPanel({ id, coded = false }: ProjectEditPanelProps) {
+export function ProjectEditPanel({ id }: ProjectEditPanelProps) {
   const { lang } = useLang()
   const { admin, cms, ready, panelProps, saveWith } = useWorkEditing()
   const [uploading, setUploading] = useState(false)
@@ -265,11 +263,11 @@ export function ProjectEditPanel({ id, coded = false }: ProjectEditPanelProps) {
           </FormRow>
         </>
       ) : null}
-      <FormRow label="外部連結" htmlFor="cms-project-link" hint={hasPage ? '專案的網站。顯示在內頁的標題下方' : coded ? '內頁寫在程式碼裡，這個欄位目前用不到' : '沒有內頁時，卡片直接連到這個網址'}>
+      <FormRow label="外部連結" htmlFor="cms-project-link" hint={hasPage ? '專案的網站。顯示在內頁的標題下方' : '沒有內頁時，卡片直接連到這個網址'}>
         <TextField id="cms-project-link" value={item.link ?? ''} onChange={(v) => set((x) => (x.link = v.trim()))} placeholder="https://" />
       </FormRow>
       <p className="cms-row__hint">卡片現在連到 {projectLink(item, draft)}</p>
-      {hasPage || coded ? null : (
+      {hasPage ? null : (
         <FormRow label="內頁" hint="這個專案沒有內頁。建立之後可以在頁面上寫內文">
           <Button variant="ghost" onClick={addPage}>
             建立內頁

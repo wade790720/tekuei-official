@@ -12,7 +12,7 @@ interface ProjectHeroProps {
 
 /**
  * The opening screen of a project page: a picture edge to edge, darkening toward the bottom, where the
- * number, the title and a row of facts sit. ProjectPage and CaseStudyPage both open with it.
+ * number, the title and a row of facts sit. ProjectPage opens with it.
  */
 export function ProjectHero({ cover, background, num, title, facts }: ProjectHeroProps) {
   return (
