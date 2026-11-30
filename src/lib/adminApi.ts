@@ -131,10 +131,10 @@ export async function translateTexts(
   return out
 }
 
-/** Stores an image and returns `{ url }`. The API takes 1MB at most, so the image is shrunk here, for every caller. */
-export async function uploadSiteImage(file: File, token: string | null): Promise<{ url: string }> {
+/** Stores an image or an mp4 and returns `{ url }`. The API takes 1MB images at most, so an image is shrunk here, for every caller. */
+export async function uploadSiteFile(file: File, token: string | null): Promise<{ url: string }> {
   const form = new FormData()
-  form.append('file', await compressImage(file))
+  form.append('file', file.type === 'video/mp4' ? file : await compressImage(file))
   const res = await adminFetch('/api/upload', {
     method: 'POST',
     headers: authHeader(token),

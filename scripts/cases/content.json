@@ -1,0 +1,474 @@
+[
+  {
+    "id": "matsu-biennial",
+    "link": "https://matsubiennial.tw/2025",
+    "photos": [
+      {
+        "file": "01-opening",
+        "caption": {
+          "zh": "首頁開場",
+          "en": "Home page opening"
+        }
+      },
+      {
+        "file": "02-curatorial-theme",
+        "caption": {
+          "zh": "策展主題",
+          "en": "Curatorial theme"
+        }
+      },
+      {
+        "file": "03-island-map",
+        "caption": {
+          "zh": "島嶼地圖",
+          "en": "Island map"
+        }
+      },
+      {
+        "file": "04-artists",
+        "caption": {
+          "zh": "藝術家",
+          "en": "Artists"
+        }
+      },
+      {
+        "file": "05-projects-news",
+        "caption": {
+          "zh": "計畫與最新消息",
+          "en": "Projects and news"
+        }
+      },
+      {
+        "file": "06-responsive",
+        "caption": {
+          "zh": "手機版",
+          "en": "On mobile"
+        }
+      }
+    ],
+    "zh": {
+      "lead": "馬祖國際藝術島的第三屆在 2025 年 9 月 5 日到 11 月 16 日於四鄉五島展開，展出超過 50 件作品。我們替 Left Brain 左腦創意製作這一屆的官方網站，讓觀眾在出發前就知道這一屆在講什麼、作品在哪座島上、有哪些藝術家參加。",
+      "story": [
+        "首頁從上往下依序是最新消息、策展主題、島嶼地圖、藝術家和計畫，讀者捲一次就能走完整個藝術季的輪廓，想深入的人再從每一區的「View details」進到內頁。"
+      ],
+      "points": [
+        {
+          "title": "從策展主題開始",
+          "text": [
+            "這一屆的主題是「拍楸──你的海洋，我的陸」，拍楸是馬祖世代傳承的捕魚工法。網站把主題放在首頁開場之後，配上插圖和閩東語的讀音，先讓人理解這一屆的脈絡，再去看作品。"
+          ]
+        },
+        {
+          "title": "一張地圖看懂四鄉五島",
+          "text": [
+            "南竿、北竿、莒光、東引散在海上，彼此要搭船往返。網站用一張島嶼地圖標出各鄉的位置，島和島之間用虛線連起來，排行程之前就能掌握距離和順序。"
+          ]
+        },
+        {
+          "title": "展期中持續更新",
+          "text": [
+            "首頁最上方是一條最新消息的跑馬燈，展期間的公告，例如英語線上客服開通，都從這裡露出。手機版另外排成直向的版面，在島上用手機查地圖和作品也不必放大縮小。"
+          ]
+        }
+      ]
+    },
+    "en": {
+      "lead": "The third Matsu Biennial ran from 5 September to 16 November 2025 across the four townships and five islands of Matsu, with more than 50 works. We built its website for Left Brain, so visitors know before they set out what this edition is about, which island each work is on, and who is taking part.",
+      "story": [
+        "The home page runs from top to bottom through the news, the curatorial theme, the island map, the artists and the projects, so one scroll covers the whole festival. Anyone who wants more goes into each part through its \"View details\" link."
+      ],
+      "points": [
+        {
+          "title": "Start from the curatorial theme",
+          "text": [
+            "This edition's theme is \"Pha-jiu: Your Ocean, My Land\". Pha-jiu is a fishing method handed down for generations in Matsu. The site places the theme right after the opening, with an illustration and the Mindong pronunciation, so people understand the context before they look at the works."
+          ]
+        },
+        {
+          "title": "Four townships, five islands, one map",
+          "text": [
+            "Nangan, Beigan, Chukuang and Tungyin are spread across the sea, and travel between them is by boat. An island map marks each township, with dotted lines between the islands, so visitors can see the distances and the order before they plan a route."
+          ]
+        },
+        {
+          "title": "Kept up to date during the festival",
+          "text": [
+            "A news ticker runs along the top of the home page, and announcements made during the festival, such as the opening of an English customer service line, appear there. The mobile site has its own vertical layout, so checking the map and the works on a phone on the islands needs no zooming."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "monolab",
+    "link": "https://monolab.world/",
+    "photos": [
+      {
+        "file": "01-immersive-home",
+        "caption": {
+          "zh": "沉浸式首頁",
+          "en": "Immersive home page"
+        }
+      },
+      {
+        "file": "02-exhibition-grid",
+        "caption": {
+          "zh": "展覽列表",
+          "en": "Exhibition list"
+        }
+      },
+      {
+        "file": "03-exhibition-hero",
+        "caption": {
+          "zh": "展覽頁開場",
+          "en": "Exhibition page opening"
+        }
+      },
+      {
+        "file": "04-exhibition-gallery",
+        "caption": {
+          "zh": "展覽圖庫",
+          "en": "Exhibition gallery"
+        }
+      },
+      {
+        "file": "05-artwork-story",
+        "caption": {
+          "zh": "作品故事",
+          "en": "Artwork story"
+        }
+      },
+      {
+        "file": "06-brand-partners",
+        "caption": {
+          "zh": "品牌合作",
+          "en": "Brand partners"
+        }
+      },
+      {
+        "file": "07-responsive",
+        "caption": {
+          "zh": "手機版",
+          "en": "On mobile"
+        }
+      }
+    ],
+    "zh": {
+      "lead": "MONOLAB 是新媒體藝術家吳哲宇創立的演算藝術工作室，作品橫跨沉浸式演出、互動裝置和常設空間。我們替它做了官方網站和內容後台，團隊自己就能上新展、發消息，每一頁也都能被搜尋和分享。",
+      "story": [
+        "網站從作品出發，首頁用滿版的作品影像開場，先讓人看到畫面，再讀到文字。藝術、展覽、最新消息、商店和課程都從導覽列進入，中文和英文各有一套網址，海外的策展人和合作單位可以直接讀英文版。"
+      ],
+      "points": [
+        {
+          "title": "把展場的節奏搬上網頁",
+          "text": [
+            "每件作品的頁面由區塊組成，圖文、橫向捲動的圖庫和格狀圖庫可以自由排列，大型投影和小型裝置因此不必擠進同一個版型，每一件都能照自己的節奏呈現。"
+          ]
+        },
+        {
+          "title": "團隊自己更新內容",
+          "text": [
+            "作品、展覽、最新消息、商店和首頁橫幅都在 Strapi 後台編輯，中英文分開管理，圖片存放在 S3，新的展覽可以直接從後台上線。"
+          ]
+        },
+        {
+          "title": "從單頁應用改成伺服器渲染",
+          "text": [
+            "網站原本是 React 單頁應用，分享到社群時看不到每一頁自己的標題和圖片。改成 Next.js 伺服器渲染之後，每個作品和展覽都有自己的分享標題和圖片，sitemap 也直接從後台的內容產生。"
+          ]
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Chakra UI",
+        "Framer Motion",
+        "Strapi",
+        "PostgreSQL",
+        "AWS S3",
+        "Docker",
+        "GitHub Actions"
+      ]
+    },
+    "en": {
+      "lead": "MONOLAB is an algorithmic art studio founded by new media artist Che-Yu Wu, making immersive performances, interactive installations and permanent spaces. We built its website and content back end, so the team publishes new shows and news on its own, and every page can be found and shared.",
+      "story": [
+        "The site starts from the work. The home page opens on full-bleed images of the pieces, so people see them before they read about them. Art, exhibitions, news, the shop and courses sit in the main navigation, and Chinese and English each have their own addresses, so curators and partners abroad can read the English site directly."
+      ],
+      "points": [
+        {
+          "title": "The pace of the exhibition, on the page",
+          "text": [
+            "Each artwork page is built from blocks: image and text, a horizontal scrolling gallery, a grid gallery, in any order. A large projection and a small installation do not have to share one template, and each piece is shown at its own pace."
+          ]
+        },
+        {
+          "title": "The team updates it, no engineer needed",
+          "text": [
+            "Works, exhibitions, news, the shop and the home page banners are all edited in Strapi, with Chinese and English managed separately and images stored on S3. A new exhibition goes live straight from the back end."
+          ]
+        },
+        {
+          "title": "From a single-page app to server rendering",
+          "text": [
+            "The site began as a React single-page app, and a shared link never showed the page's own title or image. After the move to Next.js server rendering, every work and exhibition has its own title and image when shared, and the sitemap is built from the content in the back end."
+          ]
+        }
+      ],
+      "stack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Chakra UI",
+        "Framer Motion",
+        "Strapi",
+        "PostgreSQL",
+        "AWS S3",
+        "Docker",
+        "GitHub Actions"
+      ]
+    }
+  },
+  {
+    "id": "lustre-yellow",
+    "link": "https://lustreyellow.com",
+    "photos": [
+      {
+        "file": "01-opening",
+        "caption": {
+          "zh": "首頁開場",
+          "en": "Home page opening"
+        }
+      },
+      {
+        "file": "02-golden-chrysanthemum",
+        "caption": {
+          "zh": "作品頁：Golden Chrysanthemum",
+          "en": "Work: Golden Chrysanthemum"
+        }
+      },
+      {
+        "file": "03-ephemeral-ink",
+        "caption": {
+          "zh": "作品頁：Ephemeral Ink",
+          "en": "Work: Ephemeral Ink"
+        }
+      },
+      {
+        "file": "04-tears-in-bloom",
+        "caption": {
+          "zh": "作品頁：Tears in Bloom",
+          "en": "Work: Tears in Bloom"
+        }
+      },
+      {
+        "file": "05-about",
+        "caption": {
+          "zh": "關於",
+          "en": "About"
+        }
+      },
+      {
+        "file": "06-courses",
+        "caption": {
+          "zh": "課程",
+          "en": "Courses"
+        }
+      },
+      {
+        "file": "07-wishlist",
+        "caption": {
+          "zh": "課程許願投票",
+          "en": "Course wishlist vote"
+        }
+      },
+      {
+        "file": "08-responsive",
+        "caption": {
+          "zh": "手機版",
+          "en": "On mobile"
+        }
+      }
+    ],
+    "zh": {
+      "lead": "許婷婷是日本 MADOKA 花藝設計學院的副教授，專精水晶花（Crystal Art Flowers），這門工藝用透明樹脂塑出永恆的花朵。她的作品精緻、有靈魂，卻長期面臨「看到作品的人都驚嘆，但找不到她」的困境，我們從她的品牌故事做起，一路做到官網、銷售頁、數據追蹤和廣告投放。",
+      "story": [
+        "她試過自己拍影片、自己寫文案，成品出來總覺得「這不像我」，又不想做商業感很重的推銷內容。所以官網沒有走花藝常見的粉色系和甜美風，改用深色的底，讓樹脂花的透光和層次成為主角。網站上有作品集、課程介紹，還有一頁讓學員投票，決定下一堂想學哪一種花。"
+      ],
+      "quote": {
+        "text": "「我只想好好做花，但光是生存就佔據了所有時間。」",
+        "attr": "──許婷婷"
+      },
+      "points": [
+        {
+          "title": "先找到故事，再談行銷",
+          "text": [
+            "我們用四層訪談法，依序問場景、衝突、轉折、落差，不問「你想怎麼介紹自己」，改問「你為什麼做這件事」。兩小時的深度對話整理成品牌核心故事和語調指南，之後的官網、銷售頁和社群文案都從這裡出發，讀起來才像她本人。"
+          ]
+        },
+        {
+          "title": "讓銷售頁自己招生",
+          "text": [
+            "原本課程招生只靠口碑和 LINE 群組，沒有一個能獨立轉換的頁面。我們把品牌故事寫成課程銷售頁，開場先建立情感連結，接著點出需求、用口碑建立信任，最後引導報名，賣的是身分的轉換，不只是一門課。銷售頁再搭配 Meta 廣告、Instagram 內容策略和 12 個月的節慶行銷月曆，從「看到」到「報名」接成一條完整的漏斗。"
+          ]
+        },
+        {
+          "title": "每一筆流量都有數據",
+          "text": [
+            "官網從設計、開發到 Cloudflare 部署都由我們完成，並設定 GA4、Meta Pixel 和 Conversions API。原本完全空白的數據，現在每一次瀏覽和報名都記錄得到，廣告預算可以花在真正會報名的人身上，她也能回去好好創作。"
+          ]
+        }
+      ],
+      "stack": [
+        "Cloudflare",
+        "GA4",
+        "Meta Pixel",
+        "Meta Conversions API"
+      ]
+    },
+    "en": {
+      "lead": "Ting-Ting Hsu is an associate professor at the MADOKA Floral Design Academy in Japan and works in crystal art flowers, a craft that shapes clear resin into flowers that last. Her work is delicate and full of life, yet for years people who saw it were amazed and still could not find her. We started from her brand story and carried it through to the website, the sales page, tracking and advertising.",
+      "story": [
+        "She had filmed her own videos and written her own copy, and each time the result felt wrong: \"this doesn't sound like me.\" She did not want hard-sell content either. So the site skips the pink, sweet look common in floral brands and sits on a dark ground, where the light through the resin and its layers come first. It holds her portfolio, her courses, and a page where students vote on which flower they want to learn next."
+      ],
+      "quote": {
+        "text": "\"I just want to make flowers, but simply surviving takes up all my time.\"",
+        "attr": "- Ting-Ting Hsu"
+      },
+      "points": [
+        {
+          "title": "Find the story before the marketing",
+          "text": [
+            "We used a four-layer interview: scene, conflict, turning point, gap. Instead of \"how do you want to introduce yourself\", we asked \"why do you do this\". Two hours of conversation became her core brand story and a tone guide, and the website, the sales page and the social copy all start from there, so they sound like her."
+          ]
+        },
+        {
+          "title": "A sales page that enrols students",
+          "text": [
+            "Course sign-ups had relied on word of mouth and LINE groups, with no page that could convert on its own. We turned the brand story into a course sales page: it opens with an emotional connection, names the need, builds trust with what students say, and leads to sign-up, selling a change of identity rather than just a class. Meta ads, an Instagram content plan and a twelve-month seasonal marketing calendar feed it, so the path from seeing her work to signing up is one complete funnel."
+          ]
+        },
+        {
+          "title": "Every visit is measured",
+          "text": [
+            "We designed and built the website and deployed it on Cloudflare, with GA4, the Meta Pixel and the Conversions API in place. Where there was no data at all, every view and sign-up is now recorded, the ad budget goes to people who actually enrol, and she can get back to making flowers."
+          ]
+        }
+      ],
+      "stack": [
+        "Cloudflare",
+        "GA4",
+        "Meta Pixel",
+        "Meta Conversions API"
+      ]
+    }
+  },
+  {
+    "id": "sre",
+    "link": "https://www.sreglobal.com/",
+    "photos": [
+      {
+        "file": "01-hero",
+        "caption": {
+          "zh": "首頁開場",
+          "en": "Home page opening"
+        }
+      },
+      {
+        "file": "02-footprint",
+        "caption": {
+          "zh": "全球據點",
+          "en": "Global footprint"
+        }
+      },
+      {
+        "file": "03-figures",
+        "caption": {
+          "zh": "關鍵數字",
+          "en": "Key figures"
+        }
+      },
+      {
+        "file": "04-projects",
+        "caption": {
+          "zh": "專案",
+          "en": "Projects"
+        }
+      },
+      {
+        "file": "05-about",
+        "caption": {
+          "zh": "關於",
+          "en": "About"
+        }
+      },
+      {
+        "file": "06-sustainability",
+        "caption": {
+          "zh": "永續",
+          "en": "Sustainability"
+        }
+      },
+      {
+        "file": "07-responsive",
+        "caption": {
+          "zh": "手機版",
+          "en": "On mobile"
+        }
+      }
+    ],
+    "zh": {
+      "lead": "風睿能源（Synera Renewable Energy，SRE）是亞太地區的離岸風電開發商，2012 年在台灣成立，總部在台北。我們開發它的官方網站，負責技術、架構決策與整合。",
+      "story": [
+        "首頁先用數字說明公司的規模，再依序帶到全球據點、專案、永續、新聞和徵才，中文和英文各有一套網站，海外的合作夥伴和台灣的讀者看到的是同一份內容。"
+      ],
+      "points": [
+        {
+          "title": "用數字開場",
+          "text": [
+            "首頁的數字區把規模、經驗和運轉表現排成一組色塊，例如超過 6 GW 的開發中專案、15 個以上的國家、97% 的風機可用率和 10 年以上的離岸風電經驗，訪客不用讀完全文，就能掌握這家公司的實力。"
+          ]
+        },
+        {
+          "title": "一張地圖看全球據點",
+          "text": [
+            "點陣的世界地圖標出 SRE 在亞太各市場的位置，旁邊的選單切換各地區的說明，從台灣出發往鄰近市場擴張的路線一眼就看得到。"
+          ]
+        },
+        {
+          "title": "每個風場都有自己的頁面",
+          "text": [
+            "專案頁列出台灣的海洋風電（Formosa）系列，以及開發中的日本和南韓專案，每個專案都能點進去看裝置容量和進度。"
+          ]
+        }
+      ]
+    },
+    "en": {
+      "lead": "Synera Renewable Energy (SRE) is an offshore wind developer in Asia-Pacific, founded in Taiwan in 2012 and based in Taipei. We developed its website and were responsible for the technology, the architecture decisions and integration.",
+      "story": [
+        "The home page opens with figures that show the company's scale, then leads to its global footprint, projects, sustainability, news and careers. Chinese and English each have their own site, so partners abroad and readers in Taiwan see the same content."
+      ],
+      "points": [
+        {
+          "title": "Open with the figures",
+          "text": [
+            "A block of coloured tiles on the home page sets out scale, experience and performance: a pipeline of more than 6 GW, more than 15 countries, 97% turbine availability and more than ten years in offshore wind. Visitors grasp what the company can do without reading every page."
+          ]
+        },
+        {
+          "title": "One map for the whole footprint",
+          "text": [
+            "A dotted world map marks SRE's markets across Asia-Pacific, and a menu beside it switches between each region's summary, so the expansion from Taiwan into neighbouring markets is visible at a glance."
+          ]
+        },
+        {
+          "title": "A page for every wind farm",
+          "text": [
+            "The projects page lists the Formosa wind farms in Taiwan and the projects in development in Japan and South Korea, and each one opens to its capacity and progress."
+          ]
+        }
+      ]
+    }
+  }
+]

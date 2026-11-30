@@ -84,7 +84,7 @@
 - 舊網址 `/cases/living-portrait`、`/cases/falling-figure` 301 轉到 `/labs/`，其他 `/cases/<slug>` 301 轉到 `/projects/<slug>`。轉址寫在 `src/routes/moved-case.ts`，對照表是 `src/lib/seo.ts` 的 `MOVED`。
 - 不存在的 `/projects/<slug>` 和 `/labs/<id>` 由各自的 loader 回 404 狀態碼，畫面顯示找不到。
 - 每個 lab 都要寫參考來源、介紹和 prompt。
-- Projects 列表的卡片只放圖片，不放影片。從客戶網站錄的捲動導覽放在內頁：Matsu Biennial 和 Lustre Yellow 寫在案例資料的 `videos`，SRE 的內文在 R2，編輯器不能上傳影片，所以由 `workMedia.ts` 的 `withProjectVideo` 接在內文最後。Labs 的卡片仍然可以是影片（`src/labs/media.ts`），減少動態效果開啟時只顯示 webp。
+- Projects 列表的卡片只放圖片，不放影片。從客戶網站錄的捲動導覽放在內頁：Matsu Biennial 和 Lustre Yellow 寫在案例資料的 `videos`，SRE 的導覽影片在 R2 的內文裡。四個案例的內頁可以用 `node scripts/importCases.ts <網站網址> <素材資料夾>` 匯入 R2：文案和圖說在 `scripts/cases/content.json`，素材在 repo 外的 `showcase/web/<代稱>/`，腳本透過網站自己的 API 上傳檔案、存入內頁，同一個檔案不會存兩次。本機讀 `.dev.vars` 的密碼，其他網站會問密碼。Labs 的卡片仍然可以是影片（`src/labs/media.ts`），減少動態效果開啟時只顯示 webp。
 - 現有三個：`living-portrait`（`LivingPortrait`，首頁改版前的 Hero）、`falling-figure`（`FallingFigure`，About 改版前的 About 頁）、`shatter-footer`（`ShatterFooter`，Journal 改版前的頁尾）。
 - Shatter Footer：四欄（品牌、Explore、Resources、Contact）。Resources 讀 `HOME_FOOTER` 的 `resources`，FAQ 和 Privacy policy 還沒有頁面，先顯示成文字。下面是版畫海浪（`shatterImage.ts`），露出 35% 時由碎片拼起來，文字依序淡入。預覽框是 4:3，比預設高，海浪才能接近全寬。live 頁的頁尾佔滿一個螢幕，海浪縮到剛好放得下，所以在預覽框裡也看得到整個效果。燈塔在圖的 75% 處，海浪變窄時仍讓這一點落在寬度的 75%，對齊第三條虛線；畫面太矮時（手機的預覽框）海浪至少佔 40% 高，其餘往下捲。
 
@@ -107,12 +107,12 @@
 |---|---|---|
 | `codeBlock` | `CodeBlock` | 內容是程式碼。屬性：`language`（預設 `ts`）、`filename` |
 | `imageCard` | `ImageCard` | `src`、`alt`（必填）、`caption`、`frame`（小圖置中留白） |
-| `videoCard` | `VideoPlayer` | `src`、`poster`、`caption`、`loop`。`src` 是影片檔（mp4）或 YouTube 連結，YouTube 用它自己的播放器 |
+| `videoCard` | `VideoPlayer` | `src`、`poster`、`caption`、`loop`。`src` 是影片檔（mp4）或 YouTube 連結，YouTube 用它自己的播放器。編輯器的影片卡片可以直接上傳 mp4（50MB 以內）和封面圖，影片存在 R2 的 `videos/` |
 | `slidesCard` | `Carousel`、`ScrollStack`、`Gallery`、`FeaturedPhotos` | `slides`：`[{ src, alt, caption }]`、`layout`、`collapsed`（圖庫只露出前 5 張）、`title` 和 `text`（作品的名稱和說明）。一組圖，叫「圖組」，有四種排法：`carousel` 輪播（預設）、`stack` 堆疊、`gallery` 圖庫、`work` 作品。在 Journal 文章頁三種都和內文同寬，在專案內頁比內文寬（見「Projects 和案例頁」） |
 
 - 文字的部分（段落、前言、小標題、引言、清單）沿用 `journal.css` 的 `journal-post__*` 樣式。
 - 圖組在編輯器裡是一張表單：上方選排法，「上傳多張」一次選一批照片，逐張壓縮後上傳並加進清單。換排法不用重新上傳。「從雲端選」從右側打開雲端圖庫，列出 R2 `images/` 裡所有上傳過的照片（`/api/images`，要登入），新的在前：圖組依序勾選多張再一起加入，圖片卡片點一張就換上。上傳的檔名由檔案內容算出，同一個檔案再傳一次會拿到原本的網址，不會另存一份。清單裡的照片用「⠿」拖曳排序，也可以拖進另一個圖組，兩個圖組在同一步改變，復原一次就回到原位。用鍵盤（↑、↓）只能在同一個圖組裡移動。
-- 圖庫參考 React Bits Pro 的 Gallery 8 的外觀自行實作，沒有使用它的程式碼，不做它的分類標籤：間距 16px、圓角 20px（照參考，不用 `--radius-lg`），圖說在 hover 時出現，點一張放大檢視。排法不照參考的瀑布流：兩張一排，由左到右，每五張的第一張佔滿整排，每格固定 16:9，768px 以下一張一排。瀑布流會先排滿左欄再排右欄，順序和編輯時不一致。圖庫可以打開「只露出前 5 張」（照 shadcnblocks 的 Gallery 39）：頁面上是一張大圖加四張小圖，下面一顆「顯示全部 N 張」，其餘在放大檢視裡看。堆疊照 shadcnblocks 的 Gallery 66：照片固定 16:9、圓角 16px（照參考），捲到離頂端 96px 時黏住，下一張緊接著蓋上來，前面的縮小變暗，不顯示進度線。文字壓在照片上，照 React Bits Pro 的 Scroll Stack，大小字交錯：每張照片可以有小標和短標題（只有堆疊排法顯示這兩個欄位），小標在標題上方，寫成「01. SURVEY」（編號加小標，`--font-label`，11px，大寫，字距 0.1em，金色 `--ember`），大字在左下角（`--font-serif`，32px，手機 22px），圖說是下面的小字（17px，手機 14px，`--text-secondary`），下面墊一層由下往上變淡的暗色漸層，編號（`01 / 04`）在右上角；標題和圖說都沒有的照片不加漸層。標題和圖說一樣會翻成英文。
+- 圖庫參考 React Bits Pro 的 Gallery 8 的外觀自行實作，沒有使用它的程式碼，不做它的分類標籤：間距 16px、圓角 20px（照參考，不用 `--radius-lg`），圖說在 hover 時出現，點一張放大檢視。排法不照參考的瀑布流：兩張一排，由左到右，每五張的第一張佔滿整排，最後一排只剩一張時也佔滿整排，每格固定 16:9，768px 以下一張一排。瀑布流會先排滿左欄再排右欄，順序和編輯時不一致。圖庫可以打開「只露出前 5 張」（照 shadcnblocks 的 Gallery 39）：頁面上是一張大圖加四張小圖，下面一顆「顯示全部 N 張」，其餘在放大檢視裡看。堆疊照 shadcnblocks 的 Gallery 66：照片固定 16:9、圓角 16px（照參考），捲到離頂端 96px 時黏住，下一張緊接著蓋上來，前面的縮小變暗，不顯示進度線。文字壓在照片上，照 React Bits Pro 的 Scroll Stack，大小字交錯：每張照片可以有小標和短標題（只有堆疊排法顯示這兩個欄位），小標在標題上方，寫成「01. SURVEY」（編號加小標，`--font-label`，11px，大寫，字距 0.1em，金色 `--ember`），大字在左下角（`--font-serif`，32px，手機 22px），圖說是下面的小字（17px，手機 14px，`--text-secondary`），下面墊一層由下往上變淡的暗色漸層，編號（`01 / 04`）在右上角；標題和圖說都沒有的照片不加漸層。標題和圖說一樣會翻成英文。
 - 「作品」排法參考 React Bits Pro 的 Gallery 3 的外觀自行實作，沒有使用它的程式碼，不做它的分頁標籤：一邊是大圖，另一邊是作品名、創作者和說明、每張照片的縮圖，點縮圖換大圖。一件作品一張卡片，作品名和說明寫在卡片的欄位裡，不另外用小標題，這樣文字和照片是同一個區塊。
 - 編輯器裡的圖片卡片就是正式的 `ImageCard`，圖說在圖片下方直接輸入。替代文字、網址、小圖置中收在右上角的「⋯」裡。沒有替代文字時顯示「缺替代文字」。
 - 外觀：四種卡片都用 `Card` 當外殼，`--surface-1` 底、圓角 12px、1px 象牙白光環，不用邊框（`src/styles/card.css`）。各卡片自己的樣式在 `src/styles/cards.css`。
@@ -129,7 +129,7 @@
 - 密碼只在登入時送出一次。`/api/admin/verify` 驗過密碼後回一個 12 小時後失效的 token（到期時間加上用 `ADMIN_SECRET` 算的 HMAC 簽章），瀏覽器的 sessionStorage 只存這個 token，不存密碼。讀資料、儲存、上傳、翻譯都帶 token；token 猜不到，所以驗 token 不算一次嘗試，全站被鎖住時已登入的人也能繼續存。token 不能換新的 token，12 小時後要重新輸入密碼。改 `ADMIN_SECRET` 會讓所有 token 失效。
 - 文章沒有從 R2 載入時（R2 回 404 除外），可以進編輯模式，但不能儲存，面板顯示原因。這樣預設文章不會蓋掉正式的文章。
 - 儲存時帶著載入時的版本（ETag）。別的分頁或裝置在這之後存過時，這次儲存回 409，面板請你先複製修改再重新整理。這樣不會蓋掉另一邊的修改。
-- 每天（UTC）第一次儲存時，被取代的 `data.json` 存成 R2 的 `backup/data-<日期>.json`，存錯或被人改掉時可以還原。`/api/file` 只給 `images/`，備份不會公開。
+- 每天（UTC）第一次儲存時，被取代的 `data.json` 存成 R2 的 `backup/data-<日期>.json`，存錯或被人改掉時可以還原。`/api/file` 只給 `images/` 和 `videos/`，備份不會公開。
 - 密碼框：半透明黑底加模糊（`backdrop-filter`），6 格數字，只顯示圓點。
 - 文章的內文直接在頁面上編輯（`JournalPostBody`），樣式和正式頁相同。上方沒有固定的工具列。
 - 選取文字時，選取處上方浮出格式工具列：轉換成（段落、前言、標題、引言、清單）、粗體、斜體、底線、連結、行內程式碼。

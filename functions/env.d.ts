@@ -3,6 +3,9 @@ interface BucketObject {
   httpEtag: string
   body: BodyInit
   httpMetadata?: { contentType?: string }
+  size?: number
+  /** The part read, when get was given a Range header. */
+  range?: { offset?: number; length?: number; suffix?: number }
   text(): Promise<string>
   json(): Promise<unknown>
 }
@@ -16,7 +19,7 @@ interface BucketList {
   cursor?: string
 }
 export interface Bucket {
-  get(key: string): Promise<BucketObject | null>
+  get(key: string, options?: { range: Headers }): Promise<BucketObject | null>
   head(key: string): Promise<{ etag: string } | null>
   put(key: string, value: string | ArrayBuffer, options?: PutOptions): Promise<{ etag: string; httpEtag: string } | null>
   list(options: { prefix: string; cursor?: string }): Promise<BucketList>

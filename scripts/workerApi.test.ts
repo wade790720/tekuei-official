@@ -51,6 +51,27 @@ describe('Worker API table', () => {
     assert.equal((await bucket.list({ prefix: 'images/' })).objects.length, 1)
   })
 
+  it('POST /api/upload stores an mp4 under videos/', async () => {
+    const bucket = fakeR2()
+    const form = new FormData()
+    form.append('file', new File(['mp4 bytes'], 'tour.mp4', { type: 'video/mp4' }))
+    const res = await routeApi(new Request('https://tekuei.com/api/upload', { method: 'POST', headers: auth, body: form }), { ADMIN_SECRET: SECRET, BUCKET: bucket })
+    const body: unknown = await res?.json()
+    assert.ok(typeof body === 'object' && body !== null && 'key' in body && typeof body.key === 'string' && /^videos\/[0-9a-f]{32}\.mp4$/.test(body.key))
+  })
+
+  it('GET /api/file/* answers a byte range with 206, as Safari needs for video', async () => {
+    const bucket = fakeR2()
+    bucket.get = async (_key, opts) => ({
+      etag: 'e', httpEtag: '"e"', body: 'abcd', size: 10, httpMetadata: { contentType: 'video/mp4' },
+      range: opts ? { offset: 2, length: 4, suffix: undefined } : undefined, text: async () => 'abcd', json: async () => null,
+    })
+    const res = await routeApi(new Request('https://tekuei.com/api/file/videos/a.mp4', { headers: { Range: 'bytes=2-5' } }), { ADMIN_SECRET: SECRET, BUCKET: bucket })
+    assert.equal(res?.status, 206)
+    assert.equal(res?.headers.get('Content-Range'), 'bytes 2-5/10')
+    assert.equal(res?.headers.get('Accept-Ranges'), 'bytes')
+  })
+
   it('GET /api/images asks for the code, then lists the uploaded images', async () => {
     assert.equal((await call('GET', '/api/images')).status, 401)
     const res = await call('GET', '/api/images', { headers: auth })

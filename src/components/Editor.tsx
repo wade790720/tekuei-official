@@ -543,17 +543,48 @@ function CardSettings({ label, children }: { label: string; children: ReactNode 
   )
 }
 
-function VideoPlayerView({ node, updateAttributes, deleteNode, selected }: NodeViewProps) {
+function VideoPlayerView({ node, updateAttributes, deleteNode, selected, extension }: NodeViewProps) {
   const a = attrsOf<VideoAttrs>(node)
+  const { upload: store }: CardOptions = extension.options
+  const [busy, setBusy] = useState<'src' | 'poster' | ''>('')
+  const [err, setErr] = useState('')
+
+  async function upload(key: 'src' | 'poster', file: File | undefined) {
+    if (!file || !store) return
+    setErr('')
+    setBusy(key)
+    try {
+      updateAttributes({ [key]: await store(file) })
+    } catch (e) {
+      setErr(failText(e))
+    } finally {
+      setBusy('')
+    }
+  }
+  const pick = (key: 'src' | 'poster', label: string, accept: string) =>
+    store ? (
+      <Button as="label" variant="ghost" className="cms-upload" aria-disabled={Boolean(busy) || undefined}>
+        {busy === key ? '上傳中' : label}
+        <input type="file" accept={accept} hidden disabled={Boolean(busy)} onChange={(e) => upload(key, e.target.files?.[0])} />
+      </Button>
+    ) : null
+
   return (
     <CardShell title="影片" icon={ICON.video} selected={selected} deleteNode={deleteNode}>
-      <CardField label="影片網址" value={a.src} onChange={(src) => updateAttributes({ src })} placeholder="影片網址（mp4 或 YouTube 連結）" />
-      <CardField label="封面圖網址" value={a.poster} onChange={(poster) => updateAttributes({ poster })} placeholder="封面圖網址（選填）" />
+      <span className="cms-ed-card__row">
+        <CardField label="影片網址" value={a.src} onChange={(src) => updateAttributes({ src })} placeholder="影片網址（mp4 或 YouTube 連結）" />
+        {pick('src', '上傳影片', 'video/mp4')}
+      </span>
+      <span className="cms-ed-card__row">
+        <CardField label="封面圖網址" value={a.poster} onChange={(poster) => updateAttributes({ poster })} placeholder="封面圖網址（選填）" />
+        {pick('poster', '上傳封面', 'image/*')}
+      </span>
       <CardField label="影片說明" value={a.caption} onChange={(caption) => updateAttributes({ caption })} placeholder="說明（選填）" />
       <label className="cms-check">
         <Switch checked={a.loop} onChange={(loop: boolean) => updateAttributes({ loop })} label="重複播放" />
         重複播放
       </label>
+      {err ? <div className="cms-row__error">{err}</div> : null}
     </CardShell>
   )
 }
@@ -918,7 +949,7 @@ function editorExtensions({ upload, images, placeholder, slash }: { upload: Uplo
     CodeBlockNode,
     ImageCardNode.configure({ upload, images }),
     CarouselNode.configure({ upload, images }),
-    VideoPlayerNode,
+    VideoPlayerNode.configure({ upload, images: null }),
     Placeholder.configure({ placeholder }),
     SlashCommand.configure({ render: slash }),
   ]
