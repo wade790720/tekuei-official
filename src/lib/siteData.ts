@@ -96,7 +96,7 @@ export interface AboutPageData {
   en?: Body
 }
 
-/** Pictures stored for the first three case pages, whose text is in src/data/cases. */
+/** Pictures the old code-written case pages stored. No page reads them; they are parsed so no save drops them. */
 export interface CaseAssets {
   hero?: { image?: ImageRef }
   media?: { fullWidthImage?: ImageRef; inlineImage?: ImageRef }

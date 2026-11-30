@@ -9,15 +9,15 @@ export function projectHref(href: string | undefined) {
 
 export const projectTitle = (item: Pick<WorkItem, 'titleEmWord' | 'title'>): string => [item.titleEmWord, item.title].filter(Boolean).join(' ')
 
-/** A project's page body in one language, or null: the first three cases have pages written in code instead. */
+/** A project's page body in one language, or null when it has no page. */
 export const projectBody = (work: WorkData | undefined, id: string, lang: Lang): Body | null => work?.content?.[lang]?.[id] ?? null
 
-/** The project has an English version of its own: a case written in code always does, a page written in the editor once its English body is. */
+/** The project has an English version of its own once its English body is written. A project with no page counts as English, so only pages are checked. */
 export const projectInEnglish = (work: WorkData | undefined, id: string): boolean =>
   !projectBody(work, id, 'zh') || hasBody(projectBody(work, id, 'en'))
 
 /**
- * Where a project's card goes: its own page when it has one, written in code or in the editor.
+ * Where a project's card goes: its own page when it has one.
  * Only a project with no page goes straight to its outside link.
  * @param work  the work section, for the pages written in the editor
  */
@@ -27,7 +27,7 @@ export function projectLink(item: WorkItem, work?: WorkData): string {
   return projectPageHref(item)
 }
 
-/** A project's own page, written in code or in the editor. */
+/** A project's own page. */
 export const projectPageHref = (item: WorkItem): string => safeHref(projectHref(item.caseHref)) ?? `/projects/${item.id}`
 
 function ownEnglish(item: WorkItem): Partial<WorkItem> {

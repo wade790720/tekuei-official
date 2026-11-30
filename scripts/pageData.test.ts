@@ -68,12 +68,12 @@ it('a post page says whether the post has an English version by the sitemap rule
 
 it('a draft project sends no body; the list points each card where it goes', () => {
   const s = site()
-  const secret = projectPage(s, 'secret', false)
+  const secret = projectPage(s, 'secret')
   assert.equal(secret.found, false)
   assert.ok(!JSON.stringify(secret).includes('secret body'))
   assert.ok(!secret.work.items.some((i) => i.id === 'secret'))
 
-  const live = projectPage(s, 'live', false)
+  const live = projectPage(s, 'live')
   assert.equal(live.found, true)
   assert.deepEqual(Object.keys(live.work.content?.zh ?? {}), ['live'])
 

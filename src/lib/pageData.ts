@@ -4,7 +4,7 @@ import type { ReadableJournal } from '../data/journal.ts'
 import { cloneWork, getDefaultWork } from '../data/work.ts'
 import { projectBody, projectInEnglish, projectLink, publishedWork } from './projectHref.ts'
 import { LANGS } from './siteData.ts'
-import type { AboutPageData, Body, CaseAssets, Lang, SiteData, WorkData } from './siteData.ts'
+import type { AboutPageData, Body, Lang, SiteData, WorkData } from './siteData.ts'
 
 const eachLang = <T>(f: (lang: Lang) => T): Record<Lang, T> => ({ zh: f('zh'), en: f('en') })
 
@@ -63,18 +63,14 @@ export function projectList(site: SiteData): ProjectListData {
 /** A project page: every card (for its number) and this project's body. */
 export interface ProjectPageData {
   work: WorkData
-  /** The pictures stored for one of the first three cases, whose text is code. */
-  assets?: CaseAssets
   found: boolean
   /** Ids of the projects with a page of their own, for the previous and next links: `work` carries only this page's body. */
   pages: string[]
 }
 
-/** @param isCase  one of the first three cases (CASE_BY_SLUG), whose page is code */
-export function projectPage(site: SiteData, slug: string, isCase: boolean): ProjectPageData {
+export function projectPage(site: SiteData, slug: string): ProjectPageData {
   const work = readerWork(site)
   const pages = work.items.filter((x) => projectLink(x, work).startsWith('/')).map((x) => x.id)
-  if (isCase) return { work: { items: work.items }, assets: site.cases?.[slug], found: true, pages }
   const found = work.items.some((x) => x.id === slug) && Boolean(projectBody(work, slug, 'zh'))
   const content = eachLang((lang): Record<string, Body> => {
     const body = found && projectBody(work, slug, lang)
