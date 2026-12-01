@@ -20,6 +20,9 @@ const SIZES_SMALL = [1, 0.8, 0.62] // under 768px wide
 const GIRTH = 1.5 // ours: body width against ascii-koi's slim outline, for the plump Koi Pond build
 const STEP = 1 / 60
 const MAX_STEPS = 4
+const SETTLE_STEPS = 240
+// Ours: 30 frames a second. The koi move a cell at a time, and drawing the glyphs is most of the main-thread cost.
+const DRAW_MS = 1000 / 30
 const MAX_FOOD = 12
 const ZONE_PAD_PX = 64 // room around the words: half a koi body and its fins
 const ZONE_SNAP_PX = 160 // words this close to an edge of the pond are joined to it
@@ -209,7 +212,12 @@ export function mountKoiPond(
   let cellColour = new Uint8Array(0)
   let lit = [new Uint32Array(0), new Uint32Array(0), new Uint32Array(0)] // per colour: indices of the cells to draw
 
+  let warm = 0 // settling steps still owed; nothing is drawn until they are done
+
   const report = () => onCount({ koi: koi.length, food: food.length })
+  const settle = (steps: number) => {
+    for (steps = Math.min(steps, warm); steps > 0; steps--, warm--) step(STEP)
+  }
 
   // Where the koi start: on rings between the middle of the pond and its edge, so they begin apart.
   function ringRadius(ring: number, L: number) {
@@ -321,7 +329,9 @@ export function mountKoiPond(
     if (reseed) {
       seed()
       // Let the pond settle, so the bodies are already bent on the first frame.
-      for (let i = 0; i < 240; i++) step(STEP)
+      // The running loop spreads this over a few frames, so mounting is not one long task.
+      warm = SETTLE_STEPS
+      if (still || !autoStart) settle(warm)
     }
     food = food.filter((f) => f.x < W && f.y < H)
     report()
@@ -770,7 +780,7 @@ export function mountKoiPond(
   }
 
   const draw = () => {
-    if (!cols) return
+    if (!cols || warm) return
     cellAlpha.fill(0)
     for (const k of koi) {
       // A koi that is crossing an edge shows on both sides of the pond.
@@ -833,6 +843,12 @@ export function mountKoiPond(
   let onScreen = true
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop)
+    if (warm) {
+      settle(SETTLE_STEPS / 4)
+      last = now
+      return
+    }
+    if (now - last < DRAW_MS - 4) return // 4ms of slack, so a 60Hz screen draws every second frame
     acc += Math.min(0.1, (now - last) / 1000)
     last = now
     // Fixed steps, so the pond behaves the same at any frame rate.
