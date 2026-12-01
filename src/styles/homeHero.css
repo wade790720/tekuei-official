@@ -49,6 +49,7 @@
 }
 
 .home-koi__motto {
+  visibility: hidden;
   font-family: var(--font-serif);
   font-size: var(--type-nav);
   line-height: var(--type-small-lh);
