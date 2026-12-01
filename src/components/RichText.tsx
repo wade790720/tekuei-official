@@ -145,8 +145,8 @@ function Node({ node }: { node: Doc }) {
                   {s.label ? <span className="post-stack__label">{`${String(i + 1).padStart(2, '0')}. ${s.label}`}</span> : null}
                   {s.title ? <span className="post-stack__title">{s.title}</span> : null}
                   {s.caption ? <span className="post-stack__text">{s.caption}</span> : null}
-                  <span className="post-stack__num">{`${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`}</span>
                 </figcaption>
+                <span className="post-stack__num">{`${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`}</span>
               </figure>
             ))}
           </ScrollStack>
