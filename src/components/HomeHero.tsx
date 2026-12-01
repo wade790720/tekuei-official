@@ -87,11 +87,11 @@ function KoiHero({ hero }: { hero: (typeof HOME_HERO)[Lang] }) {
       <canvas className="home-koi__haze" ref={haze} aria-hidden />
       <canvas className="home-koi__pond" ref={canvas} aria-hidden />
       <div className="home-koi__top">
-        <p className="home-koi__motto">
+        {/* <p className="home-koi__motto">
           {hero.motto.map((line) => (
             <span key={line}>{line}</span>
           ))}
-        </p>
+        </p> */}
         <div className="home-koi__intro">
           <p className="home-koi__lead">{hero.lead}</p>
           <p>
