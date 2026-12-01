@@ -1,5 +1,7 @@
+import { createHmac, randomBytes } from 'node:crypto'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import type { AdminEnv } from '../src/lib/adminAuth.ts'
 import { adminLogin, checkAdmin, issueToken, MAX_FAILS, TOKEN_MS, WINDOW_MS } from '../src/lib/adminAuth.ts'
 import { fakeR2 as fakeBucket } from './fakeR2.ts'
 import { testCodes } from './testCodes.ts'
@@ -7,7 +9,8 @@ import { testCodes } from './testCodes.ts'
 const { right: CODE, wrong } = testCodes()
 
 const req = (code: string) => new Request('https://x/api', { headers: { Authorization: `Bearer ${code}` } })
-const env = () => ({ ADMIN_SECRET: CODE, BUCKET: fakeBucket() })
+const KEY = randomBytes(32).toString('hex')
+const env = () => ({ ADMIN_SECRET: CODE, SESSION_SECRET: KEY, BUCKET: fakeBucket() })
 
 test('the right code passes', async () => {
   assert.equal(await checkAdmin(req(CODE), env()), 'ok')
@@ -51,7 +54,7 @@ test('guesses sent at the same time: only one is compared', async () => {
   assert.equal(results.filter((r) => r !== 'locked').length, 1, `one claimed the attempt: ${results}`)
 })
 
-const login = async (code: string, e = env(), now = 0) => {
+const login = async (code: string, e: AdminEnv = env(), now = 0) => {
   const res = await adminLogin(new Request('https://x/api/admin/verify', { method: 'POST', headers: { Authorization: `Bearer ${code}` } }), e, now)
   const body: unknown = await res.json()
   const token = typeof body === 'object' && body !== null && 'token' in body && typeof body.token === 'string' ? body.token : null
@@ -86,9 +89,11 @@ test('a token still passes while code guesses have locked the site', async () =>
 
 test('a forged, altered or other-secret token is denied', async () => {
   const e = env()
-  const real = await issueToken(CODE, 0)
+  const real = await issueToken(e, 0)
+  assert.ok(real)
   const [exp, sig] = real.split('.')
-  for (const t of [`${Number(exp) + 1}.${sig}`, `${exp}.${sig.slice(1)}x`, `${exp}.!!`, `${exp}.${sig}.x`, await issueToken(wrong(), 0)]) {
+  for (const t of [`${Number(exp) + 1}.${sig}`, `${exp}.${sig.slice(1)}x`, `${exp}.!!`, `${exp}.${sig}.x`, await issueToken({ ...e, ADMIN_SECRET: wrong() }, 0), await issueToken({ ...e, SESSION_SECRET: KEY.replace(/./g, '0') }, 0)]) {
+    assert.ok(t)
     assert.equal(await checkAdmin(req(t), e, 1), 'denied', t)
   }
 })
@@ -96,4 +101,19 @@ test('a forged, altered or other-secret token is denied', async () => {
 test('a token cannot be traded for a new token', async () => {
   const { token } = await login(CODE)
   assert.deepEqual(await login(token ?? ''), { status: 401, token: null })
+})
+
+test('a token signed with the code alone is denied', async () => {
+  const exp = String(TOKEN_MS)
+  const token = `${exp}.${createHmac('sha256', CODE).update(exp).digest('base64url')}`
+  assert.equal(await checkAdmin(req(token), env(), 0), 'denied')
+})
+
+test('without a long enough SESSION_SECRET nobody logs in and no token passes', async () => {
+  const { token } = await login(CODE)
+  for (const SESSION_SECRET of [undefined, '', KEY.slice(0, 31)]) {
+    const e = { ...env(), SESSION_SECRET }
+    assert.deepEqual(await login(CODE, e), { status: 401, token: null })
+    assert.equal(await checkAdmin(req(token ?? ''), e, 1), 'denied')
+  }
 })

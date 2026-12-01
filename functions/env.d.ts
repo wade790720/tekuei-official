@@ -28,6 +28,7 @@ export interface Bucket {
 export interface Env {
   BUCKET: Bucket
   ADMIN_SECRET?: string
+  SESSION_SECRET?: string
   AI?: { run(model: string, inputs: Record<string, unknown>): Promise<unknown> }
 }
 

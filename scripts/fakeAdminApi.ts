@@ -6,7 +6,7 @@
 // /api/data needs the real admin code, which a fake login does not have, so edit mode starts from the bundled
 // defaults, as with an empty bucket. The fake code is never sent: a wrong code counts toward the lock.
 //
-// After it runs, Ctrl+S and any six digits log in. window.__api lists the writes the page tried, with bodies
+// After it runs, Ctrl+S and any code logs in. window.__api lists the writes the page tried, with bodies
 // and the answer each got. A save is refused with 409 when its If-Match is missing or not the current version, as the
 // real API does, so a stale editor shows up here too.
 declare global {

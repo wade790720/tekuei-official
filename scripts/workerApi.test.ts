@@ -7,6 +7,7 @@ import { testCodes } from './testCodes.ts'
 const { right: SECRET } = testCodes()
 const env = () => ({
   ADMIN_SECRET: SECRET,
+  SESSION_SECRET: 'test-signing-key-'.repeat(2),
   BUCKET: fakeR2({ 'data.json': { journal: { posts: { zh: [], en: [] }, content: { zh: {}, en: {} } } }, 'images/a.png': 'png' }),
 })
 const auth = { Authorization: `Bearer ${SECRET}` }
