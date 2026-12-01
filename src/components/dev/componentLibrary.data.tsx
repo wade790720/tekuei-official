@@ -1197,15 +1197,16 @@ export const GROUPS: ComponentGroup[] = [
         api: [
           {
             part: 'mountReveal()',
-            description: '監看全站的 .fade-in 元素，進入畫面時加上 is-visible，只觸發一次。root.tsx 呼叫一次，回傳 cleanup。新元件不用另外接',
+            description: '先標出已在畫面內的 .fade-in，再掛 has-reveal 並監看其餘元素；進入畫面時加上 is-visible，只觸發一次。root.tsx 呼叫一次，回傳 cleanup。新元件不用另外接',
             props: [],
           },
           {
             part: '.fade-in',
-            description: '寫在要淡入的元素上。位移和時長寫在各頁的 CSS，例如 .journal-page .fade-in',
+            description: '寫在要淡入的元素上。位移和時長寫在各頁的 CSS，例如 .journal-page .fade-in。沒有 has-reveal 時維持可見，避免 LCP 卡在透明',
             props: [
               ['fade-in', 'class', '—', '要淡入的元素'],
               ['is-visible', 'class', '—', '進入畫面後由 mountReveal 加上，不要自己寫'],
+              ['has-reveal', 'html class', '—', 'mountReveal 掛上後才開始隱藏未露出的淡入'],
             ],
           },
         ],

@@ -71,6 +71,8 @@ export interface KoiPondOptions {
   surface?: HTMLElement
   avoid?: HTMLElement[]
   onCount?: (count: { koi: number; food: number }) => void
+  /** When false, draw one still frame and wait for pointer/keyboard/scroll before the loop. Default true. */
+  autoStart?: boolean
 }
 const MOODS: Mood[] = [
   { weight: 7, speed: [0.8, 1.2], seconds: [4, 10] }, // cruise: a beat or two, then a glide
@@ -185,7 +187,7 @@ function inFin(u: number, a: number, rootU: number, tipU: number, tipA: number, 
  */
 export function mountKoiPond(
   canvas: HTMLCanvasElement,
-  { surface = canvas, avoid: keepClear = [], onCount = () => {} }: KoiPondOptions = {},
+  { surface = canvas, avoid: keepClear = [], onCount = () => {}, autoStart = true }: KoiPondOptions = {},
 ): () => void {
   const ctx = canvas.getContext('2d')
   if (!ctx) return () => {}
@@ -861,7 +863,24 @@ export function mountKoiPond(
     report()
   }
   surface.addEventListener('click', onClick)
-  start()
+
+  let kick: (() => void) | undefined
+  if (!still) {
+    if (autoStart) start()
+    else {
+      kick = () => {
+        if (!kick) return
+        window.removeEventListener('pointerdown', kick)
+        window.removeEventListener('keydown', kick)
+        window.removeEventListener('scroll', kick)
+        kick = undefined
+        start()
+      }
+      window.addEventListener('pointerdown', kick, { passive: true })
+      window.addEventListener('keydown', kick)
+      window.addEventListener('scroll', kick, { passive: true })
+    }
+  }
 
   return () => {
     cancelAnimationFrame(raf)
@@ -869,5 +888,10 @@ export function mountKoiPond(
     ro.disconnect()
     zonesRo.disconnect()
     surface.removeEventListener('click', onClick)
+    if (kick) {
+      window.removeEventListener('pointerdown', kick)
+      window.removeEventListener('keydown', kick)
+      window.removeEventListener('scroll', kick)
+    }
   }
 }

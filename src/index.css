@@ -124,7 +124,14 @@ h1[tabindex="-1"]:focus {
   font-size: var(--type-small);
 }
 
+/* Visible until JS opts into reveal, so LCP is not stuck at opacity 0 waiting for hydration. */
 :is(.journal-page, .projects-page) .fade-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+html.has-reveal :is(.journal-page, .projects-page) .fade-in:not(.is-visible) {
   opacity: 0;
   transform: translateY(8px);
   filter: blur(8px);
@@ -135,13 +142,14 @@ h1[tabindex="-1"]:focus {
   transition-delay: calc(var(--i, 0) * 80ms);
 }
 
-:is(.journal-page, .projects-page) .fade-in.is-visible {
+html.has-reveal :is(.journal-page, .projects-page) .fade-in.is-visible {
   opacity: 1;
   transform: none;
   filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.has-reveal :is(.journal-page, .projects-page) .fade-in:not(.is-visible),
   :is(.journal-page, .projects-page) .fade-in {
     opacity: 1;
     transform: none;

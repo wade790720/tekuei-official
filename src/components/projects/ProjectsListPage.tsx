@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useProjectContent } from '../../hooks/useProjectContent.ts'
 import { labProjectItems } from '../../labs/media.ts'
 import { SiteFooter } from '../SiteFooter.tsx'
-import { projectCover } from '../../data/projectsMedia.ts'
+import { projectCover, projectCoverPicture } from '../../data/projectsMedia.ts'
 import { PageHead } from '../PageHead.tsx'
 import { collectionLd } from '../../lib/seo.ts'
 import { projectLink, PROJECT_SECTIONS, PROJECTS_PAGE, projectTitle, projectType, PROJECT_LABELS } from '../../data/projects.ts'
@@ -73,11 +73,13 @@ type CardItem = Omit<ProjectItem, 'type' | 'caseHref' | 'thumbImage'> & {
   type: ProjectType
   caseHref: string
   thumbImage?: { url?: string; video?: string }
+  coverPicture?: { src: string; srcSet: string; sizes: string }
 }
 
-function ProjectCard({ item, total }: { item: CardItem; total: string }) {
+function ProjectCard({ item, total, priority }: { item: CardItem; total: string; priority?: boolean }) {
   const reduceMotion = useReduceMotion()
   const localePath = useLocalePath()
+  const picture = item.coverPicture
   return (
     <article className="projects-card fade-in">
       <Link className="projects-card__link" to={localePath(item.caseHref)}>
@@ -94,7 +96,16 @@ function ProjectCard({ item, total }: { item: CardItem; total: string }) {
               aria-hidden
             />
           ) : item.thumbImage?.url ? (
-            <img className="projects-card__photo" src={item.thumbImage.url} alt="" />
+            <img
+              className="projects-card__photo"
+              src={picture?.src ?? item.thumbImage.url}
+              srcSet={picture?.srcSet}
+              sizes={picture?.sizes}
+              alt=""
+              loading={priority ? 'eager' : 'lazy'}
+              fetchPriority={priority ? 'high' : 'auto'}
+              decoding={priority ? 'sync' : 'async'}
+            />
           ) : (
             <ThumbGraphic thumbSvg={item.thumbSvg} />
           )}
@@ -126,6 +137,7 @@ export default function ProjectsListPage({ projects }: { projects: ProjectListDa
       ...item,
       type: projectType(item),
       thumbImage: { ...item.thumbImage, url: projectCover(item) },
+      coverPicture: projectCoverPicture(item),
       caseHref: projectLink(item, content),
     })),
     ...labProjectItems(lang, 1).map((item) => ({ ...item, type: 'side' as const, caseHref: projectLink(item) })),
@@ -136,6 +148,7 @@ export default function ProjectsListPage({ projects }: { projects: ProjectListDa
     items: all.filter((item) => item.type === section.id).map((item) => ({ ...item, num: pad(++shown) })),
   })).filter((section) => section.items.length)
   const total = pad(shown)
+  const firstCardId = sections[0]?.items[0]?.id
 
   useEffect(() => {
     if (!measure.current || !block.current) return
@@ -178,7 +191,7 @@ export default function ProjectsListPage({ projects }: { projects: ProjectListDa
             </div>
             <div className="projects-grid">
               {section.items.map((item) => (
-                <ProjectCard key={item.id} item={item} total={total} />
+                <ProjectCard key={item.id} item={item} total={total} priority={item.id === firstCardId} />
               ))}
             </div>
           </section>

@@ -44,9 +44,24 @@ function Document({ children }: { children: ReactNode }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
+          rel="preload"
+          as="style"
+          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&family=Noto+Serif+TC:wght@300;400&display=swap"
+        />
+        <link
           href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&family=Noto+Serif+TC:wght@300;400&display=swap"
           rel="stylesheet"
+          media="print"
+          onLoad={(event) => {
+            event.currentTarget.media = 'all'
+          }}
         />
+        <noscript>
+          <link
+            href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&family=Noto+Serif+TC:wght@300;400&display=swap"
+            rel="stylesheet"
+          />
+        </noscript>
         <Meta />
         <Links />
         <noscript dangerouslySetInnerHTML={{ __html: NO_SCRIPT }} />
@@ -105,7 +120,16 @@ function AppNav() {
 }
 
 function Shell({ children }: { children: ReactNode }) {
-  useEffect(() => mountClickSounds(), [])
+  useEffect(() => {
+    let stop: (() => void) | undefined
+    const id = window.setTimeout(() => {
+      stop = mountClickSounds()
+    }, 2000)
+    return () => {
+      window.clearTimeout(id)
+      stop?.()
+    }
+  }, [])
   // After hydration, so the server's class on each .fade-in still matches when React reads it.
   useEffect(() => mountReveal(), [])
   return (
