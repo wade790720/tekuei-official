@@ -43,3 +43,8 @@ next home desktop 100, mobile was 99 after fix1; fix2 interaction-only
 | `/en/journal` | 100 | 100 |
 
 All ≥ 90. Residual: projects mobile LCP still 3.0s / SI 4.4s; image-delivery insight may remain for other R2 thumbs, not gate-blocking.
+
+## Fix 4 — restore koi without interaction-only
+
+- Interaction-only made passive readers wait forever (experience regression).
+- Change: keep dynamic import; start on first pointer/key/scroll **or** after `load` + idle (timeout 1.2s) with a 2s hard cap.

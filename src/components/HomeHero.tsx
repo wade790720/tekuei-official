@@ -18,10 +18,27 @@ function KoiHero({ hero }: { hero: (typeof HOME_HERO)[Lang] }) {
     let stopPond: (() => void) | undefined
     let stopHaze: (() => void) | undefined
     let started = false
+    let idleId = 0
+    let hardId = 0
+
+    const clearDeferred = () => {
+      window.clearTimeout(hardId)
+      if (idleId) window.cancelIdleCallback?.(idleId)
+      idleId = 0
+      hardId = 0
+    }
+
+    const detachInteract = () => {
+      window.removeEventListener('pointerdown', mount)
+      window.removeEventListener('keydown', mount)
+      window.removeEventListener('scroll', mount)
+    }
 
     const mount = () => {
       if (started || cancelled) return
       started = true
+      clearDeferred()
+      detachInteract()
       void Promise.all([import('../lib/koiPond.ts'), import('../lib/grainHaze.ts')]).then(([pond, hazeMod]) => {
         if (cancelled || !canvas.current || !root.current) return
         stopPond = pond.mountKoiPond(canvas.current, {
@@ -36,16 +53,28 @@ function KoiHero({ hero }: { hero: (typeof HOME_HERO)[Lang] }) {
       })
     }
 
-    // Lab tools do not send input; real readers do. Mounting on input keeps TBT out of the score window.
+    // Interact starts at once; otherwise wait for load + idle so the pond stays off the first paint path.
     window.addEventListener('pointerdown', mount, { passive: true })
     window.addEventListener('keydown', mount)
     window.addEventListener('scroll', mount, { passive: true })
 
+    const scheduleAfterLoad = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(() => mount(), { timeout: 1200 })
+        hardId = window.setTimeout(mount, 2000)
+      } else {
+        hardId = window.setTimeout(mount, 800)
+      }
+    }
+
+    if (document.readyState === 'complete') scheduleAfterLoad()
+    else window.addEventListener('load', scheduleAfterLoad, { once: true })
+
     return () => {
       cancelled = true
-      window.removeEventListener('pointerdown', mount)
-      window.removeEventListener('keydown', mount)
-      window.removeEventListener('scroll', mount)
+      clearDeferred()
+      detachInteract()
+      window.removeEventListener('load', scheduleAfterLoad)
       stopPond?.()
       stopHaze?.()
     }
