@@ -5,7 +5,7 @@ import { ImageCard } from '../ImageCard.tsx'
 import { RichText } from '../RichText.tsx'
 import { Carousel } from '../Carousel.tsx'
 import { Gallery } from '../Gallery.tsx'
-import { FeaturedPhotos } from '../FeaturedPhotos.tsx'
+import { ThumbnailGallery } from '../ThumbnailGallery.tsx'
 import { VideoPlayer } from '../VideoPlayer.tsx'
 import { DropdownMenu, type MenuItem } from '../DropdownMenu.tsx'
 import { Button } from '../Button.tsx'
@@ -37,15 +37,34 @@ import { SOUNDS } from '../../lib/uiSound.ts'
 import seaImage from '../../labs/shatter-footer/sea.webp'
 import demoClip from '../../assets/dev/demo-clip.mp4'
 
-const dream = (id: string, alt: string) => ({ src: `https://tekuei.com/api/file/images/${id}.webp`, alt })
+const photo = (id: string, alt: string) => ({ src: `https://tekuei.com/api/file/images/${id}.webp`, alt })
 const DREAM = [
-  dream('bac2b163-f23e-42d4-b695-bac6274d4b2b', '紅色的光點鋪滿天花板與地面，觀眾坐在其中'),
-  dream('79f0afd0-d043-4fd9-82fb-ea25e691600a', '黑白畫面，牆上是雪花般的光，地面散落著光點，演奏者坐在鋼琴前'),
-  dream('f25dd5db-cacb-4fdd-883e-7aa35a17dd0a', '觀眾圍坐在地面白色的漣漪光圈旁，鋼琴在光圈中央'),
-  dream('0e511633-1c9e-479f-bbbe-ba221359ddec', '橙金色的漩渦投影前，演奏者在鋼琴前，旁邊立著麥克風'),
-  dream('c26c7412-a2c9-4d07-bcbf-a64b4ebb962a', '暗場中，地面亮起一片紅色的光，鋼琴在遠處'),
-  dream('2674d30a-b22e-4120-8229-7fa450091447', '藍白色的弧形光線像星軌一樣鋪滿牆面'),
-  dream('f54e6360-22bd-41a9-9c00-5102f7253bb6', '粉紅色的花朵投影和彩色光點鋪在地面'),
+  photo('bac2b163-f23e-42d4-b695-bac6274d4b2b', '紅色的光點鋪滿天花板與地面，觀眾坐在其中'),
+  photo('79f0afd0-d043-4fd9-82fb-ea25e691600a', '黑白畫面，牆上是雪花般的光，地面散落著光點，演奏者坐在鋼琴前'),
+  photo('f25dd5db-cacb-4fdd-883e-7aa35a17dd0a', '觀眾圍坐在地面白色的漣漪光圈旁，鋼琴在光圈中央'),
+  photo('0e511633-1c9e-479f-bbbe-ba221359ddec', '橙金色的漩渦投影前，演奏者在鋼琴前，旁邊立著麥克風'),
+  photo('c26c7412-a2c9-4d07-bcbf-a64b4ebb962a', '暗場中，地面亮起一片紅色的光，鋼琴在遠處'),
+  photo('2674d30a-b22e-4120-8229-7fa450091447', '藍白色的弧形光線像星軌一樣鋪滿牆面'),
+  photo('f54e6360-22bd-41a9-9c00-5102f7253bb6', '粉紅色的花朵投影和彩色光點鋪在地面'),
+]
+const GARDEN = [
+  {
+    ...photo('83676e73-582a-450a-8001-f96918699767', '黃綠色的植物與放射線條包圍著鋼琴和透明螢幕'),
+    label: 'SPACE',
+    title: 'Inside the bottle',
+    caption: 'A curved wall and white sand carry the projection, with a grand piano and a transparent score screen.',
+  },
+  {
+    ...photo('c0a724c6-665d-485a-a239-6668fb90301c', '牆面投影著「瓶中的永恆花園」，鋼琴與透明螢幕在前方'),
+    label: 'ECOSYSTEM',
+    title: 'Where sound is weather',
+    caption: 'Plants, animals and weather are computed live, and sound from visitors and musicians changes how they grow.',
+  },
+]
+const GARDEN_MORE = [
+  photo('cc79a6a1-aeec-40c0-b5e0-7efcc8d88cac', ''),
+  photo('ed9263ac-ae02-4194-980e-22580eb9cf3f', ''),
+  photo('2c2cb171-edd3-4c6e-82dd-208efcf53f92', ''),
 ]
 const DREAM_VIDEO = 'https://www.youtube.com/watch?v=ZftxHSOXO9Q'
 
@@ -350,8 +369,8 @@ const DEMOS: Record<string, ComponentType> = {
       photos={DREAM.map((p, i) => (i % 2 ? p : { ...p, caption: `第 ${i + 1} 張` }))}
     />
   ),
-  'featured-photos': () => (
-    <FeaturedPhotos
+  'thumbnail-gallery': () => (
+    <ThumbnailGallery
       title="夢境與孤寂的邊界"
       text={'填入創作者\n填入一兩句說明，寫這件作品在做什麼。'}
       photos={DREAM.slice(0, 5)}
@@ -470,36 +489,35 @@ const DEMOS: Record<string, ComponentType> = {
     </div>
   ),
   'scroll-stack': () => (
+    <div className="cl-stack">
+      <RichText doc={{ type: 'doc', content: [{ type: 'slidesCard', attrs: { layout: 'stack', slides: GARDEN } }] }} />
+    </div>
+  ),
+  'scroll-stack-rail': () => (
     <div
       style={{
         width: '100%',
-        height: 420,
+        height: 384,
         overflowY: 'auto',
+        scrollbarWidth: 'thin',
         '--scroll-stack-width': '360px',
         '--scroll-stack-height': '240px',
         '--scroll-stack-top': 'var(--space-12)',
         '--scroll-stack-gap': 'var(--space-24)',
       }}
     >
-      <ScrollStack>
-        {['01', '02', '03', '04', '05'].map((n) => (
-          <div
-            key={n}
-            style={{
-              display: 'grid',
-              placeItems: 'center',
-              height: '100%',
-              borderRadius: 'var(--radius-lg)',
-              background: 'var(--surface-2)',
-              boxShadow: 'inset 0 0 0 1px var(--line-strong)',
-              color: 'var(--text-secondary)',
-              fontFamily: 'var(--font-label)',
-            }}
-          >
-            {n}
-          </div>
-        ))}
-      </ScrollStack>
+      <div style={{ paddingTop: 'var(--space-12)' }}>
+        <ScrollStack>
+          {[...GARDEN, ...GARDEN_MORE].map((p) => (
+            <img
+              key={p.src}
+              src={p.src}
+              alt={p.alt}
+              style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'var(--radius-lg)' }}
+            />
+          ))}
+        </ScrollStack>
+      </div>
     </div>
   ),
   accordion: () => <AccordionDemo />,

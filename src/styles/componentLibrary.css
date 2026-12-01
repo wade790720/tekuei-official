@@ -1492,6 +1492,29 @@
   }
 }
 
+.cl-stack {
+  --scroll-stack-width: 640px;
+  width: 100%;
+  height: 548px;
+  padding-bottom: var(--space-24);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Height = stick line + card + gap, so the second card starts just below the box and only appears on scroll */
+.cl-stack .post-stack {
+  --scroll-stack-gap: var(--space-24);
+  margin-block: var(--space-24) 0;
+}
+
+@media (max-width: 768px) {
+  .cl-stack {
+    --scroll-stack-width: 360px;
+    height: 480px;
+    padding-bottom: var(--space-12);
+  }
+}
+
 .cl-ss-usage {
   width: 100%;
   max-width: 384px;

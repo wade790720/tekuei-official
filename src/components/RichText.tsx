@@ -4,7 +4,7 @@ import { CodeBlock } from './CodeBlock.tsx'
 import { ImageCard } from './ImageCard.tsx'
 import { Carousel } from './Carousel.tsx'
 import type { Slide } from './Carousel.tsx'
-import { FeaturedPhotos } from './FeaturedPhotos.tsx'
+import { ThumbnailGallery } from './ThumbnailGallery.tsx'
 import { Gallery } from './Gallery.tsx'
 import { ScrollStack } from './ScrollStack.tsx'
 import { VideoPlayer } from './VideoPlayer.tsx'
@@ -134,7 +134,7 @@ function Node({ node }: { node: Doc }) {
       const slides = slidesOf(a.slides)
       if (!slides.length) return null
       const layout = slidesLayout(a.layout)
-      if (layout === 'featured') return <FeaturedPhotos title={str(a.title)} text={str(a.text)} photos={slides} />
+      if (layout === 'featured') return <ThumbnailGallery title={str(a.title)} text={str(a.text)} photos={slides} />
       if (layout === 'gallery') return <Gallery photos={slides} limit={a.collapsed ? 5 : undefined} />
       if (layout === 'stack') {
         return (

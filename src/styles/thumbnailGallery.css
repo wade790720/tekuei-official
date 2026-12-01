@@ -1,34 +1,34 @@
-.featured {
+.thumbnail-gallery {
   container-type: inline-size;
   margin: var(--gap-part) 0;
 }
 
-.featured__grid {
+.thumbnail-gallery__grid {
   display: grid;
   grid-template-columns: minmax(0, 65fr) minmax(0, 31fr);
   gap: var(--space-8);
 }
 
-.featured__stage {
+.thumbnail-gallery__stage {
   margin: 0;
 }
 
-.featured__stage img {
+.thumbnail-gallery__stage img {
   display: block;
   width: 100%;
-  border-radius: var(--featured-radius, var(--radius-lg));
+  border-radius: var(--thumbnail-gallery-radius, var(--radius-lg));
   background: var(--surface-1);
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
-.featured__side {
+.thumbnail-gallery__side {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 
-.featured__title {
+.thumbnail-gallery__title {
   margin: 0;
   color: var(--text-primary);
   font-weight: var(--weight-regular);
@@ -36,7 +36,7 @@
   line-height: var(--type-h2-lh);
 }
 
-.featured__text {
+.thumbnail-gallery__text {
   margin: 0;
   color: var(--text-secondary);
   font-size: var(--type-small);
@@ -45,7 +45,7 @@
   text-wrap: pretty;
 }
 
-.featured__thumbs {
+.thumbnail-gallery__thumbs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
@@ -54,7 +54,7 @@
   list-style: none;
 }
 
-.featured__thumb {
+.thumbnail-gallery__thumb {
   display: block;
   overflow: hidden;
   padding: 0;
@@ -67,50 +67,50 @@
   transition: opacity var(--duration-fast) var(--ease-touch);
 }
 
-.featured__thumb img {
+.thumbnail-gallery__thumb img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
-.featured__thumb[aria-pressed='true'] {
+.thumbnail-gallery__thumb[aria-pressed='true'] {
   opacity: 1;
   box-shadow: 0 0 0 1px var(--text-primary);
 }
 
-.featured__thumb:focus-visible {
+.thumbnail-gallery__thumb:focus-visible {
   outline: 1px solid var(--ember);
   outline-offset: 2px;
   opacity: 1;
 }
 
 @media (hover: hover) {
-  .featured__thumb:hover {
+  .thumbnail-gallery__thumb:hover {
     opacity: 1;
   }
 }
 
 @media (forced-colors: active) {
-  .featured__thumb[aria-pressed='true'] {
+  .thumbnail-gallery__thumb[aria-pressed='true'] {
     outline: 1px solid CanvasText;
   }
 }
 
 @container (max-width: 720px) {
-  .featured__grid {
+  .thumbnail-gallery__grid {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
   }
 
-  .featured__thumbs {
+  .thumbnail-gallery__thumbs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-2);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .featured__thumb {
+  .thumbnail-gallery__thumb {
     transition: none;
   }
 }
