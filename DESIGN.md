@@ -20,7 +20,7 @@ TEKUEI 全站共用的視覺與動態規則。改畫面、樣式或動畫之前�
 
 | 詞 | 只指 | 其他東西改叫 |
 |---|---|---|
-| 區塊 | 編輯器裡的一個 block（段落、標題、圖片……） | 頁面的 section 叫「區段」，可以捲動的容器叫「捲動區」或「容器」，Component Library 的 blocks 直接寫「Blocks」 |
+| 區塊 | 編輯器裡的一個 block（段落、標題、圖片……） | 頁面的 section 叫「區段」，可以捲動的容器叫「捲動區」或「容器」，Component Library 的 blocks 叫「版面區塊」 |
 | 區段 | 頁面上的一個 section，彼此間距是 `--section-gap` | |
 | 面板 | 編輯面板（`SidePanel`） | `Drawer`、選單直接寫名稱 |
 | 提示 | Tooltip | 給讀者的說明小字叫「操作說明」，音效的類別叫「狀態音」 |

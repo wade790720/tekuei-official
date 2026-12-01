@@ -8,7 +8,7 @@
   max-width: var(--page-reading);
 }
 
-.journal-post.project-post .journal-post__body > * > :is(.post-figure, .carousel, .gallery, .featured) {
+.journal-post.project-post .journal-post__body > * > :is(.post-figure, .carousel, .gallery, .thumbnail-gallery) {
   max-width: none;
 }
 
@@ -52,11 +52,11 @@
     margin-block: 0;
   }
 
-  .journal-post.project-post .journal-post__body > :has(> :is(.post-figure, .carousel, .gallery, .featured, .post-stack)) {
+  .journal-post.project-post .journal-post__body > :has(> :is(.post-figure, .carousel, .gallery, .thumbnail-gallery, .post-stack)) {
     clear: both;
   }
 
-  .journal-post.project-post .journal-post__body > :has(+ * > :is(.post-figure, .carousel, .gallery, .featured, .post-stack)) > .journal-post__h2 {
+  .journal-post.project-post .journal-post__body > :has(+ * > :is(.post-figure, .carousel, .gallery, .thumbnail-gallery, .post-stack)) > .journal-post__h2 {
     float: none;
     width: auto;
     margin-bottom: var(--gap-group);
@@ -67,7 +67,7 @@
   .journal-post.project-post {
     --gallery-radius: 0px;
     --post-stack-radius: 0px;
-    --featured-radius: 0px;
+    --thumbnail-gallery-radius: 0px;
   }
 
   .journal-post.project-post .journal-post__body > * > :is(.post-figure, .carousel, .post-stack, .gallery) {
@@ -77,7 +77,7 @@
     margin-inline: calc(-1 * var(--page-pad));
   }
 
-  .project-post .featured__stage {
+  .project-post .thumbnail-gallery__stage {
     margin-inline: calc(-1 * (var(--page-pad) + var(--space-2)));
   }
 
@@ -93,7 +93,7 @@
     right: calc(var(--page-pad) + var(--space-2));
   }
 
-  .project-post .featured__stage > figcaption {
+  .project-post .thumbnail-gallery__stage > figcaption {
     padding-inline: calc(var(--page-pad) + var(--space-2));
   }
 }

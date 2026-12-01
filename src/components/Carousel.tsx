@@ -5,7 +5,7 @@ import { useLang } from '../i18n'
 import { Card } from './Card.tsx'
 import '../styles/cards.css'
 
-/** One photo of a picture set (a slidesCard's attrs.slides), shared by Carousel, Gallery and FeaturedPhotos. */
+/** One photo of a picture set (a slidesCard's attrs.slides), shared by Carousel, Gallery and ThumbnailGallery. */
 export interface Slide {
   src: string
   alt: string

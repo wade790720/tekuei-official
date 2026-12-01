@@ -264,6 +264,72 @@
   margin-left: auto;
 }
 
+.stack-pin {
+  margin-bottom: var(--gap-block);
+}
+
+.stack-pin__lead,
+.stack-pin__stack {
+  display: flow-root;
+}
+
+.journal-post.project-post .journal-post__body > .stack-pin > * {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.journal-post.project-post .stack-pin__lead > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+.stack-pin__lead::after {
+  content: '';
+  display: block;
+  height: var(--gap-block);
+}
+
+.journal-post.project-post .stack-pin__stack > * > .post-stack {
+  margin-block: 0;
+}
+
+/*
+ * Text and cards share one cell. The text's box ends where the first card ends, so both stop and leave together.
+ * They stop once the card is whole on screen, or sooner if the page above the text would still show.
+ */
+.stack-pin[data-pinned] {
+  --pin-top: max(var(--pin-min, var(--space-24)), min(100svh - var(--space-24) - var(--card-height), var(--lead-height)));
+  --pin-gap: max(var(--space-24), 100svh - var(--pin-top) - var(--card-height));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stack-pin[data-pinned] > * {
+  grid-area: 1 / 1;
+}
+
+.stack-pin[data-pinned] > .stack-pin__lead {
+  position: sticky;
+  top: calc(var(--pin-top) - var(--lead-height));
+  align-self: start;
+  padding-bottom: var(--card-height);
+}
+
+.stack-pin[data-pinned] > .stack-pin__stack {
+  padding-top: var(--lead-height);
+}
+
+.stack-pin[data-pinned] .post-stack {
+  --scroll-stack-top: var(--pin-top);
+  --scroll-stack-gap: var(--pin-gap);
+  --scroll-stack-hold: calc(var(--pin-gap) + 2 * var(--space-24));
+}
+
+@media (max-width: 768px) {
+  .stack-pin {
+    --pin-min: calc(var(--space-24) + var(--space-4));
+  }
+}
+
 .catalogue-glyphs {
   position: fixed;
   inset: 0;

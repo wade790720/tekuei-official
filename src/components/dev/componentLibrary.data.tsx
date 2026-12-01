@@ -712,10 +712,18 @@ export const GROUPS: ComponentGroup[] = [
         summary: '捲動時一張接一張疊起來的卡片。目前這張固定在畫面上，下一張從下方蓋上來',
         hero: {
           demo: 'scroll-stack',
-          code: `<ScrollStack>
-  <ProjectCard />
-  <ProjectCard />
-  <ProjectCard />
+          code: `<ScrollStack className="post-stack" rail={false}>
+  {slides.map((s) => (
+    <figure className="post-stack__card" key={s.src}>
+      <img src={s.src} alt={s.alt} />
+      <figcaption>
+        <span className="post-stack__label">01. SPACE</span>
+        <span className="post-stack__title">Inside the bottle</span>
+        <span className="post-stack__text">{s.caption}</span>
+      </figcaption>
+      <span className="post-stack__num">01 / 02</span>
+    </figure>
+  ))}
 </ScrollStack>`,
         },
         api: [
@@ -728,11 +736,23 @@ export const GROUPS: ComponentGroup[] = [
             ],
           },
         ],
-        examples: [],
+        examples: [
+          {
+            id: 'rail',
+            title: '進度線',
+            description: '卡片自己沒有編號時，用預設的進度線和計數',
+            demo: 'scroll-stack-rail',
+            code: `<ScrollStack>
+  {photos.map((p) => (
+    <img key={p.src} src={p.src} alt={p.alt} />
+  ))}
+</ScrollStack>`,
+          },
+        ],
         notes: [
-          '被蓋住的卡片每多一層：往上 26px、縮小 7%、模糊 4px、變暗 28%。超過三層後淡出。',
+          '被蓋住的卡片每多一層：往上露出 12px、以上緣為準縮小 7%、模糊 4px、變暗 28%。超過三層後淡出。',
           '卡片下方 48px 有一條進度線（176px，手機 112px）和計數「03 / 07」，讓人知道還有幾張。第一張卡片固定後才出現，最後跟著卡片一起離開。它是裝飾，加了 aria-hidden。',
-          '尺寸用 CSS 變數調整，寫在上層元素：--scroll-stack-width（880px）、--scroll-stack-height（68svh）、--scroll-stack-top（16svh）、--scroll-stack-gap（32svh）。預設值讓每張卡片捲一個螢幕。--scroll-stack-height 可以設成 auto，高度就跟著內容，這時要關掉 rail（文章裡圖組的堆疊就是這樣：16:9 的照片、間距 0、離頂端 96px 固定，圖說和編號壓在照片上）。',
+          '尺寸用 CSS 變數調整，寫在上層元素：--scroll-stack-width（880px）、--scroll-stack-height（68svh）、--scroll-stack-top（16svh）、--scroll-stack-gap（32svh）、--scroll-stack-hold（最後一張疊好後多停留的捲動距離，96px，關掉 rail 時是 0）。圖錄（Catalogue）用這幾個變數讓卡片和上面的文字一起停住。預設值讓每張卡片捲一個螢幕。--scroll-stack-height 可以設成 auto，高度就跟著內容，這時要關掉 rail（文章裡圖組的堆疊就是這樣：16:9 的照片、間距 0、離頂端 96px 固定，圖說和編號壓在照片上）。',
           '跟著最近的捲動容器走，整頁捲動或放在可以捲動的容器裡都可以。上層元素不能有 overflow: hidden，否則卡片不會固定。',
           '卡片本身不要用 transform 或 fade-in 以外的 filter，位移和模糊由 ScrollStack 的外層處理。',
           '減少動態效果開啟時不固定也不變形，卡片依序排成一列，間距 24px，沒有進度線。',
@@ -922,21 +942,21 @@ export const GROUPS: ComponentGroup[] = [
   },
   {
     id: 'blocks',
-    title: 'Blocks',
+    title: '版面區塊',
     intro: '由幾個元件組成、自帶版面的一段介面，整段放進頁面或文章，只換內容',
     items: [
       {
-        id: 'featured-photos',
-        name: 'FeaturedPhotos',
-        file: 'src/components/FeaturedPhotos.tsx',
+        id: 'thumbnail-gallery',
+        name: 'ThumbnailGallery',
+        file: 'src/components/ThumbnailGallery.tsx',
         summary: '一件作品配一段文字：一邊是一張大圖，另一邊是標題、說明和每張照片的縮圖',
         hero: {
-          demo: 'featured-photos',
-          code: `<FeaturedPhotos title="作品名" text={'創作者\n一句說明'} photos={[{ src, alt }, …]} />`,
+          demo: 'thumbnail-gallery',
+          code: `<ThumbnailGallery title="作品名" text={'創作者\n一句說明'} photos={[{ src, alt }, …]} />`,
         },
         api: [
           {
-            description: '以 section 元素渲染，標題是 h3。每張縮圖是一顆按鈕，按下後那張照片換到大圖的位置。文章裡排法是「作品」的 slidesCard 節點由 RichText 轉成 FeaturedPhotos',
+            description: '以 section 元素渲染，標題是 h3。每張縮圖是一顆按鈕，按下後那張照片換到大圖的位置。文章裡排法是「作品」的 slidesCard 節點由 RichText 轉成 ThumbnailGallery',
             props: [
               ['photos', '{ src, alt, caption? }[]', '—', '必填。第一張先顯示成大圖。只有一張時沒有縮圖'],
               ['title', 'string', '—', '作品名'],
@@ -950,7 +970,7 @@ export const GROUPS: ComponentGroup[] = [
           ['Enter / Space', '把聚焦的縮圖換成大圖'],
         ],
         notes: [
-          '大圖的圓角用 --featured-radius 調整，寫在上層元素。專案內頁在手機上設成 0，大圖貼齊螢幕邊緣。',
+          '大圖的圓角用 --thumbnail-gallery-radius 調整，寫在上層元素。專案內頁在手機上設成 0，大圖貼齊螢幕邊緣。',
           '大圖佔 65%，文字和縮圖佔 31%，中間 32px。縮圖兩張一排，貼齊大圖的下緣。',
           '大圖和縮圖都是 16:9，比例不同的照片會裁切置中。',
           '目前的縮圖是不透明加一圈白線，其他的是半透明，所以不只靠顏色分辨。',
@@ -1027,7 +1047,7 @@ export const GROUPS: ComponentGroup[] = [
   {
     id: 'effects',
     title: '效果',
-    intro: '視覺效果。常駐的效果每頁最多一個，寫成 mountXxx(canvas, opts) 並回傳 cleanup。按一下才播一次的效果寫成 playXxx(…)，自己建立畫面，播完自己移除',
+    intro: '視覺和聲音的效果。常駐的視覺效果每頁最多一個，寫成 mountXxx(canvas, opts) 並回傳 cleanup。按一下才播一次的效果寫成 playXxx(…)，自己建立畫面，播完自己移除',
     items: [
       {
         id: 'shatter-image',
@@ -1181,13 +1201,6 @@ export const GROUPS: ComponentGroup[] = [
           '用在 SiteNav 的語言按鈕。',
         ],
       },
-    ],
-  },
-  {
-    id: 'utilities',
-    title: '工具',
-    intro: '不屬於介面元件、也不是視覺效果的共用函式',
-    items: [
       {
         id: 'reveal',
         name: 'mountReveal',
