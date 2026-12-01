@@ -54,7 +54,7 @@ export interface JournalData<P extends JournalPost = JournalPost> {
 
 export type ProjectType = 'web' | 'exhibition' | 'side'
 
-export interface WorkItem {
+export interface ProjectItem {
   id: string
   type?: ProjectType
   num?: string
@@ -80,8 +80,8 @@ export interface WorkItem {
   en?: { client?: string; title?: string; venue?: string }
 }
 
-export interface WorkData {
-  items: WorkItem[]
+export interface ProjectData {
+  items: ProjectItem[]
   /** Project pages written in the editor, by item id. */
   content?: Partial<Localized<Record<string, Body>>>
   /** Ids of code projects Wade deleted, so they are not added back. */
@@ -105,7 +105,7 @@ export interface CaseAssets {
 /** The sections an editor saves whole, by their key in data.json. */
 export interface EditableSections {
   journal: JournalData
-  work: WorkData
+  projects: ProjectData
   aboutPage: AboutPageData
 }
 export type SectionKey = keyof EditableSections
@@ -116,7 +116,7 @@ export interface SiteData extends Partial<EditableSections> {
   about?: unknown
 }
 
-export type SectionName = 'journal' | 'work' | 'aboutPage' | 'cases'
+export type SectionName = 'journal' | 'projects' | 'aboutPage' | 'cases'
 
 export interface ParsedSiteData {
   data: SiteData
@@ -208,20 +208,20 @@ function parseJournal(v: unknown): JournalData | null {
   return { ...v, posts: { ...v.posts, zh: posts.zh ?? [], en: posts.en ?? [] }, content: { ...v.content, zh: content.zh ?? {}, en: content.en ?? {} } }
 }
 
-const parseItem = (v: unknown): v is WorkItem =>
+const parseItem = (v: unknown): v is ProjectItem =>
   isRecord(v) && isString(v.id) && fieldsOk(v, ITEM_SPEC) && (v.en === undefined || (isRecord(v.en) && fieldsOk(v.en, { client: 'string', title: 'string', venue: 'string' })))
 
 const bodiesOk = (content: unknown) =>
   !isRecord(content) || LANGS.every((l) => content[l] === undefined || parseBodies(content[l]) !== null)
 
-const isWork = (v: unknown): v is WorkData =>
+const isProjectData = (v: unknown): v is ProjectData =>
   isRecord(v) &&
   Array.isArray(v.items) &&
   v.items.every(parseItem) &&
   fieldsOk(v, { removed: 'strings', meta: 'record', header: 'record', footer: 'record', content: 'record' }) &&
   bodiesOk(v.content)
 
-const parseWork = (v: unknown): WorkData | null => (isWork(v) ? v : null)
+const parseProjects = (v: unknown): ProjectData | null => (isProjectData(v) ? v : null)
 
 const isAboutPage = (v: unknown): v is AboutPageData =>
   isRecord(v) && parseBody(v.zh) !== null && (v.en === undefined || parseBody(v.en) !== null)
@@ -252,7 +252,7 @@ export function parseSiteData(raw: unknown): ParsedSiteData {
     else invalid.push(key)
   }
   read('journal', parseJournal)
-  read('work', parseWork)
+  read('projects', parseProjects)
   read('aboutPage', parseAboutPage)
   read('cases', parseCases)
   if (raw.about !== undefined) data.about = raw.about

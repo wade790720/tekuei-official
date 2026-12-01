@@ -4,11 +4,11 @@ import { describe, it } from 'node:test'
 import { sampleJournal, samplePost } from './fixtures/journal.ts'
 import { postInEnglish } from '../src/data/journal.ts'
 import { blogLd, collectionLd, firstImage, headLinks, ldJson, llmsTxt, pageUrl, postLd, siteCases, siteJournal, sitemapXml } from '../src/lib/seo.ts'
-import type { Doc, JournalData, WorkData, WorkItem } from '../src/lib/siteData.ts'
+import type { Doc, JournalData, ProjectData, ProjectItem } from '../src/lib/siteData.ts'
 
 const journal = sampleJournal()
 const slug = journal.posts.zh[0].slug
-const work: WorkItem[] = JSON.parse(readFileSync(new URL('../src/data/data.json', import.meta.url), 'utf8')).work.items
+const items: ProjectItem[] = JSON.parse(readFileSync(new URL('../src/data/data.json', import.meta.url), 'utf8')).projects.items
 const body = (text: string) => ({ doc: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] } })
 
 function halfTranslated(): JournalData {
@@ -84,7 +84,7 @@ describe('JSON-LD', () => {
     assert.match(blog.blogPost[0].url, /^https:\/\/tekuei.com\/en\/journal\//)
     const untranslated = blogLd({ title: 'Journal', description: 'd' }, [{ ...journal.posts.en[0], untranslated: true }], 'en')
     assert.equal(untranslated.blogPost[0].url, `https://tekuei.com/journal/${journal.posts.en[0].slug}`, 'an untranslated post is listed at its Chinese URL')
-    const cases = siteCases(work)
+    const cases = siteCases(items)
     const page = collectionLd({ title: 'Projects', description: 'd' }, cases.map((w) => ({ name: w.title ?? w.id, href: w.caseHref, english: w.english })), 'zh')
     assert.equal(page.hasPart.length, cases.length)
     assert.ok(page.hasPart.some((p) => p.url === 'https://tekuei.com/labs/shatter-footer'))
@@ -112,7 +112,7 @@ describe('sitemap and llms.txt', () => {
   })
 
   it('lists each page in both languages, each naming the other', () => {
-    const xml = sitemapXml(halfTranslated(), siteCases(work), true)
+    const xml = sitemapXml(halfTranslated(), siteCases(items), true)
     const other = journal.posts.zh[1].slug
     assert.match(xml, new RegExp(`<loc>https://tekuei.com/en/journal/${other}</loc>`))
     assert.match(xml, new RegExp(`<loc>https://tekuei.com/journal/${other}</loc><lastmod>[^<]+</lastmod><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tekuei.com/journal/${other}"/><xhtml:link rel="alternate" hreflang="en" href="https://tekuei.com/en/journal/${other}"/><xhtml:link rel="alternate" hreflang="x-default"`))
@@ -130,9 +130,9 @@ describe('sitemap and llms.txt', () => {
   })
 
   it('lists the labs, which live in code, after the client cases', () => {
-    const cases = siteCases(work)
-    assert.deepEqual(cases.slice(0, work.length).map((w) => w.id), work.map((w) => w.id))
-    const text = llmsTxt(journal, cases, siteCases(work, undefined, 'en'), true)
+    const cases = siteCases(items)
+    assert.deepEqual(cases.slice(0, items.length).map((w) => w.id), items.map((w) => w.id))
+    const text = llmsTxt(journal, cases, siteCases(items, undefined, 'en'), true)
     assert.match(text, /^# TEKUEI/)
     assert.match(text, /\[ASCII Reveal\]\(https:\/\/tekuei.com\/labs\/ascii-reveal\)/)
     assert.match(text, /\[ASCII Reveal\]\(https:\/\/tekuei.com\/en\/labs\/ascii-reveal\)/)
@@ -148,7 +148,7 @@ describe('sitemap and llms.txt', () => {
 
   it('a project written in the editor is listed at its page, a draft or outside link is not, and its English waits for its English body', () => {
     const doc = body('展覽的說明')
-    const w: WorkData = {
+    const w: ProjectData = {
       items: [
         { id: 'show', title: '某個展覽', client: '美術館' },
         { id: 'hidden', title: '還沒公開', draft: true },

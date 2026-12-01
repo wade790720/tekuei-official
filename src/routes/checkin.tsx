@@ -1,4 +1,4 @@
-import CheckinPage from '../components/CheckinPage.tsx'
+import CheckinPage from '../components/checkin/CheckinPage.tsx'
 export { shouldRevalidate } from '../lib/langSwitch.ts'
 
 export default function Checkin() {

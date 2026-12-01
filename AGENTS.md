@@ -36,8 +36,9 @@ node scripts/checkPages.ts <網址>  # 每一頁的狀態碼、head、草稿
 
 | 路徑 | 放什麼 |
 |---|---|
-| `src/components/` | 頁面（`XxxPage.tsx`）和共用元件（`Editor.tsx`、`RichText.tsx`、`CodeBlock.tsx`……），一個元件一個檔案 |
-| `src/components/<頁面>/` | 只有那一頁用的元件，例如 `journal/JournalEditPanel.tsx`、`admin/OtpGate.tsx` |
+| `src/components/` | 共用 UI，一個元件一個檔案，例如 `Editor.tsx`、`RichText.tsx`、`CodeBlock.tsx` |
+| `src/components/<領域>/` | 有領域資料夾時，頁面殼和只有那裡用的元件放這裡，例如 `about/AboutPage.tsx`、`journal/JournalListPage.tsx`、`projects/ProjectsListPage.tsx` |
+| `src/context/`、`src/i18n/` | React context，以及語言，例如 `useLang`、`useLocalePath` |
 | `src/data/` | 所有文案與內容。雙語內容的形狀是 `{ zh: …, en: … }` |
 | `src/styles/` | CSS，一頁一檔。`tokens.css` 是全站 token |
 | `src/lib/` | 不依賴 React 的邏輯。Canvas 效果也放這裡 |

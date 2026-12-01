@@ -1,6 +1,6 @@
 ﻿import { useMemo } from 'react'
 import { Link, useParams } from 'react-router'
-import { WORK_ITEMS } from '../data/work.ts'
+import { PROJECT_ITEMS } from '../data/projects.ts'
 import { useLocalePath } from '../i18n'
 import '../styles/work.css'
 import { DefaultHead } from './DefaultHead.tsx'
@@ -10,7 +10,7 @@ export default function CaseStub() {
   const localePath = useLocalePath()
 
   const item = useMemo(
-    () => WORK_ITEMS.find((w) => w.caseHref === `/projects/${slug}`),
+    () => PROJECT_ITEMS.find((w) => w.caseHref === `/projects/${slug}`),
     [slug],
   )
 

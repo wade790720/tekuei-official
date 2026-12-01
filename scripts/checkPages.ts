@@ -236,11 +236,11 @@ async function checkContent(site: SiteData): Promise<string[]> {
     console.log(`\nPost body: /journal/${post.slug} has its title and first paragraph (${first?.length ?? 0} characters).`)
   }
 
-  const work = site.work
-  const published = JSON.stringify([readableJournal(journal ?? { posts: { zh: [], en: [] }, content: { zh: {}, en: {} } }), work?.items.filter((i) => !i.draft)])
+  const projects = site.projects
+  const published = JSON.stringify([readableJournal(journal ?? { posts: { zh: [], en: [] }, content: { zh: {}, en: {} } }), projects?.items.filter((i) => !i.draft)])
   const drafts = [
     ...[...(journal?.posts.zh ?? []), ...(journal?.posts.en ?? [])].filter((p) => p.draft).flatMap((p) => [p.slug, p.title]),
-    ...(work?.items ?? []).filter((i) => i.draft).flatMap((i) => [i.id, i.title ?? '']),
+    ...(projects?.items ?? []).filter((i) => i.draft).flatMap((i) => [i.id, i.title ?? '']),
   ].filter((s) => s && !published.includes(s))
   for (const [path, html] of pages) {
     for (const marker of new Set(drafts)) if (html.includes(marker)) problems.push(`${path}: shows the draft "${marker}"`)

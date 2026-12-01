@@ -1,13 +1,13 @@
 import { siteDefaults } from './siteDefaults.ts'
-import { localizeWork as localizeIn, projectBody, projectHref, projectLink, projectTitle, publishedWork, withCodeProjects } from '../lib/projectHref.ts'
+import { localizeProjects as localizeIn, projectBody, projectHref, projectLink, projectTitle, publishedProjects, withCodeProjects } from '../lib/projectHref.ts'
 import type { CodeProject } from '../lib/projectHref.ts'
 import { safeHref } from '../lib/richText.ts'
-import type { Lang, Localized, ProjectType, WorkData, WorkItem } from '../lib/siteData.ts'
+import type { Lang, Localized, ProjectData, ProjectItem, ProjectType } from '../lib/siteData.ts'
 
-export { projectBody, projectHref, projectLink, projectTitle, publishedWork }
+export { projectBody, projectHref, projectLink, projectTitle, publishedProjects }
 
-export const DEFAULT_WORK = siteDefaults.work
-export const WORK_ITEMS = siteDefaults.work.items.map((item) => ({ ...item, caseHref: projectHref(item.caseHref) }))
+export const DEFAULT_PROJECTS = siteDefaults.projects
+export const PROJECT_ITEMS = siteDefaults.projects.items.map((item) => ({ ...item, caseHref: projectHref(item.caseHref) }))
 
 export const PROJECTS_PAGE = {
   zh: { title: 'TEKUEI · Projects', pre: 'PROJECTS · 專案', heading: 'Projects', countSuffix: 'Projects', description: 'Wade 做過的網站、展覽和個人項目' },
@@ -25,13 +25,13 @@ export const PROJECT_SECTIONS: ({ id: ProjectType } & Localized<string>)[] = (['
 }))
 
 /** The section a project is listed in. */
-export const projectType = (item: WorkItem): ProjectType => item.type ?? PROJECT_TYPES[item.id] ?? 'web'
+export const projectType = (item: ProjectItem): ProjectType => item.type ?? PROJECT_TYPES[item.id] ?? 'web'
 
 /**
  * The projects before and after this one on the Projects list, skipping drafts and those with no page of their own.
  * @param pages  ids of the projects with a page
  */
-export function adjacentProjects(items: WorkItem[], id: string, pages: string[]): { prev: WorkItem | null; next: WorkItem | null } {
+export function adjacentProjects(items: ProjectItem[], id: string, pages: string[]): { prev: ProjectItem | null; next: ProjectItem | null } {
   const order = PROJECT_SECTIONS.flatMap((s) => items.filter((x) => projectType(x) === s.id && !x.draft && pages.includes(x.id)))
   const i = order.findIndex((x) => x.id === id)
   if (i < 0) return { prev: null, next: null }
@@ -39,7 +39,7 @@ export function adjacentProjects(items: WorkItem[], id: string, pages: string[])
 }
 
 /** A project's number on the Projects list, as two digits: section by section, in saved order. */
-export const projectNumber = (items: WorkItem[], id: string): string =>
+export const projectNumber = (items: ProjectItem[], id: string): string =>
   String(PROJECT_SECTIONS.flatMap((s) => items.filter((x) => projectType(x) === s.id)).findIndex((x) => x.id === id) + 1).padStart(2, '0')
 
 export const PROJECT_TYPES: Record<string, ProjectType> = {
@@ -49,15 +49,15 @@ export const PROJECT_TYPES: Record<string, ProjectType> = {
   sre: 'web',
 }
 
-export const getDefaultWork = (): WorkData => DEFAULT_WORK
+export const getDefaultProjects = (): ProjectData => DEFAULT_PROJECTS
 
-const BUNDLED_EN: Record<string, Partial<WorkItem>> = {
+const BUNDLED_EN: Record<string, Partial<ProjectItem>> = {
   'matsu-biennial': { client: 'Matsu Biennial · National Matsu Arts Festival', title: 'Biennial', titleEmWord: 'Matsu' },
   monolab: { client: 'MONOLAB · MORAN Interactive Design', title: 'MONOLAB', titleEmWord: '' },
   'lustre-yellow': { client: 'Lustre Yellow · Crystal Art Flowers', title: 'Lustre Yellow', titleEmWord: '' },
 }
-/** The work section in one language, with the translations bundled above for the first cases. */
-export const localizeWork = (work: WorkData, lang: Lang): WorkData => localizeIn(work, lang, BUNDLED_EN)
+/** The projects section in one language, with the translations bundled above for the first cases. */
+export const localizeProjects = (projects: ProjectData, lang: Lang): ProjectData => localizeIn(projects, lang, BUNDLED_EN)
 
 export const PROJECT_PAGE_LABELS = {
   zh: { home: '首頁', crumbs: '導覽路徑', back: '返回 Projects', notFound: '找不到這個專案', visit: '造訪網站', num: 'Project', type: 'Type', client: 'Client', scope: 'Scope', link: 'Link', onView: 'On view', noPage: '這個專案沒有內頁，卡片直接連到外部連結。在右邊的面板可以建立內頁。', untranslated: 'This project is only in Chinese for now.', contents: '目錄', more: '其他專案', next: 'Next', prev: '上一個', intro: '前言', photos: '{n} 張' },
@@ -80,7 +80,7 @@ export function linkLabel(link: string): string {
  * An exhibition shows when and where it was on instead of a link.
  */
 export type ProjectFact = [label: string, lines: string[], href?: string]
-export function projectFacts(item: WorkItem, lang: Lang): ProjectFact[] {
+export function projectFacts(item: ProjectItem, lang: Lang): ProjectFact[] {
   const t = PROJECT_PAGE_LABELS[lang]
   const type = projectType(item)
   const link = safeHref(item.link)
@@ -113,8 +113,8 @@ const CODE_PROJECTS: CodeProject[] = [
 ]
 export const CODE_PROJECT_IDS = CODE_PROJECTS.map((item) => item.id)
 
-export const cloneWork = (work: WorkData): WorkData => withCodeProjects(work, CODE_PROJECTS)
+export const cloneProjects = (projects: ProjectData): ProjectData => withCodeProjects(projects, CODE_PROJECTS)
 
-export const WORK_LABELS = {
+export const PROJECT_LABELS = {
   zh: { draft: '草稿' },
 }

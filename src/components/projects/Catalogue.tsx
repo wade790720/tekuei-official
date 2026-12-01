@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { RichText } from '../RichText.tsx'
-import { PROJECT_PAGE_LABELS } from '../../data/work.ts'
+import { PROJECT_PAGE_LABELS } from '../../data/projects.ts'
 import { useLang } from '../../i18n'
 import { chaptersOf, photosIn } from '../../lib/catalogue.ts'
 import { mountGlyphReveal } from '../../lib/glyphReveal.ts'

@@ -103,7 +103,9 @@ node scripts/checkPages.ts <網址>       # 每一頁的中英文網址：狀態
 | 正式站 tekuei.com | `main` | `tekuei-official` | `tekuei-cms` |
 | 測試站 | 任何分支，手動部署 | `tekuei-next` | `tekuei-cms-next` |
 
-`main` 一有變動，Workers Builds 就執行 `npm run build` 和 `npx wrangler deploy`，部署到正式站。舊的 Pages 專案 tekuei-official 已暫停自動部署，只留著回復用，回復方式見 [docs/rr8-cutover.md](docs/rr8-cutover.md)。正式站的管理密碼用 `npx wrangler secret put ADMIN_SECRET --name tekuei-official` 設定。
+`main` 一有變動，Workers Builds 就執行 `npm run build` 和 `npx wrangler deploy`，部署到正式站。正式站的管理密碼用 `npx wrangler secret put ADMIN_SECRET --name tekuei-official` 設定。
+
+舊的 Pages 專案 tekuei-official 已暫停自動部署，暫時留著回復用。要回到 Pages 時：先切斷正式 Worker 的 Builds 與 Git 連結，再從 Worker 移除 `tekuei.com`（和 `www`）的 Custom domain，確認 DNS 裡對應記錄也沒了，然後在 Pages 加回網域並照畫面建 CNAME。最後才 revert 合進 `main` 的遷移 PR，並恢復 Pages 自動部署。順序反過來會讓 Pages 部署新的 `functions/api/data.ts`。確定不再需要回復後刪掉 Pages 專案。
 
 要上線前先在測試站看，從目前的分支部署：
 
@@ -160,7 +162,7 @@ src/
   routes.ts、routes/       路由表和每一頁的 route module（loader、狀態碼）
   entry.server.tsx         伺服器渲染的入口
   components/              頁面（XxxPage.tsx）和共用元件
-  components/<頁面>/       只有那一頁用的元件，例如 journal/、work/、admin/
+  components/<頁面>/       只有那一頁用的元件，例如 journal/、projects/、admin/
   components/dev/          Component Library，只在開發模式
   context/、hooks/         React Context（編輯模式的狀態）和 hook
   data/                    所有文案與內容，雙語形狀是 { zh, en }
@@ -175,7 +177,6 @@ workers/                   Worker 入口（app.ts）和 /api 的路由表（api.
 functions/api/             API 的處理函式
 scripts/                   seed-data.ts、checkPages.ts、noSlop.ts 和 node --test 測試
 public/                    原樣複製到 build/client/，不要放測試檔
-docs/                      遷移計畫和切換清單
 ```
 
 TypeScript 設定分成三組：`tsconfig.app.json`（`src/`）、`tsconfig.functions.json`（`functions/` 和 `workers/`，Workers 型別）、`tsconfig.node.json`（`scripts/` 和設定檔）。

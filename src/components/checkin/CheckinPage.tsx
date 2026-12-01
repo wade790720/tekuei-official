@@ -11,13 +11,13 @@ import {
   PREFERRED_PHONE_COUNTRIES,
   isCheckinDevBypass,
   isCheckinLiveSubmit,
-} from '../data/checkin.ts'
-import { digitsToE164, validateCheckinPhone } from '../lib/phoneE164.ts'
-import type { PhoneCountry } from '../lib/phoneE164.ts'
-import { useLang } from '../i18n'
-import '../styles/checkin.css'
-import { PageHead } from './PageHead.tsx'
-import { HOME_META } from '../data/homepage.ts'
+} from '../../data/checkin.ts'
+import { digitsToE164, validateCheckinPhone } from '../../lib/phoneE164.ts'
+import type { PhoneCountry } from '../../lib/phoneE164.ts'
+import { useLang } from '../../i18n'
+import '../../styles/checkin.css'
+import { PageHead } from '../PageHead.tsx'
+import { HOME_META } from '../../data/homepage.ts'
 
 const LIFF_SDK = 'https://static.line-scdn.net/liff/edge/2/sdk.js'
 const LOG = '[checkin]'
@@ -27,7 +27,6 @@ interface LiffProfile {
   displayName: string
 }
 
-/** The part of the LINE LIFF SDK this page calls. The SDK is a script tag, not a package. */
 interface Liff {
   init(config: { liffId: string }): Promise<void>
   isLoggedIn(): boolean

@@ -8,7 +8,7 @@ import { PageError } from './components/PageError.tsx'
 import { AboutProvider } from './context/AboutProvider.tsx'
 import { AdminProvider } from './context/AdminProvider.tsx'
 import { JournalProvider } from './context/JournalProvider.tsx'
-import { WorkProvider } from './context/WorkProvider.tsx'
+import { ProjectProvider } from './context/ProjectProvider.tsx'
 import { LangProvider, useLang } from './i18n'
 import { htmlClassOf } from './lib/htmlClass.ts'
 import type { PageHandle } from './lib/htmlClass.ts'
@@ -111,13 +111,13 @@ function Shell({ children }: { children: ReactNode }) {
   return (
     <AdminProvider>
       <JournalProvider>
-        <WorkProvider>
+        <ProjectProvider>
           <AboutProvider>
             <ScrollClasses />
             <AppNav />
             {children}
           </AboutProvider>
-        </WorkProvider>
+        </ProjectProvider>
       </JournalProvider>
     </AdminProvider>
   )

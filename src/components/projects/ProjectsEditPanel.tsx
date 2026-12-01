@@ -5,16 +5,16 @@ import { TextField } from '../TextField.tsx'
 import { Button } from '../Button.tsx'
 import { DropdownMenu } from '../DropdownMenu.tsx'
 import { TranslateSection } from '../admin/TranslateSection.tsx'
-import { useWork } from '../../context/work.ts'
-import { CODE_PROJECT_IDS, PROJECT_SECTIONS, projectBody, projectLink, projectTitle, projectType } from '../../data/work.ts'
-import { projectCover } from '../../data/workMedia.ts'
+import { useProjects } from '../../context/projects.ts'
+import { CODE_PROJECT_IDS, PROJECT_SECTIONS, projectBody, projectLink, projectTitle, projectType } from '../../data/projects.ts'
+import { projectCover } from '../../data/projectsMedia.ts'
 import { LABS } from '../../labs/index.ts'
 import { CMS_LABELS as T } from '../../data/admin.ts'
 import { useCmsEditing } from '../../hooks/useCmsEditing.ts'
 import { useLang, useLocalePath } from '../../i18n'
 import { uploadSiteFile } from '../../lib/adminApi.ts'
 import { emptyDoc, getDoc } from '../../lib/richText.ts'
-import type { Doc, ProjectType, WorkData, WorkItem } from '../../lib/siteData.ts'
+import type { Doc, ProjectType, ProjectData, ProjectItem } from '../../lib/siteData.ts'
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const TAKEN = new Set([...CODE_PROJECT_IDS, ...LABS.map((lab) => lab.id)])
@@ -23,8 +23,8 @@ const sectionOf = projectType
 const sectionName = (id: ProjectType) => PROJECT_SECTIONS.find((s) => s.id === id)?.zh
 const parseTags = (text: string) => [...new Set(text.split(/[,，、]/).map((t) => t.trim()).filter(Boolean))]
 
-function useWorkEditing() {
-  const cms = useWork()
+function useProjectEditing() {
+  const cms = useProjects()
   return { cms, ...useCmsEditing(cms) }
 }
 
@@ -41,10 +41,10 @@ function SectionPicker({ value, onSelect }: { value: ProjectType; onSelect: (val
 }
 
 /** The Projects list: add a project, reorder and delete. A project's own fields are edited on its page. */
-export function WorkListEditPanel() {
+export function ProjectsListEditPanel() {
   const localePath = useLocalePath()
   const navigate = useNavigate()
-  const { cms, ready, panelProps } = useWorkEditing()
+  const { cms, ready, panelProps } = useProjectEditing()
   const [slug, setSlug] = useState('')
   const [type, setType] = useState<ProjectType>('web')
   if (!ready || !cms.draft) return null
@@ -68,7 +68,7 @@ export function WorkListEditPanel() {
     navigate(localePath(`/projects/${slug}`))
   }
 
-  const remove = (item: WorkItem) => {
+  const remove = (item: ProjectItem) => {
     if (!window.confirm(`刪除「${projectTitle(item)}」？內頁的中英文內容會一起刪除，儲存後才會生效。`)) return
     cms.updateDraft((d) => {
       d.items = d.items.filter((x) => x.id !== item.id)
@@ -104,11 +104,11 @@ export function WorkListEditPanel() {
       <PanelSection title="專案">
         <SortRows
           items={items}
-          keyOf={(item: WorkItem) => item.id}
+          keyOf={(item: ProjectItem) => item.id}
           nameOf={projectTitle}
           onMove={(from: number, to: number) => cms.updateDraft((d) => d.items.splice(to, 0, d.items.splice(from, 1)[0]))}
         >
-          {(item: WorkItem, i: number) => (
+          {(item: ProjectItem, i: number) => (
             <>
               <div className="cms-post__num">{String(i + 1).padStart(2, '0')}</div>
               <div className="cms-post__body">
@@ -138,7 +138,7 @@ interface ProjectEditPanelProps {
 
 export function ProjectEditPanel({ id }: ProjectEditPanelProps) {
   const { lang } = useLang()
-  const { admin, cms, ready, panelProps, saveWith } = useWorkEditing()
+  const { admin, cms, ready, panelProps, saveWith } = useProjectEditing()
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState('')
   const draft = ready ? cms.draft : null
@@ -148,7 +148,7 @@ export function ProjectEditPanel({ id }: ProjectEditPanelProps) {
   if (!item) return null
 
   const hasPage = Boolean(projectBody(draft, id, 'zh'))
-  const set = (change: (item: WorkItem) => void) =>
+  const set = (change: (item: ProjectItem) => void) =>
     cms.updateDraft((d) => {
       const x = d.items.find((y) => y.id === id)
       if (x) change(x)
@@ -187,7 +187,7 @@ export function ProjectEditPanel({ id }: ProjectEditPanelProps) {
       d.content = { zh: { ...d.content?.zh, [id]: { doc: emptyDoc() } }, en: { ...d.content?.en, [id]: { doc: emptyDoc() } } }
     })
 
-  const markDraft = (asDraft: boolean) => (d: WorkData) => {
+  const markDraft = (asDraft: boolean) => (d: ProjectData) => {
     const x = d.items.find((y) => y.id === id)
     if (x) x.draft = asDraft
   }

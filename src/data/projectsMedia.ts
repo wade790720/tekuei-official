@@ -1,5 +1,5 @@
 import matsuCover from '../assets/work/matsu-biennial-cover.jpg'
-import type { WorkItem } from '../lib/siteData.ts'
+import type { ProjectItem } from '../lib/siteData.ts'
 
 const CODE_COVERS: Record<string, { url: string; replaces: string }> = {
   // matsubiennial.tw, the home page banner at dusk, in place of the 850px picture stored before
@@ -7,7 +7,7 @@ const CODE_COVERS: Record<string, { url: string; replaces: string }> = {
 }
 
 /** The picture on a project's list card and at the top of its page. */
-export function projectCover(item: WorkItem | null | undefined): string | undefined {
+export function projectCover(item: ProjectItem | null | undefined): string | undefined {
   const stored = item?.thumbImage?.url
   const code = item ? CODE_COVERS[item.id] : undefined
   return code && (!stored || stored.includes(code.replaces)) ? code.url : stored

@@ -1,22 +1,22 @@
 import { lazy, Suspense, useEffect, useRef, useSyncExternalStore } from 'react'
 import { Link } from 'react-router'
-import { useWorkContent } from '../hooks/useWorkContent.ts'
-import { labWorkItems } from '../labs/media.ts'
-import { SiteFooter } from './SiteFooter.tsx'
-import { projectCover } from '../data/workMedia.ts'
-import { PageHead } from './PageHead.tsx'
-import { collectionLd } from '../lib/seo.ts'
-import { projectLink, PROJECT_SECTIONS, PROJECTS_PAGE, projectTitle, projectType, WORK_LABELS } from '../data/work.ts'
-import { useAdmin } from '../context/admin.ts'
-import { useLang, useLocalePath } from '../i18n'
-import { mountMeasureLines } from '../lib/measureLines.ts'
-import type { ProjectListData } from '../lib/pageData.ts'
-import type { ProjectType, WorkItem } from '../lib/siteData.ts'
-import '../styles/work.css'
+import { useProjectContent } from '../../hooks/useProjectContent.ts'
+import { labProjectItems } from '../../labs/media.ts'
+import { SiteFooter } from '../SiteFooter.tsx'
+import { projectCover } from '../../data/projectsMedia.ts'
+import { PageHead } from '../PageHead.tsx'
+import { collectionLd } from '../../lib/seo.ts'
+import { projectLink, PROJECT_SECTIONS, PROJECTS_PAGE, projectTitle, projectType, PROJECT_LABELS } from '../../data/projects.ts'
+import { useAdmin } from '../../context/admin.ts'
+import { useLang, useLocalePath } from '../../i18n'
+import { mountMeasureLines } from '../../lib/measureLines.ts'
+import type { ProjectListData } from '../../lib/pageData.ts'
+import type { ProjectType, ProjectItem } from '../../lib/siteData.ts'
+import '../../styles/work.css'
 
-const WorkListEditPanel = lazy(() => import('./work/WorkEditPanel.tsx').then((m) => ({ default: m.WorkListEditPanel })))
+const ProjectsListEditPanel = lazy(() => import('./ProjectsEditPanel.tsx').then((m) => ({ default: m.ProjectsListEditPanel })))
 
-function WorkThumbGraphic({ thumbSvg }: { thumbSvg?: string }) {
+function ThumbGraphic({ thumbSvg }: { thumbSvg?: string }) {
   const svgProps = {
     width: 120,
     height: 120,
@@ -69,7 +69,7 @@ function subscribeReduceMotion(onChange: () => void) {
 // The server cannot read the setting, so it draws the poster and the browser swaps in the video.
 const useReduceMotion = () => useSyncExternalStore(subscribeReduceMotion, () => window.matchMedia(REDUCE_MOTION).matches, () => true)
 
-type CardItem = Omit<WorkItem, 'type' | 'caseHref' | 'thumbImage'> & {
+type CardItem = Omit<ProjectItem, 'type' | 'caseHref' | 'thumbImage'> & {
   type: ProjectType
   caseHref: string
   thumbImage?: { url?: string; video?: string }
@@ -96,14 +96,14 @@ function WorkCard({ item, total }: { item: CardItem; total: string }) {
           ) : item.thumbImage?.url ? (
             <img className="work-card__photo" src={item.thumbImage.url} alt="" />
           ) : (
-            <WorkThumbGraphic thumbSvg={item.thumbSvg} />
+            <ThumbGraphic thumbSvg={item.thumbSvg} />
           )}
         </div>
         <div className="work-card__num">
           {item.num}/{total}
         </div>
         <div className="work-card__info">
-          <div className="work-card__client">{[item.draft && WORK_LABELS.zh.draft, item.client].filter(Boolean).join(' · ')}</div>
+          <div className="work-card__client">{[item.draft && PROJECT_LABELS.zh.draft, item.client].filter(Boolean).join(' · ')}</div>
           <h3 className="work-card__title">{projectTitle(item)}</h3>
         </div>
       </Link>
@@ -113,9 +113,8 @@ function WorkCard({ item, total }: { item: CardItem; total: string }) {
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-/** @param work  the loader's published cards, each already pointing where it goes; the labs are not among them and are always in English */
-export default function WorkListPage({ work }: { work: ProjectListData }) {
-  const { content } = useWorkContent(work)
+export default function ProjectsListPage({ projects }: { projects: ProjectListData }) {
+  const { content } = useProjectContent(projects)
   const { lang } = useLang()
   const { editing } = useAdmin()
   const measure = useRef<HTMLCanvasElement>(null)
@@ -129,7 +128,7 @@ export default function WorkListPage({ work }: { work: ProjectListData }) {
       thumbImage: { ...item.thumbImage, url: projectCover(item) },
       caseHref: projectLink(item, content),
     })),
-    ...labWorkItems(lang, 1).map((item) => ({ ...item, type: 'side' as const, caseHref: projectLink(item) })),
+    ...labProjectItems(lang, 1).map((item) => ({ ...item, type: 'side' as const, caseHref: projectLink(item) })),
   ]
   let shown = 0
   const sections = PROJECT_SECTIONS.map((section) => ({
@@ -151,7 +150,7 @@ export default function WorkListPage({ work }: { work: ProjectListData }) {
         path="/projects"
         ld={collectionLd(
           page,
-          all.filter((w) => w.caseHref.startsWith('/')).map((w) => ({ name: projectTitle(w), href: w.caseHref, english: !work.items.some((x) => x.id === w.id) || work.inEnglish.includes(w.id) })),
+          all.filter((w) => w.caseHref.startsWith('/')).map((w) => ({ name: projectTitle(w), href: w.caseHref, english: !projects.items.some((x) => x.id === w.id) || projects.inEnglish.includes(w.id) })),
           lang,
         )}
       />
@@ -189,7 +188,7 @@ export default function WorkListPage({ work }: { work: ProjectListData }) {
       <SiteFooter />
       {editing ? (
         <Suspense fallback={null}>
-          <WorkListEditPanel />
+          <ProjectsListEditPanel />
         </Suspense>
       ) : null}
     </div>

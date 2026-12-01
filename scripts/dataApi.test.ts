@@ -8,7 +8,7 @@ import { testCodes } from './testCodes.ts'
 type TestEnv = { ADMIN_SECRET?: string; BUCKET: ReturnType<typeof fakeR2> }
 
 const { right: SECRET, wrong } = testCodes()
-const site = () => ({ journal: { posts: ['old'] }, work: { items: ['matsu'] } })
+const site = () => ({ journal: { posts: ['old'] }, projects: { items: ['matsu'] } })
 const env = (initial: Record<string, unknown> = { 'data.json': site() }): TestEnv => ({ ADMIN_SECRET: SECRET, BUCKET: fakeR2(initial) })
 
 const get = (e: TestEnv, ifNoneMatch?: string, code: string | null = SECRET) =>
@@ -40,7 +40,7 @@ test('saving one section keeps the others', async () => {
   const e = env()
   const res = await put(e, { journal: { posts: ['new'] } }, { etag: await etagOf(e) })
   assert.equal(res.status, 200)
-  assert.deepEqual(e.BUCKET.read('data.json'), { journal: { posts: ['new'] }, work: { items: ['matsu'] } })
+  assert.deepEqual(e.BUCKET.read('data.json'), { journal: { posts: ['new'] }, projects: { items: ['matsu'] } })
 })
 
 const backupKeys = () => {

@@ -1,4 +1,4 @@
-import JournalPostPage from '../components/JournalPostPage.tsx'
+import JournalPostPage from '../components/journal/JournalPostPage.tsx'
 import { getDefaultJournal } from '../data/journal.ts'
 import { found, notFound, pageHeaders, readSite } from '../lib/cf.server.ts'
 import { langSwitchCache } from '../lib/langSwitch.ts'
@@ -9,7 +9,7 @@ export { shouldRevalidate } from '../lib/langSwitch.ts'
 
 export const loader = async ({ context, params }: Route.LoaderArgs) => {
   const post = journalPost(await readSite(context, ['journal']), params.slug)
-  return post ? found(post) : notFound({ journal: getDefaultJournal(), english: true })
+  return post ? found(post) : notFound({ journal: getDefaultJournal(), postInEnglish: false })
 }
 export const headers = pageHeaders
 
@@ -18,5 +18,5 @@ export const clientLoader = (args: Route.ClientLoaderArgs) => cache.clientLoader
 
 export default function JournalPost({ loaderData }: Route.ComponentProps) {
   cache.useRemember(loaderData)
-  return <JournalPostPage journal={loaderData.journal} english={loaderData.english} />
+  return <JournalPostPage journal={loaderData.journal} postInEnglish={loaderData.postInEnglish} />
 }
