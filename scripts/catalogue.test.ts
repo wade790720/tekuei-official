@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { chaptersOf } from '../src/lib/catalogue.ts'
+import { chaptersOf, splitAtStack } from '../src/lib/catalogue.ts'
 
 const p = (text: string) => ({ type: 'paragraph', content: [{ type: 'text', text }] })
 const h = (text: string, level = 2) => ({ type: 'heading', attrs: { level }, content: [{ type: 'text', text }] })
@@ -23,5 +23,17 @@ describe('chaptersOf', () => {
     const { intro, chapters } = chaptersOf({ type: 'doc', content: [p('a')] })
     assert.equal(intro.length, 1)
     assert.equal(chapters.length, 0)
+  })
+})
+
+describe('splitAtStack', () => {
+  const stack = (n: number) => ({ type: 'slidesCard', attrs: { layout: 'stack', slides: Array.from({ length: n }, () => ({ src: 'a.webp' })) } })
+
+  it('splits at the first stack and leaves a later one in the rest', () => {
+    assert.deepEqual(splitAtStack([p('a'), stack(2), p('b'), stack(3)]), { lead: [p('a')], stack: stack(2), rest: [p('b'), stack(3)] })
+  })
+
+  it('leaves a one-photo stack and other layouts where they are', () => {
+    assert.deepEqual(splitAtStack([stack(1), slides(3)]), { lead: [stack(1), slides(3)], stack: undefined, rest: [] })
   })
 })

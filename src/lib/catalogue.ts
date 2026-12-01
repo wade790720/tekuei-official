@@ -15,6 +15,15 @@ export const photosIn = (nodes: Doc[]): number =>
     return n
   }, 0)
 
+/** A stack of two or more photos, the one layout that holds the page still while it plays. */
+const isStack = (node: Doc): boolean => node.type === 'slidesCard' && node.attrs?.layout === 'stack' && photosIn([node]) > 1
+
+/** Splits a run of blocks at its first stack. */
+export function splitAtStack(nodes: Doc[]): { lead: Doc[]; stack: Doc | undefined; rest: Doc[] } {
+  const at = nodes.findIndex(isStack)
+  return at < 0 ? { lead: nodes, stack: undefined, rest: [] } : { lead: nodes.slice(0, at), stack: nodes[at], rest: nodes.slice(at + 1) }
+}
+
 const textOf = (node: Doc): string => (node.content ?? []).map((c) => c.text ?? '').join('').trim()
 
 /** An exhibition page read as a catalogue: what comes before the first level-2 heading is the opening, and each such heading starts a chapter. */
