@@ -61,7 +61,7 @@
 
 - 列表只有一種檢視：一覽全部專案的格線，分成三區，依序是「網站」、「展覽」、「個人項目」（英文版是 Websites、Exhibitions、Side Projects）（`PROJECT_SECTIONS`）。每區一個小標題和數量，下面是兩欄的卡片（照 shadcnblocks 的 Case Studies 12），900px 以下一欄。沒有專案的區段不顯示。精選和一次看一張的版型屬於首頁，不放在這裡。
 - 專案屬於哪一區寫在程式碼裡：`src/data/projects.ts` 的 `PROJECT_TYPES`，用 id 對照，R2 的資料不用改。Labs 一律在「個人項目」，Chrome 擴充功能也歸這一區。一個專案只歸一區，依 Wade 實際做的東西分，例如替展覽做的網站歸「網站」。沒有登記的專案先排在「網站」。
-- 卡片（`WorkCard`）是 16:10，手機 4:5：圖片或影片鋪滿，右上角是編號（依顯示順序，跨區連續），文字在下方的漸層上（單位、標題），漸層和文章的堆疊圖組同一套：文字後面夠暗，文字上方 96px 內漸變成透明，其餘照片不壓暗。列表的卡片不顯示標籤，標籤在專案內頁才出現。圓角 22px、內距 36px（手機 24px）參考 React Bits Pro 的 Scroll Stack 的外觀，不用 `--radius-lg`。
+- 卡片（`ProjectCard`）是 16:10，手機 4:5：圖片或影片鋪滿，右上角是編號（依顯示順序，跨區連續），文字在下方的漸層上（單位、標題），漸層和文章的堆疊圖組同一套：文字後面夠暗，文字上方 96px 內漸變成透明，其餘照片不壓暗。列表的卡片不顯示標籤，標籤在專案內頁才出現。圓角 22px、內距 36px（手機 24px）參考 React Bits Pro 的 Scroll Stack 的外觀，不用 `--radius-lg`。
 - 頁首有量測標註線（`measureLines.ts`，Projects 的招牌效果）：頁首下緣是一條標出欄寬的尺寸線，取代原本的分隔線；標題左邊是一條標出高度的尺寸線，右上角是角標。數字是即時量的像素值，進場時跟著線一起數上去。下緣的尺寸線像一把尺，每 24px 一個小刻度，上面有一個金色的小三角形跟著游標的水平位置移動。沒有十字線：十字線只在頁首出現會像壞掉，鋪滿整頁又太吵。手機不畫左邊的高度線。
 - Projects 的資料都在 R2 `data.json` 的 `projects`：`items` 是卡片，`content` 是內頁（`{ zh: { <id>: { doc } }, en: … }`，Tiptap 文件）。`ProjectProvider` 讓列表和內頁共用同一份狀態，所以在列表新增的專案，還沒儲存就能到內頁編輯。
 - 列表的編輯面板（`ProjectsListEditPanel`）：新增專案（選區段、填網址代稱）、拖曳排序、刪除。排序是每一區裡面的先後。Labs 寫在程式碼裡，不在面板裡。SRE 原本也寫在程式碼裡（`CODE_PROJECTS`）：R2 還沒有它時，載入後會自動補進清單，連同一段內頁的內文，第一次儲存就寫進 R2，之後和其他專案一樣編輯；刪掉它時 `projects.removed` 會記下來，不會再被補回去。
@@ -95,7 +95,7 @@
 - 內文是 Tiptap 文件，存在 R2 `data.json` 的 `aboutPage`（`{ zh: { doc }, en: { doc } }`），編輯方式和 Journal 文章的內文相同，照片和排版都在頁面上用「+」插入。`src/data/about.ts` 只是 R2 還沒有資料時的預設值。
 - 不用 `about` 這個 key：它存著舊定位的 About 文案，沒有頁面在讀。
 - 內文下面是「合作過的單位」：兩排 `Marquee`，方向相反，欄寬 `--page-column`。名單寫在 `src/data/about.ts` 的 `ABOUT_CLIENTS`，不在 R2。有 logo 的單位顯示 logo（`src/assets/about/clients/`，全部是 SVG），沒有的顯示名稱。logo 檔當遮罩，填上 `--text-secondary`，所以全部是同一個顏色，原本的品牌色不會出現。logo 高 32px、最寬 140px。
-- 最下面是 `SiteFooter`：一列的頁尾，品牌靠左、連結置中、圖示靠右。圖示在桌面排成交錯的兩排（上 4 下 3，下排往右錯開半個圖示），避免和中間的連結擠在一起。768px 以下分成三行：品牌、圖示（一排）、連結，內容有品牌字、© 年份、About、Work、Journal、Contact 連結，以及社群圖示（X、YouTube、Facebook、Instagram、GitHub、LinkedIn、Email），還沒有網址的帳號只顯示圖示、不是連結。目前頁有金色底線，滑鼠或鍵盤移到其他連結時，底線滑過去（`--duration-base`）。連結和社群帳號讀 `HOME_FOOTER`。
+- 最下面是 `SiteFooter`：一列的頁尾，品牌靠左、連結置中、圖示靠右。圖示在桌面排成交錯的兩排（上 4 下 3，下排往右錯開半個圖示），避免和中間的連結擠在一起。768px 以下分成三行：品牌、圖示（一排）、連結，內容有品牌字、© 年份、About、Projects、Journal、Contact 連結，以及社群圖示（X、YouTube、Facebook、Instagram、GitHub、LinkedIn、Email），還沒有網址的帳號只顯示圖示、不是連結。目前頁有金色底線，滑鼠或鍵盤移到其他連結時，底線滑過去（`--duration-base`）。連結和社群帳號讀 `HOME_FOOTER`。
 - 這一頁沒有欄位，所以編輯時不開面板，右下角是 `SidePanel` 的工具列（`variant="bar"`），高 40px：把手、狀態燈和文字、預覽、英文翻譯、儲存，按鈕都是 32px 的圖示，名稱放在提示裡。工具列可以從把手或空白處拖到任何位置，也可以聚焦把手用方向鍵移動，不會超出畫面，位置記在 `localStorage`。狀態燈：已儲存綠色、未儲存和儲存中金色、失敗紅色，換狀態時彈一下，平常有一圈擴散的光，越需要注意的狀態越快。登出不是編輯動作，是最右邊分隔線後面的一顆按鈕。
 - 英文內文是空的時，英文版顯示中文內文，加 `lang="zh-Hant"`。
 
@@ -108,7 +108,7 @@
 | `codeBlock` | `CodeBlock` | 內容是程式碼。屬性：`language`（預設 `ts`）、`filename` |
 | `imageCard` | `ImageCard` | `src`、`alt`（必填）、`caption`、`frame`（小圖置中留白） |
 | `videoCard` | `VideoPlayer` | `src`、`poster`、`caption`、`loop`。`src` 是影片檔（mp4）或 YouTube 連結，YouTube 用它自己的播放器。編輯器的影片卡片可以直接上傳 mp4（50MB 以內）和封面圖，影片存在 R2 的 `videos/` |
-| `slidesCard` | `Carousel`、`ScrollStack`、`Gallery`、`FeaturedPhotos` | `slides`：`[{ src, alt, caption }]`、`layout`、`collapsed`（圖庫只露出前 5 張）、`title` 和 `text`（作品的名稱和說明）。一組圖，叫「圖組」，有四種排法：`carousel` 輪播（預設）、`stack` 堆疊、`gallery` 圖庫、`work` 作品。在 Journal 文章頁三種都和內文同寬，在專案內頁比內文寬（見「Projects 和案例頁」） |
+| `slidesCard` | `Carousel`、`ScrollStack`、`Gallery`、`FeaturedPhotos` | `slides`：`[{ src, alt, caption }]`、`layout`、`collapsed`（圖庫只露出前 5 張）、`title` 和 `text`（作品的名稱和說明）。一組圖，叫「圖組」，有四種排法：`carousel` 輪播（預設）、`stack` 堆疊、`gallery` 圖庫、`featured` 作品。舊值 `work` 讀成 `featured`。在 Journal 文章頁三種都和內文同寬，在專案內頁比內文寬（見「Projects 和案例頁」） |
 
 - 文字的部分（段落、前言、小標題、引言、清單）沿用 `journal.css` 的 `journal-post__*` 樣式。
 - 圖組在編輯器裡是一張表單：上方選排法，「上傳多張」一次選一批照片，逐張壓縮後上傳並加進清單。換排法不用重新上傳。「從雲端選」從右側打開雲端圖庫，列出 R2 `images/` 裡所有上傳過的照片（`/api/images`，要登入），新的在前：圖組依序勾選多張再一起加入，圖片卡片點一張就換上。上傳的檔名由檔案內容算出，同一個檔案再傳一次會拿到原本的網址，不會另存一份。清單裡的照片用「⠿」拖曳排序，也可以拖進另一個圖組，兩個圖組在同一步改變，復原一次就回到原位。用鍵盤（↑、↓）只能在同一個圖組裡移動。

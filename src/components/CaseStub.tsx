@@ -2,7 +2,7 @@
 import { Link, useParams } from 'react-router'
 import { PROJECT_ITEMS } from '../data/projects.ts'
 import { useLocalePath } from '../i18n'
-import '../styles/work.css'
+import '../styles/projects.css'
 import { DefaultHead } from './DefaultHead.tsx'
 
 export default function CaseStub() {
@@ -21,7 +21,7 @@ export default function CaseStub() {
     : (slug ?? '').replace(/-/g, ' ')
 
   return (
-    <div className="work-page">
+    <div className="projects-page">
       <DefaultHead title={item ? `TEKUEI · ${title}` : 'TEKUEI · Case'} />
       <main className="case-stub">
         <h1>{item ? `${title}` : `Case · ${slug}`}</h1>

@@ -20,7 +20,7 @@ const site = () => ({
     content: { zh: { a: doc('中文') }, en: { a: doc('English') } },
   },
   projects: {
-    meta: { title: 'TEKUEI · Work' },
+    meta: { title: 'TEKUEI · Projects' },
     items: [{ id: 'matsu', title: 'Biennial', tags: ['Web'], thumbImage: { url: '' }, en: { title: 'Matsu' }, draft: false }],
     content: { zh: { matsu: doc('內頁') }, en: {} },
     removed: ['sre'],

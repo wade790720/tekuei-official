@@ -13,7 +13,7 @@ const BAK = '.migrate-bak'
 
 export interface MigrateOutcome {
   changed: boolean
-  action: 'unchanged' | 'renamed' | 'kept-projects' | 'filled-empty-projects'
+  action: 'unchanged' | 'renamed' | 'kept-projects' | 'filled-empty-projects' | 'layouts'
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -32,28 +32,68 @@ function sectionEmpty(value: unknown): boolean {
   return true
 }
 
+/** Nested slidesCard layout `work` becomes `featured`. */
+function mapLayouts(value: unknown): { value: unknown; changed: boolean } {
+  if (Array.isArray(value)) {
+    let changed = false
+    const next = value.map((item) => {
+      const mapped = mapLayouts(item)
+      if (mapped.changed) changed = true
+      return mapped.value
+    })
+    return { value: changed ? next : value, changed }
+  }
+  if (!isRecord(value)) return { value, changed: false }
+  let changed = false
+  const out: Record<string, unknown> = {}
+  for (const [key, child] of Object.entries(value)) {
+    if (key === 'layout' && child === 'work') {
+      out[key] = 'featured'
+      changed = true
+      continue
+    }
+    const mapped = mapLayouts(child)
+    out[key] = mapped.value
+    if (mapped.changed) changed = true
+  }
+  return { value: changed ? out : value, changed }
+}
+
 /** The object data.json should hold. Does not write. */
 export function migrateWorkToProjects(raw: unknown): { data: Record<string, unknown>; outcome: MigrateOutcome } {
   if (!isRecord(raw)) throw new Error('data.json is not an object')
   const hasProjects = Object.hasOwn(raw, 'projects')
   const hasWork = Object.hasOwn(raw, 'work')
-  if (!hasWork) return { data: raw, outcome: { changed: false, action: 'unchanged' } }
 
-  const takeWork = !hasProjects || sectionEmpty(raw.projects)
-  const data: Record<string, unknown> = {}
-  for (const [key, value] of Object.entries(raw)) {
-    if (key === 'work') {
-      if (takeWork) data.projects = value
-      continue
+  let data: Record<string, unknown>
+  let outcome: MigrateOutcome
+  if (!hasWork) {
+    data = raw
+    outcome = { changed: false, action: 'unchanged' }
+  } else {
+    const takeWork = !hasProjects || sectionEmpty(raw.projects)
+    data = {}
+    for (const [key, value] of Object.entries(raw)) {
+      if (key === 'work') {
+        if (takeWork) data.projects = value
+        continue
+      }
+      if (key === 'projects') {
+        data.projects = takeWork ? raw.work : value
+        continue
+      }
+      data[key] = value
     }
-    if (key === 'projects') {
-      data.projects = takeWork ? raw.work : value
-      continue
-    }
-    data[key] = value
+    const action = !hasProjects ? 'renamed' : takeWork ? 'filled-empty-projects' : 'kept-projects'
+    outcome = { changed: true, action }
   }
-  const action = !hasProjects ? 'renamed' : takeWork ? 'filled-empty-projects' : 'kept-projects'
-  return { data, outcome: { changed: true, action } }
+
+  const layouts = mapLayouts(data)
+  if (layouts.changed) {
+    data = layouts.value as Record<string, unknown>
+    if (!outcome.changed) outcome = { changed: true, action: 'layouts' }
+  }
+  return { data, outcome }
 }
 
 /** Replaces only the root key, so the rest of the file stays byte for byte. */

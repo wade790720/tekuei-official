@@ -21,7 +21,7 @@ import { Drawer, DrawerBody, DrawerHeader } from './Drawer.tsx'
 import { Skeleton } from './Skeleton.tsx'
 import { TooltipGroup } from './Tooltip.tsx'
 import { TextField } from './TextField.tsx'
-import { safeHref } from '../lib/richText.ts'
+import { safeHref, slidesLayout } from '../lib/richText.ts'
 import type { Doc } from '../lib/siteData.ts'
 import type { SiteImage } from '../lib/adminApi.ts'
 
@@ -594,7 +594,7 @@ const SLIDE_LAYOUTS: MenuItem[] = [
   { value: 'carousel', label: '輪播' },
   { value: 'stack', label: '堆疊' },
   { value: 'gallery', label: '圖庫' },
-  { value: 'work', label: '作品' },
+  { value: 'featured', label: '作品' },
 ]
 const SLIDE_LAYOUT_LABEL = Object.fromEntries(SLIDE_LAYOUTS.map((x) => [x.value, x.label]))
 
@@ -603,7 +603,7 @@ function CarouselView({ node, updateAttributes, deleteNode, selected, extension,
   const { upload: store, images }: CardOptions = extension.options
   const slides = a.slides ?? []
   const [library, setLibrary] = useState(false)
-  const layout = a.layout || 'carousel'
+  const layout = slidesLayout(a.layout)
   const [busy, setBusy] = useState(-1)
   const [batch, setBatch] = useState('')
   const [err, setErr] = useState('')
@@ -612,6 +612,9 @@ function CarouselView({ node, updateAttributes, deleteNode, selected, extension,
   useEffect(() => {
     latest.current = slides
   })
+  useEffect(() => {
+    if (a.layout === 'work') updateAttributes({ layout: 'featured' })
+  }, [a.layout, updateAttributes])
 
   async function uploadMany(files: File[]) {
     if (!store) return
@@ -712,7 +715,7 @@ function CarouselView({ node, updateAttributes, deleteNode, selected, extension,
         </>
       }
     >
-      {layout === 'work' ? (
+      {layout === 'featured' ? (
         <>
           <CardField label="作品名" value={a.title} onChange={(title) => updateAttributes({ title })} placeholder="作品名" />
           <CardField label="創作者和說明" value={a.text} onChange={(text) => updateAttributes({ text })} placeholder="創作者和說明（選填）" />

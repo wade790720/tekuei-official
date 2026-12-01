@@ -1,4 +1,4 @@
-import matsuCover from '../assets/work/matsu-biennial-cover.jpg'
+import matsuCover from '../assets/projects/matsu-biennial-cover.jpg'
 import type { ProjectItem } from '../lib/siteData.ts'
 
 const CODE_COVERS: Record<string, { url: string; replaces: string }> = {

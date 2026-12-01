@@ -8,7 +8,7 @@ import { FeaturedPhotos } from './FeaturedPhotos.tsx'
 import { Gallery } from './Gallery.tsx'
 import { ScrollStack } from './ScrollStack.tsx'
 import { VideoPlayer } from './VideoPlayer.tsx'
-import { isBlockType, safeHref } from '../lib/richText.ts'
+import { isBlockType, safeHref, slidesLayout } from '../lib/richText.ts'
 import { useLocalePath } from '../i18n'
 import type { BlockType } from '../lib/richText.ts'
 import type { Doc } from '../lib/siteData.ts'
@@ -133,9 +133,10 @@ function Node({ node }: { node: Doc }) {
     case 'slidesCard': {
       const slides = slidesOf(a.slides)
       if (!slides.length) return null
-      if (a.layout === 'work') return <FeaturedPhotos title={str(a.title)} text={str(a.text)} photos={slides} />
-      if (a.layout === 'gallery') return <Gallery photos={slides} limit={a.collapsed ? 5 : undefined} />
-      if (a.layout === 'stack') {
+      const layout = slidesLayout(a.layout)
+      if (layout === 'featured') return <FeaturedPhotos title={str(a.title)} text={str(a.text)} photos={slides} />
+      if (layout === 'gallery') return <Gallery photos={slides} limit={a.collapsed ? 5 : undefined} />
+      if (layout === 'stack') {
         return (
           <ScrollStack className="post-stack" rail={false}>
             {slides.map((s, i) => (

@@ -18,6 +18,12 @@ export const BLOCK_TYPES = [
 export type BlockType = (typeof BLOCK_TYPES)[number]
 export const isBlockType = (t: string | undefined): t is BlockType => BLOCK_TYPES.some((b) => b === t)
 
+/** Canonical slidesCard layout. Stored `work` (old name) reads as `featured`. */
+export function slidesLayout(layout: unknown): string {
+  if (layout === 'work' || layout === 'featured') return 'featured'
+  return typeof layout === 'string' && layout ? layout : 'carousel'
+}
+
 const text = (t: string | undefined): Doc[] => (t ? [{ type: 'text', text: t }] : [])
 
 /** @param blocks old block list */

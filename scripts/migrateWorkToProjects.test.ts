@@ -10,14 +10,14 @@ import { migrateDataFile, migrateLocalR2, migrateWorkToProjects } from './migrat
 
 const doc = { layout: 'work', text: 'still work' }
 
-test('work becomes projects, and a layout named work inside a page stays', () => {
+test('work becomes projects, and a layout named work inside a page becomes featured', () => {
   const raw = { about: { title: 'About' }, work: { items: [{ id: 'a' }], content: { zh: { a: doc } } }, cases: {} }
   const { data, outcome } = migrateWorkToProjects(raw)
   assert.equal(outcome.action, 'renamed')
   assert.equal('work' in data, false)
-  assert.deepEqual(data.projects, raw.work)
   assert.deepEqual(data.about, raw.about)
-  assert.equal((data.projects as { content: { zh: { a: { layout: string } } } }).content.zh.a.layout, 'work')
+  assert.equal((data.projects as { content: { zh: { a: { layout: string } } } }).content.zh.a.layout, 'featured')
+  assert.equal((data.projects as { content: { zh: { a: { text: string } } } }).content.zh.a.text, 'still work')
 })
 
 test('projects alone is left as it is, and a second pass changes nothing', () => {
@@ -27,6 +27,15 @@ test('projects alone is left as it is, and a second pass changes nothing', () =>
   assert.equal(once.data, raw)
   const twice = migrateWorkToProjects(once.data)
   assert.equal(twice.outcome.changed, false)
+})
+
+test('a projects file with layout work only rewrites the layout', () => {
+  const raw = { projects: { content: { zh: { a: { layout: 'work' } } } } }
+  const once = migrateWorkToProjects(raw)
+  assert.deepEqual(once.outcome, { changed: true, action: 'layouts' })
+  assert.equal((once.data.projects as { content: { zh: { a: { layout: string } } } }).content.zh.a.layout, 'featured')
+  const twice = migrateWorkToProjects(once.data)
+  assert.deepEqual(twice.outcome, { changed: false, action: 'unchanged' })
 })
 
 test('when both keys exist, projects wins unless it has no cards and no pages', () => {
@@ -58,7 +67,7 @@ test('anything but an object is refused', () => {
   assert.throws(() => migrateWorkToProjects(null))
 })
 
-test('a file is renamed in place, a second run does not write, and a nested work key stays', () => {
+test('a file is renamed in place, a second run does not write, and nested layout work becomes featured', () => {
   const dir = mkdtempSync(join(tmpdir(), 'migrate-projects-'))
   const path = join(dir, 'data.json')
   const original = '{\n  "work": {\n    "items": [{ "id": "a", "note": "work" }],\n    "content": { "zh": { "a": { "layout": "work" } } }\n  }\n}\n'
@@ -67,7 +76,8 @@ test('a file is renamed in place, a second run does not write, and a nested work
   assert.equal(once.action, 'renamed')
   const written = readFileSync(path, 'utf8')
   assert.equal(written.includes('"work":'), false)
-  assert.equal(written.includes('"layout": "work"'), true)
+  assert.equal(written.includes('"layout": "work"'), false)
+  assert.equal(written.includes('"layout": "featured"'), true)
   assert.equal(written.includes('"note": "work"'), true)
   assert.equal(existsSync(path + '.migrate-tmp'), false)
   assert.equal(existsSync(path + '.migrate-bak'), false)

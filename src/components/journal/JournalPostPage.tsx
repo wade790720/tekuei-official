@@ -16,7 +16,6 @@ import { getAdjacentPosts, getJournalPost, JOURNAL_POST_LABELS, postTags } from 
 import type { ReadableJournal, ReadablePost } from '../../data/journal.ts'
 import type { Body } from '../../lib/siteData.ts'
 import { useLang, useLocalePath } from '../../i18n'
-import '../../styles/work.css'
 import '../../styles/journal.css'
 import { DefaultHead } from '../DefaultHead.tsx'
 import { PageHead } from '../PageHead.tsx'
