@@ -147,7 +147,11 @@ export function mountGrainHaze(canvas: HTMLCanvasElement, opts: { autoStart?: bo
   const ro = new ResizeObserver(resize)
   ro.observe(canvas)
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => ro.disconnect()
+  // Without a GPU the shader runs on the CPU and every frame holds up the main thread, so the haze stays still.
+  const info = gl.getExtension('WEBGL_debug_renderer_info')
+  const renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER))
+  const software = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)
+  if (software || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return () => ro.disconnect()
 
   let raf = 0
   let last = 0
