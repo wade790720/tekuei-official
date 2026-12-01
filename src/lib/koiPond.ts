@@ -163,6 +163,17 @@ function isMark(id: number, s: number, vn: number, across: number) {
   return 0.45 * noise(s * 4.6, vn * 7, id * 13) + 0.55 * steps + band > 0.6
 }
 
+// A box around that fin: [first u, last u, largest a]. The fin is never wider than half * breadth.
+function finBox(rootU: number, tipU: number, tipA: number, breadth: number) {
+  const dx = tipU - rootU
+  const half = (Math.hypot(dx, tipA) || 1) / 2
+  const ex = dx / (half * 2)
+  const ey = tipA / (half * 2)
+  const wide = half * breadth
+  const du = Math.hypot(half * ex, wide * ey)
+  return [rootU + dx / 2 - du, rootU + dx / 2 + du, tipA / 2 + Math.hypot(half * ey, wide * ex)]
+}
+
 // Is (u along, a across) inside a paddle-shaped fin from its root on the spine to its tip?
 // Returns 0 at the root to 1 at the tip, or -1 for a miss.
 function inFin(u: number, a: number, rootU: number, tipU: number, tipA: number, breadth: number) {
@@ -618,6 +629,13 @@ export function mountKoiPond(
   let finTip = [0, 0] // left, right
   let finSwing = [0, 0]
   const hit = { fin: false, shade: 0, mark: false, dist: 0 }
+  // sample() leaves each segment's squared distance here; rasterKoi keeps the close ones for the subsamples.
+  const segD2 = new Float64Array(NODES - 1)
+  const allSegs = Uint8Array.from({ length: NODES - 1 }, (_, i) => i)
+  const nearSegs = new Uint8Array(NODES - 1)
+  // How far from each segment the current koi can reach: left side, then right side.
+  const ext = new Float64Array((NODES - 1) * 2)
+  const extSub2 = new Float64Array(NODES - 1) // the wider side plus a subsample's offset, squared
 
   function put(c: number, r: number, alpha: number, colour: number) {
     if (c < 0 || r < 0 || c >= cols || r >= rows) return
@@ -629,7 +647,8 @@ export function mountKoiPond(
 
   // Is the point on the current koi? Body coordinates: s along the spine, a across it.
   // detail = false only answers "is this point on the koi": shade and mark are not worked out.
-  function sample(px: number, py: number, detail = true) {
+  // segs, count: the spine segments to look at.
+  function sample(px: number, py: number, detail = true, segs = allSegs, count = NODES - 1) {
     if (!cur) return false
     const L = cur.length
     let best = Infinity
@@ -638,7 +657,9 @@ export function mountKoiPond(
     let tx = 1
     let ty = 0
     let over = 0
-    for (let n = 0; n < NODES - 1; n++) {
+    let seg = 0
+    for (let j = 0; j < count; j++) {
+      const n = segs[j]
       const ax = spine[n * 2]
       const ay = spine[n * 2 + 1]
       const sx = spine[(n + 1) * 2] - ax
@@ -647,8 +668,10 @@ export function mountKoiPond(
       const raw = ((px - ax) * sx + (py - ay) * sy) / len2
       const u = clamp(raw, 0, 1)
       const d2 = (px - ax - sx * u) ** 2 + (py - ay - sy * u) ** 2
+      segD2[n] = d2
       if (d2 >= best) continue
       best = d2
+      seg = n
       const len = Math.sqrt(len2)
       s = (arc[n] + u * len) / arcTotal
       sign = sx * (py - ay) - sy * (px - ax) >= 0 ? 1 : -1
@@ -660,6 +683,8 @@ export function mountKoiPond(
     hit.dist = a
     // Nothing behind the tail tip: the round end of the spine would blunt the fork.
     if (over > L * 0.008) return false
+    const side = sign > 0 ? 1 : 0
+    if (a > ext[side * (NODES - 1) + seg]) return false
 
     const w = halfWidth(s) * GIRTH * L
     if (a <= w) {
@@ -689,9 +714,9 @@ export function mountKoiPond(
         hit.mark = t < 0.2
         return true
       }
+      return false // the pelvic fin ends at 0.56 of the length, before the tail starts
     }
 
-    const side = sign > 0 ? 1 : 0
     const u = s * L
     let ft = inFin(u, a, (L * (PECTORAL[0] + PECTORAL[1])) / 2, L * (PECTORAL[2] + finSwing[side]), finTip[side], FIN_BREADTH)
     if (ft < 0)
@@ -744,6 +769,25 @@ export function mountKoiPond(
     finTip = [reachOut * (1 + 0.12 * paddle[0]) * (1 + bank), reachOut * (1 + 0.12 * paddle[1]) * (1 - bank)]
     finSwing = [0.025 * paddle[0], 0.025 * paddle[1]]
 
+    // The same fins sample() tests, boxed, so points that cannot be on the koi are dropped early.
+    for (let side = 0; side < 2; side++) {
+      const fins = [
+        finBox((L * (PECTORAL[0] + PECTORAL[1])) / 2, L * (PECTORAL[2] + finSwing[side]), finTip[side], FIN_BREADTH),
+        finBox((L * (PELVIC[0] + PELVIC[1])) / 2, L * (PELVIC[2] + finSwing[side] * 0.4), L * PELVIC[3] * (finTip[side] / (L * PECTORAL[3])), FIN_BREADTH),
+      ]
+      for (let i = 0; i < NODES - 1; i++) {
+        const s0 = arc[i] / arcTotal
+        const s1 = arc[i + 1] / arcTotal
+        // halfWidth() peaks at 0.087 and stays under 0.024 on the stalk; a tail lobe spreads 0.014 + TAIL[1].
+        let e = (s0 < 0.66 ? 0.087 : 0.024) * GIRTH * L
+        if (s1 > TAIL[0]) e = Math.max(e, (0.014 + TAIL[1]) * L)
+        for (const [u0, u1, a1] of fins) if (s1 * L >= u0 && s0 * L <= u1) e = Math.max(e, a1)
+        e += L * 0.002 // rounding slack
+        ext[side * (NODES - 1) + i] = e
+        extSub2[i] = side ? Math.max(extSub2[i], (e + 0.36 * cell) ** 2) : (e + 0.36 * cell) ** 2
+      }
+    }
+
     let minX = Infinity
     let minY = Infinity
     let maxX = -Infinity
@@ -767,8 +811,18 @@ export function mountKoiPond(
         let hits = sample(x + cell / 2, y + cell / 2) ? 1 : 0
         if (!hits && hit.dist > reach + cell) continue // subsamples sit within 0.35 cell of the centre
         let { fin, shade, mark } = hit
+        // A subsample's nearest segment is at most 0.36 cell further from the centre than the centre's own, twice over.
+        const far = (hit.dist + 0.72 * cell) ** 2
+        let near = 0
+        let reachable = hits > 0
+        for (let n = 0; n < NODES - 1; n++)
+          if (segD2[n] <= far) {
+            nearSegs[near++] = n
+            reachable ||= segD2[n] <= extSub2[n]
+          }
+        if (!reachable) continue
         for (let i = 0; i < SUBSAMPLES.length; i += 2)
-          if (sample(x + SUBSAMPLES[i] * cell, y + SUBSAMPLES[i + 1] * cell, !hits)) {
+          if (sample(x + SUBSAMPLES[i] * cell, y + SUBSAMPLES[i + 1] * cell, !hits, nearSegs, near)) {
             if (!hits) ({ fin, shade, mark } = hit)
             hits++
           }
