@@ -101,7 +101,7 @@ node scripts/checkPages.ts <網址>  # 每一頁的狀態碼、head、草稿
 
 - 不要 commit `.env.local`、`.dev.vars` 或任何金鑰。
 - 不要直接 push 到 `main`。沒有被要求時，不要 commit 或 push。
-- 不要改 `functions/_middleware.ts`（CORS）和 admin 驗證（`functions/api/admin/`、`ADMIN_SECRET`），除非任務就是這件事。
+- 不要改 admin 驗證（`functions/api/admin/`、`ADMIN_SECRET`），除非任務就是這件事。
 - 不要把測試或 prototype 檔案放進 `public/`。`public/` 會整包進到 `build/client/`。暫存檔放 repo 外。
 - 不要刪除或覆寫 `src/data/data.json`。它是 R2 的 fallback 內容。
 
