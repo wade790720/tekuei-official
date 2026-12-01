@@ -90,7 +90,7 @@ export const LAB_LABELS: Record<Lang, Record<'category' | 'year' | 'credit' | 'h
   en: { category: 'LABS', year: 'Year', credit: 'Based on', home: 'Home', crumbs: 'Breadcrumb', preview: 'Live preview', showPreview: 'Show Preview', copyPrompt: 'Copy Prompt', copied: 'Copied', about: 'About', more: 'More Labs' },
 }
 
-/** Work list fields of each lab, without media. */
+/** Projects list fields of each lab, without media. */
 export function labLinks(lang: Lang) {
   return LABS.map((x) => ({
     id: x.id,

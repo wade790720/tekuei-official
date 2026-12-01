@@ -11,7 +11,6 @@ import { PageHead } from '../PageHead.tsx'
 import { blogLd } from '../../lib/seo.ts'
 import type { ReadableJournal, ReadablePost } from '../../data/journal.ts'
 import type { JournalPost } from '../../lib/siteData.ts'
-import '../../styles/work.css'
 import '../../styles/journal.css'
 
 const JournalListEditPanel = lazy(() => import('./JournalEditPanel.tsx').then((m) => ({ default: m.JournalListEditPanel })))

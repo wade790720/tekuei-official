@@ -310,11 +310,11 @@
   },
   "projects": {
     "meta": {
-      "title": "TEKUEI · Work"
+      "title": "TEKUEI · Projects"
     },
     "header": {
-      "pre": "S E L E C T E D   W O R K",
-      "title": "Work",
+      "pre": "P R O J E C T S",
+      "title": "Projects",
       "countSuffix": "Projects"
     },
     "footer": {

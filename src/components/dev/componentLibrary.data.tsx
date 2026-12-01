@@ -450,7 +450,7 @@ export const GROUPS: ComponentGroup[] = [
               ['count', 'number', '—', '按鈕上的篇數，只在按鈕時能傳'],
               ['selected', 'boolean', 'false', '目前選取的標籤，框線變金色，只在按鈕時能傳'],
               ['onClick', '() => void', '—', '有這個 prop 就變成按鈕'],
-              ['variant', "'plain' | 'outline'", "'plain'", '只在文字標籤時能傳。outline 是有框線的膠囊，用在 Work 的卡片，滑過卡片時框線變金色'],
+              ['variant', "'plain' | 'outline'", "'plain'", '只在文字標籤時能傳。outline 是有框線的膠囊，用在 Projects 的卡片，滑過卡片時框線變金色'],
             ],
           },
           {
@@ -474,7 +474,7 @@ export const GROUPS: ComponentGroup[] = [
             id: 'outline',
             title: '外框',
             demo: 'tag-outline',
-            description: 'Work 卡片上的標籤，有框線和淡底色',
+            description: 'Projects 卡片上的標籤，有框線和淡底色',
             code: '<TagList tags={item.tags} variant="outline" />',
           },
         ],
@@ -657,7 +657,7 @@ export const GROUPS: ComponentGroup[] = [
             demo: 'breadcrumbs-levels',
             code: `<Breadcrumbs label="導覽路徑">
   <BreadcrumbsItem href="/">首頁</BreadcrumbsItem>
-  <BreadcrumbsItem>Work</BreadcrumbsItem>
+  <BreadcrumbsItem>Projects</BreadcrumbsItem>
 </Breadcrumbs>`,
           },
           {

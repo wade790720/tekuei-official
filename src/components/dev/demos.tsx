@@ -29,7 +29,7 @@ import { blocksToDoc } from '../../lib/richText.ts'
 import { mountGlyphField } from '../../lib/glyphField.ts'
 import { mountGrainHaze } from '../../lib/grainHaze.ts'
 import { mountMeasureLines } from '../../lib/measureLines.ts'
-import '../../styles/work.css'
+import '../../styles/projects.css'
 import { mountKoiPond } from '../../lib/koiPond.ts'
 import { mountShatterImage } from '../../labs/shatter-footer/shatterImage.ts'
 import { playWaterRipple } from '../../lib/waterRipple.ts'
@@ -161,7 +161,7 @@ function MeasureDemo() {
   }, [])
   return (
     <div style={{ position: 'relative', zIndex: 0, width: '100%', padding: 'var(--space-12) 0' }}>
-      <canvas ref={canvas} className="work-page-header__measure" aria-hidden />
+      <canvas ref={canvas} className="projects-page-header__measure" aria-hidden />
       <div ref={block} style={{ margin: '0 var(--space-12)', fontFamily: 'var(--font-serif)', fontSize: 'var(--type-h1)' }}>
         Projects
       </div>
@@ -440,12 +440,12 @@ const DEMOS: Record<string, ComponentType> = {
   ),
   'breadcrumbs-levels': () => (
     <div style={{ display: 'grid', gap: 16 }}>
-      {[['Work'], ['Work', 'Matsu Biennial'], ['Work', 'Matsu Biennial', '展場']].map((levels) => (
+      {[['Projects'], ['Projects', 'Matsu Biennial'], ['Projects', 'Matsu Biennial', '展場']].map((levels) => (
         <Breadcrumbs key={levels.join()} label="導覽路徑">
           <BreadcrumbsItem href="/">首頁</BreadcrumbsItem>
           {levels.map((l, i) =>
             i < levels.length - 1 ? (
-              <BreadcrumbsItem key={l} href="/work">
+              <BreadcrumbsItem key={l} href="/projects">
                 {l}
               </BreadcrumbsItem>
             ) : (

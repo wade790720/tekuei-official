@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import '../styles/tag.css'
 
 /**
- * Without onClick a tag is plain text, as on a list row; variant outline is a framed pill, as on the Work cards.
+ * Without onClick a tag is plain text, as on a list row; variant outline is a framed pill, as on the Projects cards.
  * With onClick it is a toggle pill for a filter bar: aria-pressed shows the choice, count shows how many posts.
  */
 export type TagProps = { children: ReactNode } & (

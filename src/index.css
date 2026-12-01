@@ -124,7 +124,7 @@ h1[tabindex="-1"]:focus {
   font-size: var(--type-small);
 }
 
-:is(.journal-page, .work-page) .fade-in {
+:is(.journal-page, .projects-page) .fade-in {
   opacity: 0;
   transform: translateY(8px);
   filter: blur(8px);
@@ -135,14 +135,14 @@ h1[tabindex="-1"]:focus {
   transition-delay: calc(var(--i, 0) * 80ms);
 }
 
-:is(.journal-page, .work-page) .fade-in.is-visible {
+:is(.journal-page, .projects-page) .fade-in.is-visible {
   opacity: 1;
   transform: none;
   filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(.journal-page, .work-page) .fade-in {
+  :is(.journal-page, .projects-page) .fade-in {
     opacity: 1;
     transform: none;
     filter: none;

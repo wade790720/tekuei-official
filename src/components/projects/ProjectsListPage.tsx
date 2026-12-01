@@ -12,7 +12,7 @@ import { useLang, useLocalePath } from '../../i18n'
 import { mountMeasureLines } from '../../lib/measureLines.ts'
 import type { ProjectListData } from '../../lib/pageData.ts'
 import type { ProjectType, ProjectItem } from '../../lib/siteData.ts'
-import '../../styles/work.css'
+import '../../styles/projects.css'
 
 const ProjectsListEditPanel = lazy(() => import('./ProjectsEditPanel.tsx').then((m) => ({ default: m.ProjectsListEditPanel })))
 
@@ -23,7 +23,7 @@ function ThumbGraphic({ thumbSvg }: { thumbSvg?: string }) {
     viewBox: '0 0 120 120',
     fill: 'none',
     xmlns: 'http://www.w3.org/2000/svg',
-    className: 'work-thumb-mark',
+    className: 'projects-thumb-mark',
   }
 
   if (thumbSvg === 'lustre') {
@@ -75,16 +75,16 @@ type CardItem = Omit<ProjectItem, 'type' | 'caseHref' | 'thumbImage'> & {
   thumbImage?: { url?: string; video?: string }
 }
 
-function WorkCard({ item, total }: { item: CardItem; total: string }) {
+function ProjectCard({ item, total }: { item: CardItem; total: string }) {
   const reduceMotion = useReduceMotion()
   const localePath = useLocalePath()
   return (
-    <article className="work-card fade-in">
-      <Link className="work-card__link" to={localePath(item.caseHref)}>
-        <div className="work-card__media" style={!item.thumbImage?.url ? { background: item.thumbBg } : undefined}>
+    <article className="projects-card fade-in">
+      <Link className="projects-card__link" to={localePath(item.caseHref)}>
+        <div className="projects-card__media" style={!item.thumbImage?.url ? { background: item.thumbBg } : undefined}>
           {item.thumbImage?.video && !reduceMotion ? (
             <video
-              className="work-card__photo"
+              className="projects-card__photo"
               src={item.thumbImage.video}
               poster={item.thumbImage.url}
               autoPlay
@@ -94,17 +94,17 @@ function WorkCard({ item, total }: { item: CardItem; total: string }) {
               aria-hidden
             />
           ) : item.thumbImage?.url ? (
-            <img className="work-card__photo" src={item.thumbImage.url} alt="" />
+            <img className="projects-card__photo" src={item.thumbImage.url} alt="" />
           ) : (
             <ThumbGraphic thumbSvg={item.thumbSvg} />
           )}
         </div>
-        <div className="work-card__num">
+        <div className="projects-card__num">
           {item.num}/{total}
         </div>
-        <div className="work-card__info">
-          <div className="work-card__client">{[item.draft && PROJECT_LABELS.zh.draft, item.client].filter(Boolean).join(' · ')}</div>
-          <h3 className="work-card__title">{projectTitle(item)}</h3>
+        <div className="projects-card__info">
+          <div className="projects-card__client">{[item.draft && PROJECT_LABELS.zh.draft, item.client].filter(Boolean).join(' · ')}</div>
+          <h3 className="projects-card__title">{projectTitle(item)}</h3>
         </div>
       </Link>
     </article>
@@ -143,7 +143,7 @@ export default function ProjectsListPage({ projects }: { projects: ProjectListDa
   }, [])
 
   return (
-    <div className="work-page">
+    <div className="projects-page">
       <PageHead
         title={page.title}
         description={page.description}
@@ -154,9 +154,9 @@ export default function ProjectsListPage({ projects }: { projects: ProjectListDa
           lang,
         )}
       />
-      <header className="work-page-header">
-        <canvas className="work-page-header__measure" ref={measure} aria-hidden />
-        <div className="work-page-header-inner" ref={block}>
+      <header className="projects-page-header">
+        <canvas className="projects-page-header__measure" ref={measure} aria-hidden />
+        <div className="projects-page-header-inner" ref={block}>
           <div>
             <div className="pre fade-in">{page.pre}</div>
             <h1 className="fade-in" style={{ '--i': 1 }}>{page.heading}</h1>
@@ -167,18 +167,18 @@ export default function ProjectsListPage({ projects }: { projects: ProjectListDa
         </div>
       </header>
 
-      <div className="work-list">
+      <div className="projects-list">
         {sections.map((section) => (
-          <section key={section.id} aria-labelledby={`work-section-${section.id}`}>
-            <div className="work-section__head fade-in">
-              <h2 className="work-section__title" id={`work-section-${section.id}`}>
+          <section key={section.id} aria-labelledby={`projects-section-${section.id}`}>
+            <div className="projects-section__head fade-in">
+              <h2 className="projects-section__title" id={`projects-section-${section.id}`}>
                 {section[lang]}
               </h2>
-              <span className="work-section__count">{pad(section.items.length)}</span>
+              <span className="projects-section__count">{pad(section.items.length)}</span>
             </div>
-            <div className="work-grid">
+            <div className="projects-grid">
               {section.items.map((item) => (
-                <WorkCard key={item.id} item={item} total={total} />
+                <ProjectCard key={item.id} item={item} total={total} />
               ))}
             </div>
           </section>
