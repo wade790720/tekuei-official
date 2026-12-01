@@ -41,7 +41,7 @@ Wade 寫了十年程式，也做了兩年策展，網站要讓人看得出他會
 
 ```sh
 npm ci
-cp .dev.vars.example .dev.vars   # 填入本機用的 6 位數 ADMIN_SECRET
+cp .dev.vars.example .dev.vars   # 填入本機用的 ADMIN_SECRET 和 SESSION_SECRET
 npm run seed                     # 把 src/data/data.json 放進本機的 R2
 npm run dev                      # http://localhost:5173
 ```
@@ -103,7 +103,7 @@ node scripts/checkPages.ts <網址>       # 每一頁的中英文網址：狀態
 | 正式站 tekuei.com | `main` | `tekuei-official` | `tekuei-cms` |
 | 測試站 | 任何分支，手動部署 | `tekuei-next` | `tekuei-cms-next` |
 
-`main` 一有變動，Workers Builds 就執行 `npm run build` 和 `npx wrangler deploy`，部署到正式站。正式站的管理密碼用 `npx wrangler secret put ADMIN_SECRET --name tekuei-official` 設定。
+`main` 一有變動，Workers Builds 就執行 `npm run build` 和 `npx wrangler deploy`，部署到正式站。正式站的管理密碼用 `npx wrangler secret put ADMIN_SECRET --name tekuei-official` 設定，簽登入 token 的隨機金鑰用同樣的指令設成 `SESSION_SECRET`（至少 32 個字元），沒有它就不能登入。
 
 舊的 Pages 專案 tekuei-official 已暫停自動部署，暫時留著回復用。要回到 Pages 時：先切斷正式 Worker 的 Builds 與 Git 連結，再從 Worker 移除 `tekuei.com`（和 `www`）的 Custom domain，確認 DNS 裡對應記錄也沒了，然後在 Pages 加回網域並照畫面建 CNAME。最後才 revert 合進 `main` 的遷移 PR，並恢復 Pages 自動部署。順序反過來會讓 Pages 部署新的 `functions/api/data.ts`。確定不再需要回復後刪掉 Pages 專案。
 
@@ -114,14 +114,14 @@ npm run build:next
 npx wrangler deploy
 ```
 
-`build:next` 把 `wrangler.jsonc` 的 `env.next` 寫進 `build/server/wrangler.json`，`wrangler deploy` 讀這個檔案，所以不要再加 `--env next`。管理密碼用 `npx wrangler secret put ADMIN_SECRET --name tekuei-next` 設定，必須是 6 位數字。
+`build:next` 把 `wrangler.jsonc` 的 `env.next` 寫進 `build/server/wrangler.json`，`wrangler deploy` 讀這個檔案，所以不要再加 `--env next`。測試站的 `ADMIN_SECRET` 和 `SESSION_SECRET` 把名稱換成 `tekuei-next` 設定。
 
 ### 登入疑難排解
 
 | 狀況 | 處理 |
 | --- | --- |
-| 本機密碼錯誤 | 確認 `.dev.vars` 的 `ADMIN_SECRET`，改完要重新啟動 `npm run dev` |
-| 線上密碼錯誤 | 確認那個 Worker 設了 `ADMIN_SECRET` |
+| 本機密碼錯誤 | 確認 `.dev.vars` 的 `ADMIN_SECRET` 和 `SESSION_SECRET`，改完要重新啟動 `npm run dev` |
+| 線上密碼錯誤 | 確認那個 Worker 設了 `ADMIN_SECRET` 和 `SESSION_SECRET` |
 | 顯示「錯太多次」或「網站暫時鎖住」 | 15 分鐘內密碼錯 5 次，全站暫時鎖住，等 15 分鐘再試 |
 
 ## 架構
