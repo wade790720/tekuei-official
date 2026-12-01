@@ -75,6 +75,25 @@ figcaption {
   text-wrap: pretty;
 }
 
+/* WebKit's pretty evens out every line, not just the last few, so narrow columns end lines far from the edge. */
+@media (max-width: 768px) {
+  p,
+  li,
+  blockquote,
+  figcaption {
+    text-wrap: wrap;
+  }
+
+  .journal-post__body :is(p, li):lang(zh) {
+    text-align: justify;
+  }
+}
+
+/* ScrollClasses focuses the new page's h1 so screen readers announce it; it is not a control, so no focus ring. */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
 #root {
   width: 100%;
   height: 100%;
