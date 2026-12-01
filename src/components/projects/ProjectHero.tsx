@@ -3,17 +3,28 @@ import '../../styles/projectHero.css'
 
 interface ProjectHeroProps {
   cover?: string
+  coverSrcSet?: string
+  coverSizes?: string
   background?: string
   num: string
   title: string
   facts: ProjectFact[]
 }
 
-export function ProjectHero({ cover, background, num, title, facts }: ProjectHeroProps) {
+export function ProjectHero({ cover, coverSrcSet, coverSizes, background, num, title, facts }: ProjectHeroProps) {
   return (
     <header className="project-hero">
       <div className="project-hero__cover fade-in" style={!cover && background ? { background } : undefined} aria-hidden>
-        {cover ? <img src={cover} alt="" /> : null}
+        {cover ? (
+          <img
+            src={cover}
+            srcSet={coverSrcSet}
+            sizes={coverSizes ?? '100vw'}
+            alt=""
+            fetchPriority="high"
+            decoding="sync"
+          />
+        ) : null}
       </div>
       <div className="project-hero__num fade-in" style={{ '--i': 1 }}>
         {num}

@@ -9,7 +9,7 @@ import { Catalogue } from './Catalogue.tsx'
 import { ProjectHero } from './ProjectHero.tsx'
 import { useAdmin } from '../../context/admin.ts'
 import { useProjects } from '../../context/projects.ts'
-import { projectCover } from '../../data/projectsMedia.ts'
+import { projectCover, projectCoverPicture } from '../../data/projectsMedia.ts'
 import { adjacentProjects, PROJECT_PAGE_LABELS, PROJECT_SECTIONS, projectBody, projectFacts, projectNumber, projectTitle, projectType } from '../../data/projects.ts'
 import { projectInEnglish, projectPageHref } from '../../lib/projectHref.ts'
 import { useProjectContent } from '../../hooks/useProjectContent.ts'
@@ -67,6 +67,7 @@ export default function ProjectPage({ projects, pages }: { projects: ProjectData
   const images = () => listSiteImages(admin.getToken())
   const saved = projectType(item) === 'side' ? <RichText doc={doc} /> : <Catalogue doc={doc} />
   const cover = projectCover(item)
+  const coverPicture = projectCoverPicture(item)
   const adjacent = adjacentProjects(content.items, slug, pages)
   const near = (x: ProjectItem | null) => x && { href: localePath(projectPageHref(x)), title: projectTitle(x), image: projectCover(x), kicker: `${t.num} ${projectNumber(content.items, x.id)}`, meta: x.client }
   const link = safeHref(item.link)
@@ -84,7 +85,16 @@ export default function ProjectPage({ projects, pages }: { projects: ProjectData
         english={english}
       />
       <main>
-        {cover ? <ProjectHero cover={cover} num={`${t.num} ${projectNumber(content.items, slug)}`} title={title} facts={projectFacts(item, lang)} /> : null}
+        {cover ? (
+          <ProjectHero
+            cover={cover}
+            coverSrcSet={coverPicture?.srcSet}
+            coverSizes={coverPicture ? '100vw' : undefined}
+            num={`${t.num} ${projectNumber(content.items, slug)}`}
+            title={title}
+            facts={projectFacts(item, lang)}
+          />
+        ) : null}
         <article className={`journal-post project-post${cover ? ' project-post--cover' : ''}`} lang={untranslated ? 'zh-Hant' : undefined}>
           <header className="journal-post__header">
             {cover ? null : (

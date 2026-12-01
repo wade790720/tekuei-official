@@ -98,7 +98,8 @@ function compile(gl: WebGLRenderingContext, type: number, source: string) {
  * @param {HTMLCanvasElement} canvas  size comes from CSS; it is decoration, give it aria-hidden
  * @returns {() => void} cleanup
  */
-export function mountGrainHaze(canvas: HTMLCanvasElement): () => void {
+export function mountGrainHaze(canvas: HTMLCanvasElement, opts: { autoStart?: boolean } = {}): () => void {
+  const autoStart = opts.autoStart !== false
   const gl = canvas.getContext('webgl', { antialias: false })
   if (!gl) return () => {}
 
@@ -157,17 +158,40 @@ export function mountGrainHaze(canvas: HTMLCanvasElement): () => void {
     last = now
     draw()
   }
+  const start = () => {
+    raf = requestAnimationFrame(loop)
+  }
   const io = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !onScreen) raf = requestAnimationFrame(loop)
+    if (entry.isIntersecting && !onScreen) start()
     if (!entry.isIntersecting) cancelAnimationFrame(raf)
     onScreen = entry.isIntersecting
   })
   io.observe(canvas)
-  raf = requestAnimationFrame(loop)
+
+  let kick: (() => void) | undefined
+  if (autoStart) start()
+  else {
+    kick = () => {
+      if (!kick) return
+      window.removeEventListener('pointerdown', kick)
+      window.removeEventListener('keydown', kick)
+      window.removeEventListener('scroll', kick)
+      kick = undefined
+      start()
+    }
+    window.addEventListener('pointerdown', kick, { passive: true })
+    window.addEventListener('keydown', kick)
+    window.addEventListener('scroll', kick, { passive: true })
+  }
 
   return () => {
     cancelAnimationFrame(raf)
     io.disconnect()
     ro.disconnect()
+    if (kick) {
+      window.removeEventListener('pointerdown', kick)
+      window.removeEventListener('keydown', kick)
+      window.removeEventListener('scroll', kick)
+    }
   }
 }

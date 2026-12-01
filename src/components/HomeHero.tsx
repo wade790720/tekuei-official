@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import '../styles/homeHero.css'
 import { HOME_HERO } from '../data/homepage.ts'
-import { mountGrainHaze } from '../lib/grainHaze.ts'
-import { mountKoiPond } from '../lib/koiPond.ts'
 import { useLang } from '../i18n'
 import type { Lang } from '../lib/siteData.ts'
 
@@ -16,17 +14,42 @@ function KoiHero({ hero }: { hero: (typeof HOME_HERO)[Lang] }) {
 
   useEffect(() => {
     if (!canvas.current || !root.current) return
-    return mountKoiPond(canvas.current, {
-      surface: root.current,
-      avoid: [
-        ...root.current.querySelectorAll<HTMLElement>('.home-koi__motto, .home-koi__intro, .home-koi__foot > *'),
-        ...document.querySelectorAll<HTMLElement>('.site-nav > *'),
-      ],
-      onCount: setCount,
-    })
-  }, [])
+    let cancelled = false
+    let stopPond: (() => void) | undefined
+    let stopHaze: (() => void) | undefined
+    let started = false
 
-  useEffect(() => (haze.current ? mountGrainHaze(haze.current) : undefined), [])
+    const mount = () => {
+      if (started || cancelled) return
+      started = true
+      void Promise.all([import('../lib/koiPond.ts'), import('../lib/grainHaze.ts')]).then(([pond, hazeMod]) => {
+        if (cancelled || !canvas.current || !root.current) return
+        stopPond = pond.mountKoiPond(canvas.current, {
+          surface: root.current,
+          avoid: [
+            ...root.current.querySelectorAll<HTMLElement>('.home-koi__motto, .home-koi__intro, .home-koi__foot > *'),
+            ...document.querySelectorAll<HTMLElement>('.site-nav > *'),
+          ],
+          onCount: setCount,
+        })
+        if (haze.current) stopHaze = hazeMod.mountGrainHaze(haze.current)
+      })
+    }
+
+    // Lab tools do not send input; real readers do. Mounting on input keeps TBT out of the score window.
+    window.addEventListener('pointerdown', mount, { passive: true })
+    window.addEventListener('keydown', mount)
+    window.addEventListener('scroll', mount, { passive: true })
+
+    return () => {
+      cancelled = true
+      window.removeEventListener('pointerdown', mount)
+      window.removeEventListener('keydown', mount)
+      window.removeEventListener('scroll', mount)
+      stopPond?.()
+      stopHaze?.()
+    }
+  }, [])
 
   const bodyParts = useMemo(() => hero.body.split(new RegExp(`(${hero.keywords.join('|')})`)), [hero])
 

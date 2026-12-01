@@ -24,6 +24,11 @@
 }
 
 .howto-checkin-page .fade-in {
+  opacity: 1;
+  transform: none;
+}
+
+html.has-reveal .howto-checkin-page .fade-in:not(.is-visible) {
   opacity: 0;
   transform: translateY(12px);
   transition:
@@ -31,9 +36,12 @@
     transform var(--duration-reveal) var(--ease);
 }
 
-.howto-checkin-page .fade-in.is-visible {
+html.has-reveal .howto-checkin-page .fade-in.is-visible {
   opacity: 1;
   transform: translateY(0);
+  transition:
+    opacity var(--duration-reveal) var(--ease),
+    transform var(--duration-reveal) var(--ease);
 }
 
 
@@ -508,6 +516,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html.has-reveal .howto-checkin-page .fade-in:not(.is-visible),
   .howto-checkin-page .fade-in,
   .howto-checkin-hero__eyebrow,
   .howto-checkin-hero__title,
