@@ -133,9 +133,6 @@ export default function CheckinPage() {
     async function init() {
       const bypass = isCheckinDevBypass()
       if (bypass) {
-        console.info(LOG, 'mode=dev-bypass', {
-          tip: 'Open /checkin · dry-run by default · add ?live=1 to POST Worker · ?liff=1 to force LIFF',
-        })
         if (cancelled) return
         setDevMode(true)
         setUserProfile(CHECKIN_DEV_PROFILE)
@@ -144,7 +141,6 @@ export default function CheckinPage() {
       }
 
       try {
-        console.info(LOG, 'mode=liff')
         const liff = await loadLiffSdk()
         await liff.init({ liffId: CHECKIN_LIFF_ID })
 
@@ -174,7 +170,6 @@ export default function CheckinPage() {
     const result = validateCheckinPhone(phone, countryMeta)
 
     if (!result.ok) {
-      console.warn(LOG, 'invalid phone', { phone, ...result, countryMeta })
       setErrorText(result.reason === 'empty' ? ui.emptyPhone : ui.invalidPhone)
       return
     }
@@ -186,14 +181,6 @@ export default function CheckinPage() {
       phone: result.e164,
     }
 
-    console.info(LOG, 'submit payload', payload)
-    console.info(LOG, 'phone format check', {
-      expectedExample: '+886912345678',
-      actual: payload.phone,
-      country: countryMeta,
-      valid: true,
-    })
-
     setErrorText('')
     setSubmitting(true)
     setLastPayload(payload)
@@ -201,23 +188,19 @@ export default function CheckinPage() {
     try {
       const live = isCheckinLiveSubmit()
       if (devMode && !live) {
-        console.info(LOG, 'dry-run (no Worker). Add ?live=1 or VITE_CHECKIN_LIVE=true to POST.')
         setPhase('success')
         return
       }
 
-      console.info(LOG, 'POST', CHECKIN_WORKER_URL)
       const res = await fetch(CHECKIN_WORKER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
 
-      console.info(LOG, 'response', res.status, res.statusText)
       if (!res.ok) throw new Error(`Server error ${res.status}`)
 
       if (!devMode && window.liff?.closeWindow) {
-        console.info(LOG, 'closing LIFF window')
         window.liff.closeWindow()
         return
       }
@@ -281,15 +264,6 @@ export default function CheckinPage() {
                     setCountryMeta(data)
                     const result = validateCheckinPhone(digitsOnly, data)
                     if (result.ok) setErrorText('')
-                    console.debug(LOG, 'phone change', {
-                      value: digitsOnly,
-                      e164: result.e164,
-                      ok: result.ok,
-                      reason: result.reason,
-                      country: data?.countryCode,
-                      dialCode: data?.dialCode,
-                      name: data?.name,
-                    })
                   }}
                   enableSearch
                   disableSearchIcon

@@ -17,13 +17,25 @@ export interface CacheDeps {
 const KEPT = 'public, max-age=604800'
 const BROWSER = 'X-Page-Cache-Control'
 
+function cacheKeyUrl(requestUrl: string, version: string): URL {
+  const key = new URL(requestUrl)
+  const tag = key.searchParams.get('tag')
+  key.search = ''
+  if (tag !== null) key.searchParams.set('tag', tag)
+  key.searchParams.set('__v', version)
+  return key
+}
+
 /** The page from the data center's cache, or `render()` stored there when the page says it may be cached. */
 export async function cachedPage(request: Request, deps: CacheDeps, render: () => Promise<Response>): Promise<Response> {
   if (request.method !== 'GET') return render()
-  const data = await deps.bucket.head('data.json')
-  const key = new URL(request.url)
-  key.searchParams.set('__v', `${deps.deploy}.${data?.etag ?? 'none'}`)
-  const keyRequest = new Request(key.href)
+  let data: { etag?: string } | null
+  try {
+    data = await deps.bucket.head('data.json')
+  } catch {
+    return render()
+  }
+  const keyRequest = new Request(cacheKeyUrl(request.url, `${deps.deploy}.${data?.etag ?? 'none'}`).href)
 
   const hit = await deps.cache.match(keyRequest)
   if (hit) {

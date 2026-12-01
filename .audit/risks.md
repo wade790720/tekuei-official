@@ -12,7 +12,7 @@
 | 6 | 中低 | `src/data/journal.ts` `differsOnlyIn`、`JournalEditPanel.tsx:35` | 每打一個字都把整個 journal 序列化兩次 | 這次修 |
 | 7 | 低 | `functions/api/data.ts:39` | ETag 全檔共用，兩個分頁改不同區段時，後存的會收到假的 409 | 回報 |
 | 8 | 低 | `src/components/ProjectPage.tsx:103`、`src/lib/projectHref.ts:15` | 專案的外部連結沒有經過 `safeHref`，`javascript:` 會上線 | 這次修 |
-| 9 | 低 | `functions/_middleware.ts:5` | CORS 回應沒有 `Vary: Origin`，`/api/file` 的 immutable 快取會帶著 ACAO | 只回報（middleware） |
+| 9 | 低 | `functions/_middleware.ts:5` | CORS 回應沒有 `Vary: Origin`，`/api/file` 的 immutable 快取會帶著 ACAO | 已修：刪掉 CORS middleware（`VITE_API_BASE` 已不存在） |
 | 10 | 低 | `public/` 沒有 `_headers` | 沒有 `nosniff`、`frame-ancestors`、CSP；sessionStorage 存的是原始密碼 | 回報。CSP 會影響 Google Fonts、YouTube、LIFF，需要另外測 |
 | 11 | 低 | `src/lib/adminAuth.ts:33` | 密碼比對不是 timing-safe，但每次嘗試都先計數，實際無影響 | 只回報（admin） |
 
@@ -24,7 +24,7 @@
 | 13 | 中低 | `src/lib/adminApi.ts` `translateTexts` | 翻譯 API 少回一筆時，譯文會錯位到別的文字上 | 已修：筆數不符時丟出錯誤 |
 | 14 | 中低 | `src/components/journal/JournalEditPanel.tsx:162` | journal 沒有 `posts.en` 時，新增文章會當掉 | 已修：`parseSiteData` 補空清單，有測試 |
 | 15 | 低 | `src/hooks/useCmsSection.ts` | 儲存中途離開編輯模式時，對 null 呼叫 `copyDraft` 會當掉 | 已修 |
-| 16 | 低 | `functions/_middleware.ts` | 沒有 `Access-Control-Expose-Headers: ETag`。跨網域直連時前端讀不到 ETag，每次儲存都會 409。`VITE_API_BASE` 已經刪掉（issue #8），前端一律走同網域，不受影響 | 只回報（middleware） |
+| 16 | 低 | `functions/_middleware.ts` | 沒有 `Access-Control-Expose-Headers: ETag`。跨網域直連時前端讀不到 ETag，每次儲存都會 409。`VITE_API_BASE` 已經刪掉（issue #8），前端一律走同網域，不受影響 | 已修：刪掉 CORS middleware |
 | 17 | 低 | `functions/api/data.ts` PUT | 只檢查 body 是物件，沒有用 `parseSiteData` 驗證區段格式 | 回報 |
 | 18 | 低 | `src/lib/seo.ts` `docHtml` | 和 `RichText` 處理的區塊種類一致，但 SEO 版不輸出底線、刪除線，外部連結沒有 `target`、`rel` | 已修（#11）：刪掉 `docHtml`，伺服器直接用 `RichText` 畫出內文 |
 | 19 | 低 | `src/lib/adminAuth.ts` | 嘗試次數檔的 `fails` 不是數字時，原本會讓鎖定永遠失效，型別化後改為重設成 0 | 型別轉換的副作用，屬於 admin，請確認 |

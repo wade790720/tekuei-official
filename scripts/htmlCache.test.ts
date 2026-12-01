@@ -3,6 +3,7 @@ import { describe, it } from 'node:test'
 import { cachedPage } from '../workers/htmlCache.ts'
 import type { CacheDeps } from '../workers/htmlCache.ts'
 import { fakeR2 } from './fakeR2.ts'
+import type { Bucket } from '../functions/env.d.ts'
 
 function setup(deploy = 'd1') {
   const store = new Map<string, Response>()
@@ -69,9 +70,39 @@ describe('page cache', () => {
     assert.equal(t.store.size, 0)
   })
 
-  it('keeps each URL, query included, apart', async () => {
+  it('stores ?tag= apart and ignores other query params', async () => {
     const t = setup()
     await t.get(t.page(), '/journal?tag=AI')
     assert.equal(await (await t.get(t.page(), '/journal')).text(), 'render 2')
+    assert.equal(await (await t.get(t.page(), '/journal?fbclid=abc')).text(), 'render 2')
+    assert.equal(await (await t.get(t.page(), '/journal?tag=AI&fbclid=xyz')).text(), 'render 1')
+    assert.equal(t.renders(), 2)
+  })
+
+  it('skips the cache and renders when R2 head throws', async () => {
+    const t = setup()
+    const broken: Bucket = {
+      ...t.bucket,
+      head: async () => {
+        throw new Error('R2 unavailable')
+      },
+    }
+    t.deps.bucket = broken
+    const res = await t.get()
+    assert.equal(await res.text(), 'render 1')
+    assert.equal(res.headers.get('X-Page-Cache'), null)
+    assert.equal(t.store.size, 0)
+    assert.equal(t.renders(), 1)
+  })
+
+  it('still caches when data.json is missing', async () => {
+    const t = setup()
+    t.deps.bucket = {
+      ...t.bucket,
+      head: async () => null,
+    }
+    assert.equal((await t.get()).headers.get('X-Page-Cache'), 'miss')
+    assert.equal((await t.get()).headers.get('X-Page-Cache'), 'hit')
+    assert.equal(t.renders(), 1)
   })
 })
