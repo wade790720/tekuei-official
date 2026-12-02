@@ -9,6 +9,7 @@ import '../styles/demoCard.css'
 import '../styles/textDemos.css'
 import '../styles/motionDemos.css'
 import '../styles/visualDemos.css'
+import '../styles/safeTriangleDemo.css'
 
 export interface DemoCardProps {
   /** a key of DEMOS; an unknown key renders nothing */
