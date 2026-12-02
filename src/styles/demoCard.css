@@ -1,3 +1,9 @@
+.demo-card__loading {
+  display: block;
+  height: calc(var(--space-24) * 3);
+  border-radius: inherit;
+}
+
 .demo-card {
   border-radius: calc(var(--radius-lg) + var(--space-1));
 }

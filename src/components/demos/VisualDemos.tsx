@@ -4,7 +4,6 @@ import { Switch } from '../Switch.tsx'
 import { DEMO_LABELS } from '../../data/demos.ts'
 import { useLang } from '../../i18n'
 import cover from '../../assets/projects/matsu-biennial-cover-960.webp'
-import '../../styles/visualDemos.css'
 
 const useLabels = () => DEMO_LABELS[useLang().lang]
 

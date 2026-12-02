@@ -3,7 +3,6 @@ import type { CSSProperties } from 'react'
 import { DemoSlider } from './DemoSlider.tsx'
 import { DEMO_LABELS } from '../../data/demos.ts'
 import { useLang } from '../../i18n'
-import '../../styles/textDemos.css'
 
 const useLabels = () => DEMO_LABELS[useLang().lang]
 

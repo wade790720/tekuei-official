@@ -3,7 +3,6 @@ import type { CSSProperties, ReactNode } from 'react'
 import { Button } from '../Button.tsx'
 import { DEMO_LABELS } from '../../data/demos.ts'
 import { useLang } from '../../i18n'
-import '../../styles/motionDemos.css'
 
 const useLabels = () => DEMO_LABELS[useLang().lang]
 
