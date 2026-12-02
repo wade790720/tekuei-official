@@ -57,6 +57,14 @@ test('a stray tag from the model never reaches the page', () => {
   assert.equal(nodeAt(out, 0, 0).text, 'I write code')
 })
 
+test('a plain-text code block is translated and keeps its line breaks', () => {
+  const prompt = { type: 'doc', content: [{ type: 'codeBlock', attrs: { language: 'text' }, content: [{ type: 'text', text: '核心：a < b\n備註' }] }] }
+  const { doc: out, slots } = docSlots(prompt)
+  assert.deepEqual(slots.map((s) => s.text), ['核心：a &lt; b<br/>備註'])
+  slots[0].set('Core: a &lt; b<br/>Notes')
+  assert.deepEqual(nodeAt(out, 0).content, [{ type: 'text', text: 'Core: a < b\nNotes' }])
+})
+
 test('batches keep order and respect the limit', () => {
   assert.deepEqual(batchTexts(['aaa', 'bb', 'cccc', 'd'], 5), [['aaa', 'bb'], ['cccc', 'd']])
   assert.deepEqual(batchTexts(['a', 'b', 'c'], 5, 2), [['a', 'b'], ['c']])

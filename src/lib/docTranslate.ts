@@ -59,7 +59,15 @@ export function docSlots(doc: Doc): { doc: Doc; slots: Slot[] } {
   }
 
   const walk = (node: Doc) => {
-    if (node.type === 'codeBlock') return
+    if (node.type === 'codeBlock') {
+      const code = (node.content ?? []).map((k) => k.text ?? '').join('')
+      if (node.attrs?.language === 'text')
+        add(escapeText(code).replace(/\n/g, '<br/>'), (t) => {
+          const text = unescapeText(t.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]*>/g, ''))
+          if (text) node.content = [{ type: 'text', text }]
+        })
+      return
+    }
     for (const key of ATTR_TEXT[node.type ?? ''] ?? []) if (node.attrs) addAttr(node.attrs, key)
     if (node.type === 'slidesCard') {
       for (const slide of node.attrs?.slides ?? []) {
