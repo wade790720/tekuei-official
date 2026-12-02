@@ -83,7 +83,7 @@ Token 都在 `src/styles/tokens.css`。底層是兩組 12 階色階：`--gray-1�
 - 例外：Journal 文章的段落和清單照 Editor.js 的間距，行高 1.6，段落之間 12px（`--space-3`）。
 - 需要閱讀的字至少 12px（`--type-caption`）。只有標籤可以用 11px。
 - 一行中文 35–40 字（約 640–720px）。英文在同一欄約 119 個字元，比一般建議的 60–75 長。這是刻意的：文字和圖片同寬優先（見 PAGES.md）。
-- 換行：標題用 `text-wrap: balance`，段落、清單、引言、圖說用 `text-wrap: pretty`，避免最後一行只剩一個字。全站寫在 `src/index.css`。768px 以下段落改回一般換行，文章的中文內文左右對齊（iPhone 的 WebKit 會讓每一行都提早斷，右邊空一大塊）。
+- 換行：標題用 `text-wrap: balance`，段落、清單、引言、圖說用 `text-wrap: pretty`，避免最後一行只剩一個字。全站寫在 `src/index.css`。768px 以下段落改回一般換行，文章的中文段落左右對齊（iPhone 的 WebKit 會讓每一行都提早斷，右邊空一大塊）。清單不對齊：清單多是「職稱：名字」的短行，夾著斷不開的英文名字時，整行的字會被拉散。
 
 ### 字重
 
