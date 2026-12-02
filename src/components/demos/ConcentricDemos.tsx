@@ -1,6 +1,7 @@
-import { useId, useState } from 'react'
+import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Switch } from '../Switch.tsx'
+import { DemoSlider } from './DemoSlider.tsx'
 import { DEMO_LABELS } from '../../data/demos.ts'
 import { useLang } from '../../i18n'
 
@@ -113,32 +114,9 @@ export function ConcentricAdjustDemo() {
       </div>
       <div className="demo-bar demo-bar--sliders">
         {(['outer', 'inner', 'pad'] as const).map((f) => (
-          <Slider key={f} label={t[f]} value={v[f]} min={RANGE[f][0]} max={RANGE[f][1]} onChange={(n) => change(f, n)} />
+          <DemoSlider key={f} label={t[f]} value={v[f]} min={RANGE[f][0]} max={RANGE[f][1]} onChange={(n) => change(f, n)} />
         ))}
       </div>
-    </div>
-  )
-}
-
-function Slider({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
-  const id = useId()
-  return (
-    <div className="demo-slider">
-      <label className="demo-slider__head" htmlFor={id}>
-        <span>{label}</span>
-        <span className="demo-slider__value">{value}px</span>
-      </label>
-      <input
-        id={id}
-        className="demo-slider__input"
-        type="range"
-        min={min}
-        max={max}
-        step={1}
-        value={value}
-        onChange={(e) => onChange(Number(e.target.value))}
-        style={{ '--p': `${((value - min) / (max - min)) * 100}%` } as CSSProperties}
-      />
     </div>
   )
 }
