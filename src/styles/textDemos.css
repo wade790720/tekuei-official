@@ -1,47 +1,70 @@
 .wrap-demo {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-1) 0;
 }
 
 .wrap-demo__side {
   display: grid;
-  gap: var(--space-8);
-  justify-items: center;
-  align-content: start;
-  padding: var(--space-6) var(--space-4) var(--space-12);
-  overflow: hidden;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+}
+
+.wrap-demo__head {
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--space-12) + var(--space-3));
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .wrap-demo__props {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
   margin: 0;
-  font-family: var(--font-label);
-  font-size: var(--type-caption);
+}
+
+.wrap-demo__props div {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.wrap-demo__props dt {
   color: var(--text-tertiary);
 }
 
-.wrap-demo__props code {
-  margin-inline: var(--space-1) var(--space-2);
-  padding: 0 var(--space-1);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  color: var(--text-secondary);
-  font-family: inherit;
+.wrap-demo__props dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.wrap-demo__stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
 }
 
 .wrap-demo__box {
   position: relative;
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-1);
+  align-content: center;
   width: min(var(--w), 100%);
+  height: calc(var(--space-24) * 2 + var(--space-12));
 }
 
 .wrap-demo__box::before,
 .wrap-demo__box::after {
   content: '';
   position: absolute;
-  top: calc(var(--space-6) * -1);
-  bottom: calc(var(--space-6) * -1);
-  border-left: 1px dashed var(--line-strong);
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line-strong);
   opacity: 0;
   transition: opacity var(--duration-fast) var(--ease-touch);
 }
@@ -71,7 +94,7 @@
   margin: 0;
   font-size: var(--type-small);
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
 }
 
 .wrap-demo .is-wrap {
@@ -93,7 +116,19 @@
   padding: var(--space-12) var(--space-6);
 }
 
+.smoothing-demo__col {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  margin: 0;
+}
+
+.smoothing-demo__col code {
+  font-family: inherit;
+}
+
 .smoothing-demo__panel {
+  justify-self: stretch;
   display: grid;
   gap: var(--space-2);
   align-content: start;
@@ -123,73 +158,28 @@
   color: var(--text-secondary);
 }
 
-.tabular-demo {
-  display: grid;
-  gap: var(--space-12);
-  justify-items: center;
-  padding: var(--space-12) var(--space-6);
-}
-
-.tabular-demo__play {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: var(--surface-2);
-  box-shadow: 0 0 0 1px var(--line);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: transform var(--duration-fast) var(--ease-touch);
-}
-
-.tabular-demo__play:active {
-  transform: scale(0.96);
-}
-
-.tabular-demo__play:focus-visible {
-  outline: 1px solid var(--ember);
-  outline-offset: 2px;
-}
-
-.tabular-demo__row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 100%;
-}
-
-.tabular-demo__col {
-  display: grid;
-  gap: var(--space-6);
-  justify-items: center;
-  margin: 0;
-}
-
-.tabular-demo__num {
-  font-family: var(--font-reading);
-  font-size: var(--type-h1);
-  font-weight: var(--weight-light);
-  line-height: 1;
-  color: var(--text-primary);
-  font-variant-numeric: proportional-nums;
-}
-
-.tabular-demo__num.is-tabular {
-  font-variant-numeric: tabular-nums;
-}
-
 @media (max-width: 768px) {
   .wrap-demo,
   .smoothing-demo {
     grid-template-columns: 1fr;
   }
+
+  .wrap-demo__props {
+    row-gap: var(--space-1);
+  }
+
+  .wrap-demo__props .demo-divider {
+    display: none;
+  }
+
+  .wrap-demo__box {
+    height: calc(var(--space-24) * 2);
+  }
 }
 
 @media (forced-colors: active) {
-  .smoothing-demo__panel,
-  .tabular-demo__play {
+  .wrap-demo__head,
+  .smoothing-demo__panel {
     border: 1px solid CanvasText;
   }
 }

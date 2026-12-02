@@ -13,12 +13,10 @@ const VARIANTS: { id: Variant; props: Prop[] }[] = [
   { id: 'fade', props: ['opacity'] },
   { id: 'all', props: ['opacity', 'blur', 'scale'] },
 ]
-const EASINGS = ['spring', 'css'] as const
 
-/** The same copy → check swap three ways. Each icon is its own button; the badges under it name what animates. */
+/** The same copy → check swap three ways. Each icon is its own button; the badges under it name what animates, the label says which one to use. */
 export function IconSwapDemo() {
   const t = DEMO_LABELS[useLang().lang].iconSwap
-  const [easing, setEasing] = useState<(typeof EASINGS)[number]>('spring')
   const [on, setOn] = useState<Partial<Record<Variant, boolean>>>({})
   const timers = useRef(new Map<Variant, ReturnType<typeof setTimeout>>())
   useEffect(() => {
@@ -38,7 +36,7 @@ export function IconSwapDemo() {
   }
 
   return (
-    <div className="icon-swap-demo" data-easing={easing}>
+    <div className="icon-swap-demo">
       <div className="icon-swap-demo__stage" role="group" aria-label={t.group}>
         {VARIANTS.map((v) => (
           <SwapButton key={v.id} variant={v.id} on={Boolean(on[v.id])} onPress={() => press([v.id])} label={`${t.copy}（${t[v.id]}）`} copied={t.copied}>
@@ -49,23 +47,9 @@ export function IconSwapDemo() {
                 </button>
               ))}
             </TooltipGroup>
+            <span className={`demo-label${v.id === 'all' ? ' is-on' : ''}`}>{v.id === 'all' ? t.together : t[v.id]}</span>
           </SwapButton>
         ))}
-      </div>
-      <div className="demo-bar">
-        <button type="button" className="demo-pill" onClick={() => press(VARIANTS.map((v) => v.id))}>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden>
-            <path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.7-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5z" />
-          </svg>
-          {t.playAll}
-        </button>
-        <div className="demo-seg" role="group" aria-label={t.easing}>
-          {EASINGS.map((e) => (
-            <button type="button" key={e} className="demo-seg__item" aria-pressed={easing === e} onClick={() => setEasing(e)}>
-              {t[e]}
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   )

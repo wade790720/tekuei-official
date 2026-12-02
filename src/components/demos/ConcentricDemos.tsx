@@ -47,11 +47,13 @@ export function ConcentricCompareDemo() {
   return (
     <div>
       <div className="concentric-compare">
-        <figure className="concentric-compare__side" aria-label={t.wrong}>
+        <figure className="concentric-compare__side">
           <Nest outer={12} inner={12} pad={8} values={values} />
+          <figcaption className="demo-label">{t.wrong}</figcaption>
         </figure>
-        <figure className="concentric-compare__side" aria-label={t.right}>
+        <figure className="concentric-compare__side">
           <Nest outer={20} inner={12} pad={8} values={values} right />
+          <figcaption className="demo-label is-on">{t.right}</figcaption>
         </figure>
       </div>
       <div className="demo-bar">
@@ -61,27 +63,6 @@ export function ConcentricCompareDemo() {
         </label>
       </div>
     </div>
-  )
-}
-
-export function ConcentricFormulaDemo() {
-  const t = useLabels()
-  return (
-    <p className="concentric-formula">
-      <span className="concentric-formula__term">{t.outer}</span>
-      <span className="concentric-formula__op" aria-label="=">
-        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-          <path d="M3.5 6h9M3.5 10h9" />
-        </svg>
-      </span>
-      <span className="concentric-formula__term">{t.inner}</span>
-      <span className="concentric-formula__op" aria-label="+">
-        <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-          <path d="M8 3.5v9M3.5 8h9" />
-        </svg>
-      </span>
-      <span className="concentric-formula__term">{t.pad}</span>
-    </p>
   )
 }
 
