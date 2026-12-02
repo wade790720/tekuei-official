@@ -84,7 +84,7 @@ figcaption {
     text-wrap: wrap;
   }
 
-  .journal-post__body p:lang(zh) {
+  .journal-post__body p:lang(zh):not(li p) {
     text-align: justify;
   }
 }
