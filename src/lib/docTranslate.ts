@@ -9,7 +9,8 @@ export interface Slot {
 const HAN = /\p{Script=Han}/u
 const INLINE = new Set(['text', 'hardBreak'])
 const ATTR_TEXT: Record<string, string[]> = { imageCard: ['alt', 'caption'], videoCard: ['caption'], slidesCard: ['title', 'text'], blockquote: ['cite'] }
-export const BATCH_CHARS = 6000
+// Workers AI times out (3046) on the model past roughly 2,000 characters a request; 1,000 takes about 45 seconds.
+export const BATCH_CHARS = 1000
 export const BATCH_TEXTS = 300
 
 const escapeText = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

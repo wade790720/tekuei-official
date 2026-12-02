@@ -66,6 +66,7 @@ export async function onRequestPost({ request, env }: ApiContext) {
         max_completion_tokens: 12000,
       })
     } catch (err) {
+      console.error('translate failed', field(err, 'message'))
       const quota = /4006|allocation|quota/i.test(String(field(err, 'message')))
       return json({ error: quota ? T.quota : T.busy }, quota ? 429 : 502)
     }
