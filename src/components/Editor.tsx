@@ -550,14 +550,31 @@ function CardSettings({ label, children }: { label: string; children: ReactNode 
   )
 }
 
-// shortcut: one demo, so no picker (a menu needs two or more options); add a DropdownMenu of DEMO_NAMES with the second demo.
+const DEMO_ITEMS = Object.entries(DEMO_NAMES).map(([value, label]) => ({ value, label }))
+
 function DemoCardView({ node, updateAttributes, deleteNode, selected }: NodeViewProps) {
   const a = attrsOf<DemoAttrs>(node)
   const caption = (
     <CardField className="cms-ed-caption" value={a.caption} onChange={(caption) => updateAttributes({ caption })} placeholder="圖說（選填）" label="圖說" />
   )
+  const picker = (
+    <DropdownMenu
+      label="示範"
+      tip="換一個示範"
+      triggerClassName="cms-ed-style"
+      trigger={
+        <>
+          {DEMO_NAMES[a.demo] ?? '找不到這個示範'}
+          <ChevronDown />
+        </>
+      }
+      items={DEMO_ITEMS}
+      value={a.demo}
+      onSelect={(demo: string) => updateAttributes({ demo })}
+    />
+  )
   return (
-    <CardShell title="互動示範" icon={ICON.demo} meta={DEMO_NAMES[a.demo] ?? '找不到這個示範'} selected={selected} deleteNode={deleteNode}>
+    <CardShell title="互動示範" icon={ICON.demo} tools={picker} selected={selected} deleteNode={deleteNode}>
       <DemoCard demo={a.demo} caption={caption} />
     </CardShell>
   )

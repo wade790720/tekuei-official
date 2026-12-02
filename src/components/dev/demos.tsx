@@ -361,6 +361,9 @@ const DEMOS: Record<string, ComponentType> = {
   'video-loop': () => <VideoPlayer src={demoClip} caption="播完重新播放" loop />,
   'video-youtube': () => <VideoPlayer src={DREAM_VIDEO} caption="夢境與孤寂的邊界" />,
   'demo-card': () => <DemoCard demo="icon-swap" caption="三種圖示切換的做法" />,
+  'demo-concentric-compare': () => <DemoCard demo="concentric-compare" caption="左邊內外圓角相同，右邊照公式算出外圓角" />,
+  'demo-concentric-formula': () => <DemoCard demo="concentric-formula" />,
+  'demo-concentric-adjust': () => <DemoCard demo="concentric-adjust" caption="拖動任一個數值，另外兩個跟著公式調整" />,
   slides: () => (
     <Carousel
       slides={DREAM.slice(0, 4).map((p, i) => ({ ...p, caption: `第 ${i + 1} 張` }))}

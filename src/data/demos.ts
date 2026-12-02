@@ -1,6 +1,9 @@
 /** Interactive demos a post can hold (demoCard). `name` is shown in the editor only. */
 export const DEMO_NAMES: Record<string, string> = {
   'icon-swap': '圖示切換',
+  'concentric-compare': '巢狀圓角：並排比較',
+  'concentric-formula': '巢狀圓角：公式',
+  'concentric-adjust': '巢狀圓角：調整數值',
 }
 
 export const DEMO_LABELS = {
@@ -21,6 +24,14 @@ export const DEMO_LABELS = {
       css: 'CSS',
       playAll: '一起播放',
     },
+    concentric: {
+      wrong: '內外圓角相同',
+      right: '外圓角等於內圓角加內距',
+      showValues: '顯示數值',
+      outer: '外圓角',
+      inner: '內圓角',
+      pad: '內距',
+    },
   },
   en: {
     iconSwap: {
@@ -38,6 +49,14 @@ export const DEMO_LABELS = {
       spring: 'Spring',
       css: 'CSS',
       playAll: 'Play all',
+    },
+    concentric: {
+      wrong: 'Same radius inside and out',
+      right: 'Outer radius is inner radius plus padding',
+      showValues: 'Show values',
+      outer: 'Outer radius',
+      inner: 'Inner radius',
+      pad: 'Padding',
     },
   },
 }

@@ -52,16 +52,16 @@ export function IconSwapDemo() {
           </SwapButton>
         ))}
       </div>
-      <div className="icon-swap-demo__bar">
-        <button type="button" className="icon-swap-demo__play" onClick={() => press(VARIANTS.map((v) => v.id))}>
+      <div className="demo-bar">
+        <button type="button" className="demo-pill" onClick={() => press(VARIANTS.map((v) => v.id))}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden>
             <path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.7-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5z" />
           </svg>
           {t.playAll}
         </button>
-        <div className="icon-swap-demo__seg" role="group" aria-label={t.easing}>
+        <div className="demo-seg" role="group" aria-label={t.easing}>
           {EASINGS.map((e) => (
-            <button type="button" key={e} className="icon-swap-demo__seg-item" aria-pressed={easing === e} onClick={() => setEasing(e)}>
+            <button type="button" key={e} className="demo-seg__item" aria-pressed={easing === e} onClick={() => setEasing(e)}>
               {t[e]}
             </button>
           ))}
