@@ -13,6 +13,7 @@ export const BLOCK_TYPES = [
   'imageCard',
   'videoCard',
   'slidesCard',
+  'demoCard',
   'horizontalRule',
 ] as const
 export type BlockType = (typeof BLOCK_TYPES)[number]
@@ -105,13 +106,13 @@ export function youtubeId(src: string | null | undefined): string | null {
 }
 
 /**
- * Whether a stored body, or a doc, has anything to show: text, or a picture, video or picture set.
+ * Whether a stored body, or a doc, has anything to show: text, or a picture, video, picture set or demo.
  * The editor starts every translation as one empty paragraph, so "has a key" is not "has a body".
  */
 export function hasBody(c: Body | Doc | null | undefined): boolean {
   if (!c) return false
   if ('blocks' in c && c.blocks) return c.blocks.length > 0
-  return /"text":"[^"]|"type":"(imageCard|videoCard|slidesCard)"/.test(JSON.stringify(('doc' in c && c.doc) || c))
+  return /"text":"[^"]|"type":"(imageCard|videoCard|slidesCard|demoCard)"/.test(JSON.stringify(('doc' in c && c.doc) || c))
 }
 
 /** Plain text of a doc, for word counts and descriptions. */

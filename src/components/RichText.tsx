@@ -8,6 +8,7 @@ import { ThumbnailGallery } from './ThumbnailGallery.tsx'
 import { Gallery } from './Gallery.tsx'
 import { ScrollStack } from './ScrollStack.tsx'
 import { VideoPlayer } from './VideoPlayer.tsx'
+import { DemoCard } from './DemoCard.tsx'
 import { isBlockType, safeHref, slidesLayout } from '../lib/richText.ts'
 import { useLocalePath } from '../i18n'
 import type { BlockType } from '../lib/richText.ts'
@@ -155,6 +156,8 @@ function Node({ node }: { node: Doc }) {
       }
       return <Carousel slides={slides} />
     }
+    case 'demoCard':
+      return <DemoCard demo={str(a.demo) ?? ''} caption={str(a.caption)} />
     case 'horizontalRule':
       return <hr className="journal-post__hr" />
     case 'paragraph':

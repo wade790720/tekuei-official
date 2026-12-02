@@ -7,6 +7,8 @@ import { Carousel } from '../Carousel.tsx'
 import { Gallery } from '../Gallery.tsx'
 import { ThumbnailGallery } from '../ThumbnailGallery.tsx'
 import { VideoPlayer } from '../VideoPlayer.tsx'
+import { DemoCard } from '../DemoCard.tsx'
+import { DEMO_NAMES } from '../../data/demos.ts'
 import { DropdownMenu, type MenuItem } from '../DropdownMenu.tsx'
 import { Button } from '../Button.tsx'
 import { Card } from '../Card.tsx'
@@ -359,6 +361,8 @@ const DEMOS: Record<string, ComponentType> = {
   video: () => <VideoPlayer src={demoClip} caption="夢境與孤寂的邊界" />,
   'video-loop': () => <VideoPlayer src={demoClip} caption="播完重新播放" loop />,
   'video-youtube': () => <VideoPlayer src={DREAM_VIDEO} caption="夢境與孤寂的邊界" />,
+  'demo-card': () => <DemoCard demo="icon-swap" caption="三種圖示切換的做法" />,
+  ...Object.fromEntries(Object.keys(DEMO_NAMES).map((id) => [`demo-${id}`, () => <DemoCard demo={id} />])),
   slides: () => (
     <Carousel
       slides={DREAM.slice(0, 4).map((p, i) => ({ ...p, caption: `第 ${i + 1} 張` }))}

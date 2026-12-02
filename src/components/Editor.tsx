@@ -14,6 +14,8 @@ import Suggestion from '@tiptap/suggestion'
 import type { SuggestionOptions, SuggestionProps } from '@tiptap/suggestion'
 import { DropdownMenu, MenuItems } from './DropdownMenu.tsx'
 import { ImageCard } from './ImageCard.tsx'
+import { DemoCard } from './DemoCard.tsx'
+import { DEMO_NAMES } from '../data/demos.ts'
 import { Switch } from './Switch.tsx'
 import { SortRows } from './SidePanel.tsx'
 import { Button } from './Button.tsx'
@@ -34,7 +36,7 @@ declare module '@tiptap/core' {
 type Upload = (file: File) => Promise<string>
 type ListImages = () => Promise<SiteImage[]>
 
-type BlockKind = 'paragraph' | 'lead' | 'h2' | 'h3' | 'quote' | 'bullet' | 'ordered' | 'code' | 'image' | 'slides' | 'video' | 'hr'
+type BlockKind = 'paragraph' | 'lead' | 'h2' | 'h3' | 'quote' | 'bullet' | 'ordered' | 'code' | 'image' | 'slides' | 'video' | 'demo' | 'hr'
 
 interface MenuItem<V extends string = string> {
   value: V
@@ -67,6 +69,10 @@ interface ImageAttrs {
   alt: string
   caption: string
   frame: boolean
+}
+interface DemoAttrs {
+  demo: string
+  caption: string
 }
 interface VideoAttrs {
   src: string
@@ -544,6 +550,36 @@ function CardSettings({ label, children }: { label: string; children: ReactNode 
   )
 }
 
+const DEMO_ITEMS = Object.entries(DEMO_NAMES).map(([value, label]) => ({ value, label }))
+
+function DemoCardView({ node, updateAttributes, deleteNode, selected }: NodeViewProps) {
+  const a = attrsOf<DemoAttrs>(node)
+  const caption = (
+    <CardField className="cms-ed-caption" value={a.caption} onChange={(caption) => updateAttributes({ caption })} placeholder="圖說（選填）" label="圖說" />
+  )
+  const picker = (
+    <DropdownMenu
+      label="示範"
+      tip="換一個示範"
+      triggerClassName="cms-ed-style"
+      trigger={
+        <>
+          {DEMO_NAMES[a.demo] ?? '找不到這個示範'}
+          <ChevronDown />
+        </>
+      }
+      items={DEMO_ITEMS}
+      value={a.demo}
+      onSelect={(demo: string) => updateAttributes({ demo })}
+    />
+  )
+  return (
+    <CardShell title="互動示範" icon={ICON.demo} tools={picker} selected={selected} deleteNode={deleteNode}>
+      <DemoCard demo={a.demo} caption={caption} />
+    </CardShell>
+  )
+}
+
 function VideoPlayerView({ node, updateAttributes, deleteNode, selected, extension }: NodeViewProps) {
   const a = attrsOf<VideoAttrs>(node)
   const { upload: store }: CardOptions = extension.options
@@ -869,6 +905,7 @@ const CarouselNode = card('slidesCard', {}, CarouselView).extend({
   }),
 })
 const VideoPlayerNode = card('videoCard', { src: '', poster: '', caption: '', loop: false }, VideoPlayerView)
+const DemoCardNode = card('demoCard', { demo: 'icon-swap', caption: '' }, DemoCardView)
 
 interface SlashPick {
   value: BlockKind
@@ -954,6 +991,7 @@ function editorExtensions({ upload, images, placeholder, slash }: { upload: Uplo
     ImageCardNode.configure({ upload, images }),
     CarouselNode.configure({ upload, images }),
     VideoPlayerNode.configure({ upload, images: null }),
+    DemoCardNode,
     Placeholder.configure({ placeholder }),
     SlashCommand.configure({ render: slash }),
   ]
@@ -1108,6 +1146,7 @@ const ICON = {
   image: <Glyph d="M2.5 3.5h11v9h-11zM2.5 10.5l3-3 3 3 2-2 3 3" />,
   slides: <Glyph d="M2.5 5.5h8.5v8h-8.5zM5 3h8.5v8M2.5 11.5l2.5-2.5 2.5 2.5 1.5-1.5 2 2" />,
   video: <Glyph d="M2.5 4h8v8h-8zM10.5 7l3-2v6l-3-2" />,
+  demo: <Glyph d="M2.5 3.5h11v9h-11zM6.5 6l3 2-3 2z" />,
   hr: <Glyph d="M2 8h12" />,
 }
 
@@ -1123,6 +1162,7 @@ const INSERTS: MenuEntry<BlockKind>[] = [
   { value: 'image', label: '圖片', icon: ICON.image },
   { value: 'slides', label: '圖組', icon: ICON.slides },
   { value: 'video', label: '影片', icon: ICON.video },
+  { value: 'demo', label: '互動示範', icon: ICON.demo },
   'divider',
   { value: 'hr', label: '分隔線', icon: ICON.hr },
 ]
@@ -1158,7 +1198,7 @@ function applyBlock(editor: TiptapEditor, kind: BlockKind) {
   else if (kind === 'code') run.setCodeBlock({ language: 'ts' }).run()
   else if (kind === 'hr') run.setHorizontalRule().run()
   // On an empty line, Tiptap replaces the line with the card.
-  else run.insertContent({ type: { image: 'imageCard', slides: 'slidesCard', video: 'videoCard' }[kind] }).run()
+  else run.insertContent({ type: { image: 'imageCard', slides: 'slidesCard', video: 'videoCard', demo: 'demoCard' }[kind] }).run()
 }
 
 const HANDLE = 24

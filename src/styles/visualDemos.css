@@ -1,0 +1,237 @@
+.optical-demo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.optical-demo__col {
+  display: grid;
+  gap: var(--space-8);
+  justify-items: center;
+  margin: 0;
+  padding: var(--space-12) var(--space-4) var(--space-8);
+}
+
+.optical-demo__stage {
+  display: grid;
+  place-items: center;
+  min-height: var(--space-24);
+}
+
+.optical-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--text-primary);
+  font-size: var(--type-small);
+}
+
+.optical-btn.is-optical {
+  padding-right: var(--space-3);
+}
+
+.optical-btn__content {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.optical-demo[data-show] .optical-btn {
+  background:
+    linear-gradient(var(--surface-3), var(--surface-3)) content-box,
+    var(--ember-whisper);
+}
+
+.optical-round,
+.optical-square {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  background: var(--surface-3);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--text-primary);
+}
+
+.optical-round {
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.optical-round:focus-visible {
+  outline: 1px solid var(--ember);
+  outline-offset: 2px;
+}
+
+.optical-square {
+  border-radius: var(--radius-lg);
+}
+
+.optical-icon {
+  --nx: 0px;
+  --ny: 0px;
+  position: relative;
+  display: grid;
+  translate: var(--nx) var(--ny);
+}
+
+.optical-icon.is-nudge-x {
+  --nx: 2px;
+}
+
+.optical-icon.is-nudge-y {
+  --ny: 2px;
+}
+
+.optical-icon::before,
+.optical-icon::after {
+  content: '';
+  position: absolute;
+  background: var(--ember);
+  opacity: 0;
+}
+
+.optical-icon::before {
+  top: 0;
+  right: 100%;
+  bottom: 0;
+  width: var(--nx);
+}
+
+.optical-icon::after {
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  height: var(--ny);
+}
+
+.optical-demo[data-show] .optical-icon {
+  outline: 1px dashed var(--ember-line);
+}
+
+.optical-demo[data-show] .optical-icon::before,
+.optical-demo[data-show] .optical-icon::after {
+  opacity: 0.6;
+}
+
+.shadow-demo {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  padding: var(--space-12) var(--space-6);
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.shadow-demo__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shadow-demo__col {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  margin: 0;
+}
+
+.shadow-demo__panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: min(100%, 220px);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: color-mix(in oklab, var(--surface-1) 72%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.shadow-demo__panel.is-border {
+  border: 1px solid var(--surface-3);
+}
+
+.shadow-demo__panel.is-shadow {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--text-primary) 12%, transparent),
+    0 2px 4px color-mix(in oklab, var(--surface-0) 40%, transparent);
+}
+
+.shadow-demo__cell {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--text-primary) 10%, transparent);
+}
+
+.shadow-demo__chip {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 1px var(--line);
+  font-family: var(--font-label);
+  font-size: var(--type-caption);
+  color: var(--text-primary);
+}
+
+.outline-demo {
+  display: grid;
+  place-items: center;
+  padding: var(--space-12) var(--space-6);
+}
+
+.outline-demo__media {
+  display: block;
+  width: min(100%, 360px);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: outline-color var(--duration-fast) var(--ease-touch);
+}
+
+.outline-demo[data-show] .outline-demo__media {
+  outline-color: color-mix(in oklab, var(--text-primary) 10%, transparent);
+}
+
+.outline-demo__swatch {
+  display: flex;
+  overflow: hidden;
+}
+
+.outline-demo__swatch span {
+  flex: 1;
+  background: color-mix(in oklab, var(--text-primary) calc(var(--n) * 6%), var(--surface-1));
+}
+
+@media (max-width: 768px) {
+  .shadow-demo {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outline-demo__media {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .optical-btn,
+  .optical-round,
+  .optical-square,
+  .shadow-demo__panel,
+  .shadow-demo__chip {
+    border: 1px solid CanvasText;
+  }
+}
