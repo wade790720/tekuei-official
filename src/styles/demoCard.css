@@ -1,0 +1,192 @@
+.demo-card {
+  border-radius: calc(var(--radius-lg) + var(--space-1));
+}
+
+.icon-swap-demo {
+  --spring: linear(0, 0.047, 0.16, 0.303, 0.452, 0.593, 0.715, 0.816, 0.894, 0.952, 0.992, 1.017, 1.032, 1.038, 1.038, 1.035, 1.03, 1.024, 1.019, 1.014, 1.009, 1.006, 1.003, 1.001, 1);
+}
+
+.icon-swap-demo__stage {
+  display: flex;
+  gap: var(--space-12);
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-24) var(--space-4) calc(var(--space-24) + var(--space-8));
+}
+
+.icon-swap-demo__item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+.icon-swap-demo__btn {
+  display: grid;
+  place-items: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-touch);
+}
+
+@media (hover: hover) {
+  .icon-swap-demo__btn:hover {
+    background: var(--surface-3);
+  }
+}
+
+.icon-swap-demo__btn:focus-visible {
+  outline: 1px solid var(--ember);
+  outline-offset: 2px;
+}
+
+.icon-swap-demo[data-easing='spring'] .icon-swap > * {
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--spring);
+}
+
+.icon-swap-demo__icon--instant > * {
+  transition: none;
+}
+
+.icon-swap.icon-swap-demo__icon--fade > [data-off] {
+  transform: none;
+  filter: none;
+}
+
+.icon-swap-demo__badges {
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  display: flex;
+}
+
+.icon-swap-demo__badge {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-3);
+  box-shadow: 0 0 0 2px var(--surface-1);
+  color: var(--text-tertiary);
+  cursor: default;
+}
+
+.icon-swap-demo__badge + .icon-swap-demo__badge {
+  margin-left: calc(var(--space-1) * -1);
+}
+
+.icon-swap-demo__badge:focus-visible {
+  outline: 1px solid var(--ember);
+  outline-offset: 2px;
+}
+
+.icon-swap-demo__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  margin: 0 var(--space-1) var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.icon-swap-demo__play {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--text-primary);
+  font-family: var(--font-label);
+  font-size: var(--type-caption);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-touch),
+    transform var(--duration-fast) var(--ease-touch);
+}
+
+@media (hover: hover) {
+  .icon-swap-demo__play:hover {
+    background: var(--surface-3);
+  }
+}
+
+.icon-swap-demo__play:active {
+  transform: scale(0.96);
+}
+
+.icon-swap-demo__play:focus-visible {
+  outline: 1px solid var(--ember);
+  outline-offset: 2px;
+}
+
+.icon-swap-demo__seg {
+  display: flex;
+  gap: 2px;
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.icon-swap-demo__seg-item {
+  height: 28px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-tertiary);
+  font-family: var(--font-label);
+  font-size: var(--type-caption);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-touch),
+    color var(--duration-fast) var(--ease-touch);
+}
+
+.icon-swap-demo__seg-item[aria-pressed='true'] {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+@media (hover: hover) {
+  .icon-swap-demo__seg-item:hover {
+    color: var(--text-primary);
+  }
+}
+
+.icon-swap-demo__seg-item:focus-visible {
+  outline: 1px solid var(--ember);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap-demo .icon-swap > * {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .icon-swap-demo__btn,
+  .icon-swap-demo__badge,
+  .icon-swap-demo__bar,
+  .icon-swap-demo__play,
+  .icon-swap-demo__seg {
+    border: 1px solid CanvasText;
+  }
+}

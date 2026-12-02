@@ -14,7 +14,7 @@ export const GROUPS: ComponentGroup[] = [
         hero: { demo: 'card', code: '<Card className="code-block">…</Card>' },
         api: [
           {
-            description: 'CodeBlock、ImageCard、VideoPlayer、Carousel 都用它當外殼。內距和內容由使用的元件決定',
+            description: 'CodeBlock、ImageCard、VideoPlayer、Carousel、DemoCard 都用它當外殼。內距和內容由使用的元件決定',
             props: [
               ['as', 'T extends ElementType', "'div'", '要渲染的元素，例如 figure。其餘 props 的型別跟著它變'],
               ['className', 'string', "''", '附加的 class'],
@@ -303,6 +303,28 @@ export const GROUPS: ComponentGroup[] = [
           '影片用 -movflags +faststart 輸出，才能邊下載邊播放。',
           '在編輯器的影片卡片可以直接上傳 mp4（50MB 以內），存在 R2 的 videos/。/api/file 會回應 Range 請求，Safari 要有它才能播放和拖曳進度。',
           'YouTube 影片在訪客按下播放前不載入 YouTube 的 cookie。正式站的 HTML 裡寫成一個連到 YouTube 的連結，給搜尋引擎讀。',
+        ],
+      },
+      {
+        id: 'demo-card',
+        name: 'DemoCard',
+        file: 'src/components/DemoCard.tsx',
+        summary: '文章裡的互動示範，讀者可以直接操作，示範本身寫在程式碼裡，文章只存它的名稱和圖說',
+        hero: { demo: 'demo-card', code: `<DemoCard demo="icon-swap" caption="三種圖示切換的做法" />` },
+        api: [
+          {
+            description: '以 figure 元素渲染，外殼是 Card',
+            props: [
+              ['demo', 'string', '—', '必填。示範的名稱，對應 src/components/demos/index.ts 的 DEMOS，找不到時不顯示'],
+              ['caption', 'ReactNode', '—', '圖說'],
+            ],
+          },
+        ],
+        examples: [],
+        notes: [
+          '新增示範：在 src/components/demos/ 寫一個元件，登記在 DEMOS，再把編輯器顯示的名稱加進 src/data/demos.ts 的 DEMO_NAMES，介面文字放在 DEMO_LABELS。',
+          '在編輯器用「+」或「/demo」插入。目前只有一個示範，所以卡片上沒有選單，有第二個時再加。',
+          'icon-swap：同一組複製、打勾圖示用三種做法並排，直接替換、只有透明度、透明度加模糊和縮放。每個圖示是一顆按鈕，按下換成打勾，1.6 秒後換回來；下方的小圓點標出動了哪些屬性，滑過時出現提示。「一起播放」讓三個同時切換，方便並排比較。底下的切換選曲線：彈簧（CSS linear() 模擬，400ms，會稍微超過再回來）或 CSS（--ease-touch，150ms）。減少動態效果開啟時三種都直接替換。',
         ],
       },
 

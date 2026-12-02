@@ -109,6 +109,7 @@
 | `imageCard` | `ImageCard` | `src`、`alt`（必填）、`caption`、`frame`（小圖置中留白） |
 | `videoCard` | `VideoPlayer` | `src`、`poster`、`caption`、`loop`。`src` 是影片檔（mp4）或 YouTube 連結，YouTube 用它自己的播放器。編輯器的影片卡片可以直接上傳 mp4（50MB 以內）和封面圖，影片存在 R2 的 `videos/` |
 | `slidesCard` | `Carousel`、`ScrollStack`、`Gallery`、`ThumbnailGallery` | `slides`：`[{ src, alt, caption }]`、`layout`、`collapsed`（圖庫只露出前 5 張）、`title` 和 `text`（作品的名稱和說明）。一組圖，叫「圖組」，有四種排法：`carousel` 輪播（預設）、`stack` 堆疊、`gallery` 圖庫、`featured` 作品。舊值 `work` 讀成 `featured`。在 Journal 文章頁三種都和內文同寬，在專案內頁比內文寬（見「Projects 和案例頁」） |
+| `demoCard` | `DemoCard` | `demo`（示範的名稱，例如 `icon-swap`）、`caption`。讀者可以直接操作的互動示範，示範寫在程式碼裡（`src/components/demos/`），文章只存名稱和圖說 |
 
 - 文字的部分（段落、前言、小標題、引言、清單）沿用 `journal.css` 的 `journal-post__*` 樣式。
 - 圖組在編輯器裡是一張表單：上方選排法，「上傳多張」一次選一批照片，逐張壓縮後上傳並加進清單。換排法不用重新上傳。「從雲端選」從右側打開雲端圖庫，列出 R2 `images/` 裡所有上傳過的照片（`/api/images`，要登入），新的在前：圖組依序勾選多張再一起加入，圖片卡片點一張就換上。上傳的檔名由檔案內容算出，同一個檔案再傳一次會拿到原本的網址，不會另存一份。清單裡的照片用「⠿」拖曳排序，也可以拖進另一個圖組，兩個圖組在同一步改變，復原一次就回到原位。用鍵盤（↑、↓）只能在同一個圖組裡移動。
