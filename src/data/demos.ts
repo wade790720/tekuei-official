@@ -46,9 +46,9 @@ export const DEMO_LABELS = {
     },
     smoothing: {
       subpixel: '次像素渲染',
-      subpixelText: 'macOS 預設用次像素抗鋸齒，淺色字在深色底上會顯得比較粗。',
-      gray: '灰階抗鋸齒',
-      grayText: '改用灰階抗鋸齒，淺色字變得比較細、比較銳利。',
+      subpixelText: 'macOS 預設用次像素反鋸齒，淺色字在深色底上會顯得比較粗。',
+      gray: '灰階反鋸齒',
+      grayText: '改用灰階反鋸齒，淺色字變得比較細、比較銳利。',
     },
     exit: {
       animate: '動畫',
