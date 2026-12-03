@@ -12,6 +12,35 @@
   }
 }
 
+.drawer-layer {
+  display: contents;
+}
+
+.drawer-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: color-mix(in srgb, var(--surface-0) 55%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: opacity var(--duration-slow) var(--ease-touch);
+}
+
+@starting-style {
+  .drawer-scrim {
+    opacity: 0;
+  }
+}
+
+.drawer-scrim[data-closing] {
+  opacity: 0;
+  transition-duration: var(--duration-base);
+}
+
+.drawer:focus {
+  outline: none;
+}
+
 .drawer {
   position: fixed;
   top: 0;
@@ -96,7 +125,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drawer {
+  .drawer,
+  .drawer-scrim {
     transition: none;
   }
 

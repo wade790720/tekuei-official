@@ -96,7 +96,7 @@ export function SidePanel({ title, subtitle, dirty, saving, error, onSave, onLog
 
   return (
     <>
-      <Drawer open={panelOpen} label={title} push className="cms-panel">
+      <Drawer open={panelOpen} label={title} onClose={() => setPanelOpen(false)} push className="cms-panel">
         <DrawerHeader title={title} subtitle={subtitle}>
           <TooltipGroup className="cms-actions">
             <Button variant="icon" onClick={() => setPanelOpen(false)} aria-label={T.collapse} data-tip={T.collapse}>
