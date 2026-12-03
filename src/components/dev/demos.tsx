@@ -290,7 +290,7 @@ function DrawerDemo() {
       <Button variant="ghost" onClick={() => setOpen(true)}>
         打開 Drawer
       </Button>
-      <Drawer open={open} label="示範面板">
+      <Drawer open={open} label="示範面板" onClose={() => setOpen(false)}>
         <DrawerHeader title="示範面板" subtitle="Drawer">
           <Button variant="ghost" onClick={() => setOpen(false)}>
             關閉

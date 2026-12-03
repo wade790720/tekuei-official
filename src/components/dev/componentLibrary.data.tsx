@@ -548,7 +548,7 @@ export const GROUPS: ComponentGroup[] = [
         summary: '從右側滑出，有標題列和可以捲動的內容',
         hero: {
           demo: 'drawer',
-          code: `<Drawer open={open} label="設定" push>
+          code: `<Drawer open={open} label="設定" onClose={close}>
   <DrawerHeader title="設定" subtitle="/journal">
     <Button variant="ghost" onClick={close}>關閉</Button>
   </DrawerHeader>
@@ -562,7 +562,8 @@ export const GROUPS: ComponentGroup[] = [
             props: [
               ['open', 'boolean', '—', '必填，是否打開'],
               ['label', 'string', '—', '必填，Drawer 的無障礙名稱'],
-              ['push', 'boolean', 'false', '寬度 1100px 以上時，頁面往左移出 Drawer 的寬度，不被蓋住'],
+              ['onClose', '() => void', '—', '必填，按 Esc 或點背景時呼叫'],
+              ['push', 'boolean', 'false', '寬度 1100px 以上時，頁面往左移出 Drawer 的寬度，頁面可以繼續操作。比這窄時照樣是強制型'],
               ['className', 'string', "''", '附加的 class'],
               ['children', 'node', '—', 'DrawerHeader 和 DrawerBody'],
             ],
@@ -584,6 +585,8 @@ export const GROUPS: ComponentGroup[] = [
         ],
         examples: [],
         notes: [
+          '有兩種行為。推擠（push，寬螢幕）：頁面讓出位置，兩邊可以同時操作，適合要一邊看頁面一邊改的內容。強制型（其他情況）：背景變暗變模糊，頁面不能操作，焦點移進 Drawer，按 Esc 或點背景關閉，關閉後焦點回到原本的位置，適合做完就關的任務。',
+          'Drawer 裡的選單自己處理 Esc 時，Esc 只關選單，不關 Drawer。',
           '寬度是 --drawer-w（520–820px）。768px 以下佔滿整個寬度。',
           '打開時從右側滑入，關閉時在 0.3 秒內滑回右側。減少動態效果開啟時直接出現、直接消失。',
           '編輯模式的面板（SidePanel）用 Drawer 組成，加上儲存、登出、預覽和收合後的按鈕。',

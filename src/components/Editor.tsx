@@ -434,7 +434,6 @@ function ImageLibrary({ open, load, onClose, onPick, multiple = false }: ImageLi
     setPicked([])
     onClose()
   }
-  const closeOnEsc = useEffectEvent(close)
 
   useEffect(() => {
     if (!open) return undefined
@@ -449,13 +448,8 @@ function ImageLibrary({ open, load, onClose, onPick, multiple = false }: ImageLi
         if (live) setErr(e instanceof Error ? e.message : '讀不到雲端的圖片')
       },
     )
-    const esc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeOnEsc()
-    }
-    document.addEventListener('keydown', esc)
     return () => {
       live = false
-      document.removeEventListener('keydown', esc)
     }
   }, [open, load])
 
@@ -469,7 +463,7 @@ function ImageLibrary({ open, load, onClose, onPick, multiple = false }: ImageLi
   }
 
   return (
-    <Drawer open={open} label="雲端圖庫">
+    <Drawer open={open} label="雲端圖庫" onClose={close}>
       <DrawerHeader title="雲端圖庫" subtitle={list ? `${list.length} 張` : '讀取中'}>
         {multiple ? (
           <Button
