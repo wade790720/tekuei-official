@@ -1,6 +1,6 @@
 .safe-demo {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-block: var(--space-6);
 }
 
 .safe-demo__col {
@@ -8,15 +8,15 @@
   gap: var(--space-6);
   justify-items: center;
   margin: 0;
-  padding: var(--space-12) var(--space-2);
+  padding: var(--space-6) var(--space-2);
 }
 
 .safe-demo__stage {
   --item: var(--space-8);
-  --menu-w: 128px;
+  --menu-w: 168px;
   position: relative;
-  width: calc(var(--menu-w) * 2 + var(--space-1));
-  height: calc(var(--item) * 5 + var(--space-2));
+  width: var(--menu-w);
+  height: calc(var(--item) * 5 + var(--space-2) + var(--space-2) + 1px);
 }
 
 .safe-demo__menu {
@@ -30,19 +30,27 @@
   padding: var(--space-1);
   list-style: none;
   border-radius: var(--radius-md);
-  background: var(--surface-2);
-  box-shadow: 0 0 0 1px var(--line);
+  background: linear-gradient(var(--line), var(--line)), var(--surface-1);
+  box-shadow: 0 0 0 1px var(--line), 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.safe-demo__menu .is-separated {
+  margin: var(--space-1) calc(var(--space-1) * -1) 0;
+  padding: var(--space-1) var(--space-1) 0;
+  border-top: 1px solid var(--line-strong);
 }
 
 .safe-demo__sub {
-  top: calc(var(--row) * var(--item));
-  left: calc(var(--menu-w) + var(--space-1));
+  top: calc(var(--space-1) + var(--row) * var(--item));
+  left: calc(var(--menu-w) - var(--space-1));
+  z-index: 2;
+  width: max-content;
+  min-width: 96px;
 }
 
 .safe-demo__item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-2);
   width: 100%;
   height: var(--item);
@@ -52,7 +60,7 @@
   background: transparent;
   font: inherit;
   font-size: var(--type-small);
-  color: var(--text-secondary);
+  color: var(--text-body);
   white-space: nowrap;
   text-align: left;
   cursor: default;
@@ -75,10 +83,23 @@
   outline-offset: -1px;
 }
 
+.safe-demo__icon {
+  flex-shrink: 0;
+}
+
+.safe-demo__icon.is-muted {
+  color: var(--text-tertiary);
+}
+
+.safe-demo__chevron {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
 .safe-demo__triangle {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
   height: 100%;
   overflow: visible;
@@ -92,8 +113,13 @@
 }
 
 @media (max-width: 768px) {
-  .safe-demo {
-    grid-template-columns: 1fr;
+  .safe-demo__col {
+    padding-inline: 0;
+  }
+
+  .safe-demo__stage {
+    --menu-w: 136px;
+    margin-right: calc(var(--space-24) + var(--space-12));
   }
 }
 

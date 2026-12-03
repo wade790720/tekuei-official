@@ -14,7 +14,7 @@ const VARIANTS: { id: Variant; props: Prop[] }[] = [
   { id: 'all', props: ['opacity', 'blur', 'scale'] },
 ]
 
-/** The same copy → check swap three ways. Each icon is its own button; the badges under it name what animates, the label says which one to use. */
+/** The same copy → check swap three ways. Each icon is its own button; the badges under it name what animates. */
 export function IconSwapDemo() {
   const t = DEMO_LABELS[useLang().lang].iconSwap
   const [on, setOn] = useState<Partial<Record<Variant, boolean>>>({})
@@ -47,7 +47,6 @@ export function IconSwapDemo() {
                 </button>
               ))}
             </TooltipGroup>
-            <span className={`demo-label${v.id === 'all' ? ' is-on' : ''}`}>{v.id === 'all' ? t.together : t[v.id]}</span>
           </SwapButton>
         ))}
       </div>

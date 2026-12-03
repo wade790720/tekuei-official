@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
-import { Switch } from '../Switch.tsx'
 import { DemoSlider } from './DemoSlider.tsx'
 import { DEMO_LABELS } from '../../data/demos.ts'
 import { useLang } from '../../i18n'
@@ -57,10 +56,9 @@ export function ConcentricCompareDemo() {
         </figure>
       </div>
       <div className="demo-bar">
-        <label className="demo-toggle">
-          <Switch checked={values} onChange={setValues} label={t.showValues} />
+        <button type="button" className="demo-pill" aria-pressed={values} onClick={() => setValues(!values)}>
           {t.showValues}
-        </label>
+        </button>
       </div>
     </div>
   )
