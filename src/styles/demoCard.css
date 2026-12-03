@@ -376,10 +376,17 @@
 
 .concentric-compare__side {
   display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
   gap: var(--space-6);
   justify-items: center;
   margin: 0;
   padding: var(--space-12) var(--space-4);
+}
+
+.concentric-compare__side .demo-label {
+  align-self: start;
+  text-align: center;
 }
 
 .concentric-adjust {

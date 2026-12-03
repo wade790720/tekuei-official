@@ -19,6 +19,10 @@
   height: calc(var(--item) * 5 + var(--space-2) + var(--space-2) + 1px);
 }
 
+.safe-demo__stage:lang(zh) {
+  --menu-w: 136px;
+}
+
 .safe-demo__menu {
   position: absolute;
   top: 0;
