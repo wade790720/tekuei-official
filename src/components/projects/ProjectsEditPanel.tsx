@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { SidePanel, EyeOffIcon, PublishIcon, FormRow, PanelSection, SortRows, TagsInput } from '../SidePanel.tsx'
+import { SidePanel, EyeOffIcon, PublishIcon, FormRow, PanelSection, RowState, SortRows, TagsInput } from '../SidePanel.tsx'
 import { TextField } from '../TextField.tsx'
 import { Button } from '../Button.tsx'
 import { DropdownMenu } from '../DropdownMenu.tsx'
 import { TranslateSection } from '../admin/TranslateSection.tsx'
 import { useProjects } from '../../context/projects.ts'
-import { CODE_PROJECT_IDS, PROJECT_SECTIONS, projectBody, projectLink, projectTitle, projectType } from '../../data/projects.ts'
+import { CODE_PROJECT_IDS, PROJECT_SECTIONS, projectBody, projectChanged, projectLink, projectTitle, projectType } from '../../data/projects.ts'
 import { projectCover } from '../../data/projectsMedia.ts'
 import { LABS } from '../../labs/index.ts'
 import { CMS_LABELS as T } from '../../data/admin.ts'
@@ -49,7 +49,8 @@ export function ProjectsListEditPanel() {
   const [type, setType] = useState<ProjectType>('web')
   if (!ready || !cms.draft) return null
 
-  const items = cms.draft.items
+  const draft = cms.draft
+  const items = draft.items
   const slugError = !slug
     ? ''
     : !SLUG.test(slug)
@@ -116,10 +117,10 @@ export function ProjectsListEditPanel() {
                   {projectTitle(item) || '（未命名）'}
                 </Link>
                 <div className="cms-post__meta">
-                  {item.draft ? '草稿 · ' : ''}
-                  {sectionName(sectionOf(item))} · /{item.id}
+                                    {sectionName(sectionOf(item))} · /{item.id}
                 </div>
               </div>
+              <RowState draft={item.draft} changed={projectChanged(draft, cms.savedContent, item.id)} />
               <button type="button" className="cms-icon cms-icon--danger" onClick={() => remove(item)} aria-label={`刪除「${projectTitle(item)}」`}>
                 ✕
               </button>

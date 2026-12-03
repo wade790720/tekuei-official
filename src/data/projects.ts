@@ -2,6 +2,7 @@ import { siteDefaults } from './siteDefaults.ts'
 import { localizeProjects as localizeIn, projectBody, projectHref, projectLink, projectTitle, publishedProjects, withCodeProjects } from '../lib/projectHref.ts'
 import type { CodeProject } from '../lib/projectHref.ts'
 import { safeHref } from '../lib/richText.ts'
+import { LANGS } from '../lib/siteData.ts'
 import type { Lang, Localized, ProjectData, ProjectItem, ProjectType } from '../lib/siteData.ts'
 
 export { projectBody, projectHref, projectLink, projectTitle, publishedProjects }
@@ -113,8 +114,14 @@ const CODE_PROJECTS: CodeProject[] = [
 ]
 export const CODE_PROJECT_IDS = CODE_PROJECTS.map((item) => item.id)
 
+/** The project's card or page differs between a and b, in either language. */
+export function projectChanged(a: ProjectData, b: ProjectData, id: string): boolean {
+  const one = (p: ProjectData) => JSON.stringify([p.items.find((i) => i.id === id), LANGS.map((l) => p.content?.[l]?.[id])])
+  return one(a) !== one(b)
+}
+
 export const cloneProjects = (projects: ProjectData): ProjectData => withCodeProjects(projects, CODE_PROJECTS)
 
 export const PROJECT_LABELS = {
-  zh: { draft: '草稿' },
+  zh: { draft: '未發布' },
 }

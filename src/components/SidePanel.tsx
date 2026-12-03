@@ -137,6 +137,23 @@ export function SidePanel({ title, subtitle, dirty, saving, error, onSave, onLog
   )
 }
 
+type RowStatus = 'published' | 'unpublished' | 'changed'
+const ROW_STATUS_LABEL: Record<RowStatus, string> = { published: T.published, unpublished: T.unpublished, changed: T.publishedDirty }
+
+/**
+ * A list row's state, as a still light and its name: not published, published, or published with edits
+ * not yet published (those live only in this tab until saved).
+ */
+export function RowState({ draft, changed }: { draft?: boolean; changed: boolean }) {
+  const status: RowStatus = draft ? 'unpublished' : changed ? 'changed' : 'published'
+  return (
+    <span className="cms-post__state" data-state={status}>
+      <span className="cms-post__light" aria-hidden />
+      {ROW_STATUS_LABEL[status]}
+    </span>
+  )
+}
+
 function PanelStatus({ light, children }: { light: Light; children: ReactNode }) {
   return (
     <span className="cms-bar__status" role="status" data-state={light}>
