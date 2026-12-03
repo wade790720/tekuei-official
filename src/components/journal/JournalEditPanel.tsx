@@ -1,12 +1,12 @@
 import { useEffect, useEffectEvent, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { SidePanel, EyeOffIcon, FormRow, PanelSection, SortRows, TagsInput } from '../SidePanel.tsx'
+import { SidePanel, EyeOffIcon, FormRow, PanelSection, RowState, SortRows, TagsInput } from '../SidePanel.tsx'
 import { TextArea } from '../TextArea.tsx'
 import { TextField } from '../TextField.tsx'
 import { Button } from '../Button.tsx'
 import { TranslateSection } from '../admin/TranslateSection.tsx'
 import { useJournal } from '../../context/journal.ts'
-import { differsOnlyIn, parseTags, postTags, today } from '../../data/journal.ts'
+import { differsOnlyIn, parseTags, postChanged, postTags, today } from '../../data/journal.ts'
 import { CMS_LABELS as T } from '../../data/admin.ts'
 import { useCmsEditing } from '../../hooks/useCmsEditing.ts'
 import { useLang, useLocalePath } from '../../i18n'
@@ -123,7 +123,8 @@ export function JournalListEditPanel() {
   const [slug, setSlug] = useState('')
   if (!ready || !cms.draft) return null
 
-  const posts = cms.draft.posts[lang]
+  const draft = cms.draft
+  const posts = draft.posts[lang]
   const slugError = !slug
     ? ''
     : !SLUG.test(slug)
@@ -206,10 +207,10 @@ export function JournalListEditPanel() {
                   {post.title || '（未命名）'}
                 </Link>
                 <div className="cms-post__meta">
-                  {post.draft ? '草稿 · ' : ''}
-                  {post.date} · {postTags(post).join(', ')} · /{post.slug}
+                                    {post.date} · {postTags(post).join(', ')} · /{post.slug}
                 </div>
               </div>
+              <RowState draft={post.draft} changed={postChanged(draft, cms.savedContent, post.slug)} />
               <button type="button" className="cms-icon cms-icon--danger" onClick={() => remove(post)} aria-label={`刪除「${post.title}」`}>
                 ✕
               </button>

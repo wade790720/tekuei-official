@@ -161,6 +161,12 @@ export function stampUpdated(next: JournalData, saved: JournalData, day: string)
  * True when the two journals differ only in one post (its fields, its bodies, the list numbering).
  * A draft autosaves only then, so it never carries other unsaved edits, such as a deleted post, along.
  */
+/** The post's fields or body differ between a and b, in either language. */
+export function postChanged(a: JournalData, b: JournalData, slug: string): boolean {
+  const one = (j: JournalData) => JSON.stringify(LANGS.map((l) => [{ ...j.posts[l]?.find((p) => p.slug === slug), num: undefined }, j.content[l]?.[slug]]))
+  return one(a) !== one(b)
+}
+
 export function differsOnlyIn(a: JournalData, b: JournalData, slug: string): boolean {
   const rest = (j: JournalData) =>
     JSON.stringify({
