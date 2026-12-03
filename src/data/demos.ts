@@ -1,3 +1,6 @@
+type MenuEntry = { label: string; icon: string }
+type MenuItem = MenuEntry & { sub?: MenuEntry[]; separated?: true }
+
 /** Interactive demos a post can hold (demoCard). `name` is shown in the editor only. */
 export const DEMO_NAMES: Record<string, string> = {
   'icon-swap': '圖示切換',
@@ -22,7 +25,6 @@ export const DEMO_LABELS = {
       instant: '直接替換',
       fade: '只有透明度',
       all: '透明度、模糊、縮放',
-      together: '三者一起',
       none: '沒有動畫',
       opacity: '透明度',
       blur: '模糊',
@@ -64,12 +66,37 @@ export const DEMO_LABELS = {
       without: '沒有 Safe Triangle',
       with: '有 Safe Triangle',
       items: [
-        { label: '最近開啟', sub: ['年度報告.pdf', '展覽企劃.key', '預算表.xlsx', '錦鯉素材.png'] },
-        { label: '分享', sub: ['複製連結', '傳送給聯絡人', '嵌入網站'] },
-        { label: '匯出', sub: ['PDF', 'PNG', 'SVG'] },
-        { label: '重新命名' },
-        { label: '刪除' },
-      ] as { label: string; sub?: string[] }[],
+        {
+          label: '最近開啟',
+          icon: 'clock',
+          sub: [
+            { label: '年度報告', icon: 'file' },
+            { label: '展覽企劃', icon: 'slides' },
+            { label: '預算表', icon: 'table' },
+            { label: '錦鯉素材', icon: 'image' },
+          ],
+        },
+        {
+          label: '分享',
+          icon: 'share',
+          sub: [
+            { label: '複製連結', icon: 'link' },
+            { label: '傳送給聯絡人', icon: 'send' },
+            { label: '嵌入網站', icon: 'code' },
+          ],
+        },
+        {
+          label: '匯出',
+          icon: 'export',
+          sub: [
+            { label: '圖片', icon: 'image' },
+            { label: '文件', icon: 'file' },
+            { label: '簡報', icon: 'slides' },
+          ],
+        },
+        { label: '重新命名', icon: 'rename', separated: true },
+        { label: '刪除', icon: 'delete' },
+      ] as MenuItem[],
     },
   },
   en: {
@@ -80,7 +107,6 @@ export const DEMO_LABELS = {
       instant: 'Instant swap',
       fade: 'Opacity only',
       all: 'Opacity, blur, scale',
-      together: 'All three',
       none: 'No animation',
       opacity: 'Opacity',
       blur: 'Blur',
@@ -122,12 +148,37 @@ export const DEMO_LABELS = {
       without: 'No safe triangle',
       with: 'Safe triangle',
       items: [
-        { label: 'Open recent', sub: ['Annual report.pdf', 'Exhibition plan.key', 'Budget.xlsx', 'Koi sketches.png'] },
-        { label: 'Share', sub: ['Copy link', 'Send to contact', 'Embed'] },
-        { label: 'Export', sub: ['PDF', 'PNG', 'SVG'] },
-        { label: 'Rename' },
-        { label: 'Delete' },
-      ] as { label: string; sub?: string[] }[],
+        {
+          label: 'Open recent',
+          icon: 'clock',
+          sub: [
+            { label: 'Annual report', icon: 'file' },
+            { label: 'Exhibition plan', icon: 'slides' },
+            { label: 'Budget', icon: 'table' },
+            { label: 'Koi sketches', icon: 'image' },
+          ],
+        },
+        {
+          label: 'Share',
+          icon: 'share',
+          sub: [
+            { label: 'Copy link', icon: 'link' },
+            { label: 'Send to contact', icon: 'send' },
+            { label: 'Embed', icon: 'code' },
+          ],
+        },
+        {
+          label: 'Export',
+          icon: 'export',
+          sub: [
+            { label: 'Image', icon: 'image' },
+            { label: 'Document', icon: 'file' },
+            { label: 'Slides', icon: 'slides' },
+          ],
+        },
+        { label: 'Rename', icon: 'rename', separated: true },
+        { label: 'Delete', icon: 'delete' },
+      ] as MenuItem[],
     },
   },
 }

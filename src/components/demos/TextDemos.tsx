@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import type { CSSProperties } from 'react'
-import { Switch } from '../Switch.tsx'
 import { DemoSlider } from './DemoSlider.tsx'
 import { DEMO_LABELS } from '../../data/demos.ts'
 import { useLang } from '../../i18n'
@@ -21,7 +20,7 @@ function WrapDemo({ right, start }: { right: [Wrap, Wrap]; start: number }) {
         {sides.map(([title, desc], i) => (
           <div className="wrap-demo__side" key={i}>
             <div className="wrap-demo__head">
-              <dl className={`wrap-demo__props demo-label${i === 1 ? ' is-on' : ''}`}>
+              <dl className="wrap-demo__props">
                 <div>
                   <dt>title</dt>
                   <dd>{title}</dd>
@@ -45,10 +44,9 @@ function WrapDemo({ right, start }: { right: [Wrap, Wrap]; start: number }) {
       <div className="demo-bar demo-bar--split">
         <DemoSlider label={t.width} value={width} min={140} max={300} onChange={setWidth} />
         <span className="demo-divider demo-bar__divider" aria-hidden />
-        <label className="demo-toggle">
-          <Switch checked={guides} onChange={setGuides} label={t.guides} />
+        <button type="button" className="demo-pill" aria-pressed={guides} onClick={() => setGuides(!guides)}>
           {t.guides}
-        </label>
+        </button>
       </div>
     </div>
   )

@@ -22,7 +22,11 @@
 }
 
 .wrap-demo__props {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  font-family: var(--font-label);
+  font-size: var(--type-caption);
   justify-content: center;
   gap: var(--space-3);
   margin: 0;
@@ -118,6 +122,8 @@
 
 .smoothing-demo__col {
   display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
   gap: var(--space-4);
   justify-items: center;
   margin: 0;

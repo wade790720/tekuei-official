@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
-import { Switch } from '../Switch.tsx'
 import { DEMO_LABELS } from '../../data/demos.ts'
 import { useLang } from '../../i18n'
 import photo from '../../assets/demos/dream-star-trails-960.webp'
@@ -18,10 +17,9 @@ function OutlineDemo({ children }: { children: ReactNode }) {
         <figcaption className={`demo-label${show ? ' is-on' : ''}`}>{show ? t.on : t.off}</figcaption>
       </figure>
       <div className="demo-bar">
-        <label className="demo-toggle">
-          <Switch checked={show} onChange={setShow} label={t.show} />
+        <button type="button" className="demo-pill" aria-pressed={show} onClick={() => setShow(!show)}>
           {t.show}
-        </label>
+        </button>
       </div>
     </div>
   )
