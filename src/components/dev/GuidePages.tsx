@@ -6,7 +6,7 @@ import { Example } from './doc/Example.tsx'
 import { LinkCards } from './doc/LinkCards.tsx'
 import { RuleList } from './doc/RuleList.tsx'
 import { TokenScale } from './doc/TokenScale.tsx'
-import { rootVar } from './doc/tokens.ts'
+import { rootVar, useHydrated } from './doc/tokens.ts'
 import { GUIDES } from './guides.data.ts'
 
 export function GettingStarted() {
@@ -147,7 +147,7 @@ function EasingDemo() {
 
 export function MotionPage() {
   const g = GUIDES.motion
-  const [ease] = useState(() => rootVar('--ease-touch'))
+  const ease = useHydrated() ? rootVar('--ease-touch') : ''
   return (
     <>
       <DocSection id="easing" title="Easing" lead={g.easing}>

@@ -140,13 +140,6 @@
   color: var(--text-primary);
 }
 
-.cl-head__title--code {
-  font-family: var(--font-mono);
-  font-weight: var(--weight-regular);
-  font-size: clamp(28px, 3vw, 36px);
-  letter-spacing: 0;
-}
-
 .cl-head__desc {
   display: block;
   margin: 0;

@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useMemo } from 'react'
 import { DocCode } from './doc/DocCode.tsx'
 import { ColorScale } from './doc/ColorScale.tsx'
 import { DocSection } from './doc/DocSection.tsx'
 import { DocTable } from './doc/DocTable.tsx'
 import { Example } from './doc/Example.tsx'
 import { hex, ratio, readColors, type Rgba } from './doc/contrast.ts'
+import { useHydrated } from './doc/tokens.ts'
 import { COLOR_GROUPS } from './foundations.data.ts'
 import { GUIDES } from './guides.data.ts'
 
@@ -72,7 +73,8 @@ function readSemantic() {
 }
 
 export function ColorPage() {
-  const [rows] = useState(readSemantic)
+  const hydrated = useHydrated()
+  const rows = useMemo(() => (hydrated ? readSemantic() : []), [hydrated])
   return (
     <>
       <p className="doc-section__lead doc-intro">{g.intro}</p>
