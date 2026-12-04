@@ -33,7 +33,9 @@ export function ScrollStack({ children, className, rail = true }: ScrollStackPro
       raf = 0
       const origin = scroller instanceof HTMLElement ? scroller.getBoundingClientRect().top : 0
       const stick = origin + parseFloat(getComputedStyle(items[0]).top)
-      const step = items[0].offsetHeight + parseFloat(getComputedStyle(items[1]).marginTop)
+      const next = getComputedStyle(items[1])
+      const dwell = parseFloat(next.getPropertyValue('--scroll-stack-dwell')) || 0
+      const step = items[0].offsetHeight + parseFloat(next.marginTop) - dwell
       const tops = items.map((el) => el.getBoundingClientRect().top)
       let depth = 0
       for (let i = items.length - 1; i > 0; i--) {
