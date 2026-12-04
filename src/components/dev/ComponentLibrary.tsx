@@ -162,7 +162,7 @@ function PageHeader({ page }: { page: PageWithSection }) {
       <div className="cl-head__pre">
         {intro ? 'DEV ONLY' : page.section.title}
       </div>
-      <h1 className={`cl-head__title${page.kind === 'component' ? ' cl-head__title--code' : ''}`}>
+      <h1 className="cl-head__title">
         {intro ? 'Component Library' : page.name}
       </h1>
       <p className="cl-head__desc">{page.lead}</p>

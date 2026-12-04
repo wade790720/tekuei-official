@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo } from 'react'
 import { blocksToDoc } from '../../lib/richText.ts'
 import { RichText } from '../RichText.tsx'
 import { DocSection } from './doc/DocSection.tsx'
@@ -6,7 +6,7 @@ import { DocTable } from './doc/DocTable.tsx'
 import { Example } from './doc/Example.tsx'
 import { RuleList } from './doc/RuleList.tsx'
 import { TypeScalePicker } from './doc/TypeScalePicker.tsx'
-import { rootVar } from './doc/tokens.ts'
+import { rootVar, useHydrated } from './doc/tokens.ts'
 
 const toPx = (v: string) => v.replace(/(\d*\.?\d+)rem/g, (_: string, n: string) => `${+n * 16}px`)
 import { TYPE_DOC, TYPE_RULES, TYPE_STEPS } from './foundations.data.ts'
@@ -46,7 +46,8 @@ function readValues() {
 }
 
 export function TypographyDoc() {
-  const [vals] = useState(readValues)
+  const hydrated = useHydrated()
+  const vals = useMemo(() => (hydrated ? readValues() : { steps: [], weights: [], families: [] }), [hydrated])
   return (
     <>
       <DocSection id="base" title="基本元件" lead={base.lead}>

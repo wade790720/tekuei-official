@@ -239,7 +239,7 @@ function PickerMenuDemo() {
 function OtpInputDemo({ length = 6, startInvalid = false }: { length?: number; startInvalid?: boolean }) {
   const [code, setCode] = useState('')
   const [wrong, setWrong] = useState(startInvalid)
-  const [right] = useState(() => Array.from({ length }, () => Math.floor(Math.random() * 10)).join(''))
+  const right = Array.from({ length }, (_, i) => (i + 1) % 10).join('')
   return (
     <div className="cl-box cl-box--row">
       <OtpInput
