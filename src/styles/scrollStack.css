@@ -1,4 +1,11 @@
+@property --scroll-stack-dwell {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 .scroll-stack {
+  --scroll-stack-dwell: calc(3 * var(--space-24));
   display: flow-root;
   margin-inline: auto;
   max-width: var(--scroll-stack-width, 880px);
@@ -12,7 +19,7 @@
 
 /* The gap is a top margin: a bottom margin would let the end of the stack push the covered cards up early */
 .scroll-stack__item + .scroll-stack__item {
-  margin-top: var(--scroll-stack-gap, 32svh);
+  margin-top: calc(var(--scroll-stack-gap, 32svh) + var(--scroll-stack-dwell));
 }
 
 .scroll-stack__card {
